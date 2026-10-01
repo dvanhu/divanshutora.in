@@ -17,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://astronova-research.org/sitemap.xml",
-    host: "https://astronova-research.org",
+    sitemap: "https://divanshutora.in/sitemap.xml",
+    host: "https://divanshutora.in",
   };
 }
