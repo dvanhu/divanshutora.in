@@ -131,6 +131,58 @@ divanshutora/
 
 ---
 
+## 🌐 Frontend Research & Mission Pages (https://divanshutora.in)
+
+| # | Section | Page URL |
+| :-: | :--- | :--- |
+| 1 | Homepage & Live Telemetry Hub | [https://divanshutora.in/](https://divanshutora.in/) |
+| 2 | Deep Space Missions Directory | [https://divanshutora.in/missions](https://divanshutora.in/missions) |
+| 3 | Artemis Lunar Exploration Program | [https://divanshutora.in/missions/artemis](https://divanshutora.in/missions/artemis) |
+| 4 | James Webb Space Telescope (JWST) | [https://divanshutora.in/missions/james-webb](https://divanshutora.in/missions/james-webb) |
+| 5 | Mars 2020 Perseverance & Sample Return | [https://divanshutora.in/missions/mars-perseverance](https://divanshutora.in/missions/mars-perseverance) |
+| 6 | Europa Clipper Subsurface Ocean Campaign | [https://divanshutora.in/missions/europa-clipper](https://divanshutora.in/missions/europa-clipper) |
+| 7 | Voyager 1 & 2 Interstellar Mission | [https://divanshutora.in/missions/voyager](https://divanshutora.in/missions/voyager) |
+| 8 | Nancy Grace Roman Space Telescope | [https://divanshutora.in/missions/roman-space-telescope](https://divanshutora.in/missions/roman-space-telescope) |
+| 9 | Astrophysics Research Hub | [https://divanshutora.in/research](https://divanshutora.in/research) |
+| 10 | Exoplanetary Atmospheres & Habitability | [https://divanshutora.in/research/exoplanets](https://divanshutora.in/research/exoplanets) |
+| 11 | Black Hole Physics & Event Horizons | [https://divanshutora.in/research/black-holes](https://divanshutora.in/research/black-holes) |
+| 12 | Dark Matter & Dark Energy Cosmology | [https://divanshutora.in/research/dark-matter-energy](https://divanshutora.in/research/dark-matter-energy) |
+| 13 | Astrobiology & Ocean Worlds | [https://divanshutora.in/research/astrobiology](https://divanshutora.in/research/astrobiology) |
+| 14 | Gravitational Waves (LIGO/Virgo/KAGRA) | [https://divanshutora.in/research/gravitational-waves](https://divanshutora.in/research/gravitational-waves) |
+| 15 | Solar Physics & Parker Solar Probe | [https://divanshutora.in/research/solar-physics](https://divanshutora.in/research/solar-physics) |
+| 16 | Quantum Cosmology & Inflation | [https://divanshutora.in/research/quantum-cosmology](https://divanshutora.in/research/quantum-cosmology) |
+| 17 | Global Observatories Network | [https://divanshutora.in/observatories](https://divanshutora.in/observatories) |
+| 18 | Open Space Science Datasets | [https://divanshutora.in/datasets](https://divanshutora.in/datasets) |
+| 19 | Solar System Orbit Mechanics Lab | [https://divanshutora.in/interactive/solar-system](https://divanshutora.in/interactive/solar-system) |
+| 20 | Atmospheric Transmission Spectrometer | [https://divanshutora.in/interactive/spectral-analyzer](https://divanshutora.in/interactive/spectral-analyzer) |
+| 21 | Exoplanet Transit Light Curve Hunter | [https://divanshutora.in/interactive/exoplanet-hunter](https://divanshutora.in/interactive/exoplanet-hunter) |
+| 22 | Research Publications & Preprints | [https://divanshutora.in/papers](https://divanshutora.in/papers) |
+| 23 | Paper: High-Redshift Galaxies ($z > 14$) | [https://divanshutora.in/papers/deep-field-early-galaxies](https://divanshutora.in/papers/deep-field-early-galaxies) |
+| 24 | Paper: Enceladus Ocean Phosphorus | [https://divanshutora.in/papers/ocean-worlds-biosignatures](https://divanshutora.in/papers/ocean-worlds-biosignatures) |
+| 25 | Paper: Black Hole Photon Subrings | [https://divanshutora.in/papers/black-hole-photon-rings](https://divanshutora.in/papers/black-hole-photon-rings) |
+| 26 | Space Research News & APOD | [https://divanshutora.in/news](https://divanshutora.in/news) |
+| 27 | Astrophysics Lexicon & Glossary (A-Z) | [https://divanshutora.in/glossary](https://divanshutora.in/glossary) |
+| 28 | About Harvard Astrophysics | [https://divanshutora.in/about](https://divanshutora.in/about) |
+| 29 | Principal Investigators & Staff | [https://divanshutora.in/team](https://divanshutora.in/team) |
+| 30 | Space Data REST API Reference | [https://divanshutora.in/api-reference](https://divanshutora.in/api-reference) |
+| 31 | Research Collaboration & Inquiries | [https://divanshutora.in/contact](https://divanshutora.in/contact) |
+| 32 | Privacy Policy & Data Ethics | [https://divanshutora.in/privacy](https://divanshutora.in/privacy) |
+| 33 | Terms of Service & CC-BY 4.0 License | [https://divanshutora.in/terms](https://divanshutora.in/terms) |
+
+---
+
+## ⚙️ Backend, Crawlers, SEO & LLM Endpoints
+
+| Resource | URL | Purpose |
+| :--- | :--- | :--- |
+| Dynamic XML Sitemap | [https://divanshutora.in/sitemap.xml](https://divanshutora.in/sitemap.xml) | Dynamic indexing of all 33+ pages with priority and change frequencies |
+| Robots Directives | [https://divanshutora.in/robots.txt](https://divanshutora.in/robots.txt) | Search engine crawling directives and AI bot permissions |
+| LLM Machine-Readable Index | [https://divanshutora.in/llms.txt](https://divanshutora.in/llms.txt) | Standardized markdown index for AI & LLM crawlers |
+| Web Application Manifest | [https://divanshutora.in/site.webmanifest](https://divanshutora.in/site.webmanifest) | PWA configuration with Harvard branding |
+| Harvard Crest SVG Favicon | [https://divanshutora.in/favicon.svg](https://divanshutora.in/favicon.svg) | High-definition vector favicon |
+
+---
+
 ## 🚢 Deployment
 
 The application is fully pre-rendered and ready for deployment on [Vercel](https://vercel.com/):
