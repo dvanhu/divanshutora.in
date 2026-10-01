@@ -29,7 +29,7 @@ export default function ExoplanetHunterPage() {
 
         {/* Header */}
         <div className="mb-8 space-y-3 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Eye className="w-4 h-4" />
             <span>Photometry Simulator</span>
           </div>
@@ -53,7 +53,7 @@ export default function ExoplanetHunterPage() {
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               For a spherical planet crossing a uniform stellar disk, the fraction of occulted starlight (transit depth $δ$) equals the geometric ratio of their projected surface areas:
             </p>
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-center text-sky-700 font-bold">
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-center text-[#A51C30] font-bold">
               δ = (R_p / R_★)²
             </div>
             <p className="text-xs text-slate-500">

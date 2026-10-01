@@ -54,7 +54,7 @@ export default function AboutPage() {
           </div>
 
           <div className="p-8 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#A51C30] flex items-center justify-center font-bold">
               <Award className="w-5 h-5" />
             </div>
             <h2 className="text-lg font-bold text-slate-900">Rigorous Peer Review</h2>

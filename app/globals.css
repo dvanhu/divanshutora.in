@@ -6,14 +6,14 @@
     --foreground: #0f172a;
     --card: #ffffff;
     --card-foreground: #0f172a;
-    --primary: #0284c7;
+    --primary: #A51C30;
     --primary-foreground: #ffffff;
-    --secondary: #f1f5f9;
-    --secondary-foreground: #0f172a;
+    --secondary: #fdf2f4;
+    --secondary-foreground: #821424;
     --muted: #f8fafc;
     --muted-foreground: #64748b;
-    --accent: #38bdf8;
-    --accent-foreground: #0f172a;
+    --accent: #821424;
+    --accent-foreground: #ffffff;
     --border: #e2e8f0;
     --radius: 0.75rem;
   }
@@ -35,8 +35,8 @@ code, kbd, samp, pre {
 /* Custom scientific grid and subtle background patterns */
 .cosmic-grid {
   background-image: 
-    radial-gradient(rgba(14, 165, 233, 0.12) 1.2px, transparent 1.2px),
-    radial-gradient(rgba(99, 102, 241, 0.08) 1.2px, transparent 1.2px);
+    radial-gradient(rgba(165, 28, 48, 0.08) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(15, 23, 42, 0.04) 1.2px, transparent 1.2px);
   background-size: 36px 36px;
   background-position: 0 0, 18px 18px;
 }
@@ -63,12 +63,10 @@ code, kbd, samp, pre {
 }
 
 /* Glow effects */
-.cosmic-glow-blue {
-  box-shadow: 0 0 35px -5px rgba(56, 189, 248, 0.35);
-}
-
-.cosmic-glow-indigo {
-  box-shadow: 0 0 35px -5px rgba(99, 102, 241, 0.35);
+.cosmic-glow-blue,
+.cosmic-glow-indigo,
+.crimson-glow {
+  box-shadow: 0 0 35px -5px rgba(165, 28, 48, 0.25);
 }
 
 /* Custom Scrollbar */
@@ -84,5 +82,5 @@ code, kbd, samp, pre {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #A51C30;
 }

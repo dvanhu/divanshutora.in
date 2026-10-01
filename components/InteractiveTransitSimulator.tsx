@@ -30,10 +30,10 @@ export default function InteractiveTransitSimulator() {
       <div className="p-6 bg-slate-900 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1.5 rounded-lg bg-sky-500/20 text-sky-400">
+            <span className="p-1.5 rounded-lg bg-[#A51C30]/20 text-rose-300">
               <Sparkles className="w-4 h-4" />
             </span>
-            <span className="text-xs font-mono uppercase tracking-wider text-sky-300">
+            <span className="text-xs font-mono uppercase tracking-wider text-rose-200">
               Photometric Light Curve Laboratory
             </span>
           </div>
@@ -51,7 +51,7 @@ export default function InteractiveTransitSimulator() {
         <div>
           <div className="flex justify-between text-xs text-slate-700 mb-1">
             <span className="font-bold">Planet Radius (R_⊕)</span>
-            <span className="font-mono text-sky-600 font-bold">{planetRadiusEarth.toFixed(2)} Earths</span>
+            <span className="font-mono text-[#A51C30] font-bold">{planetRadiusEarth.toFixed(2)} Earths</span>
           </div>
           <input
             type="range"
@@ -60,7 +60,7 @@ export default function InteractiveTransitSimulator() {
             step="0.1"
             value={planetRadiusEarth}
             onChange={(e) => setPlanetRadiusEarth(Number(e.target.value))}
-            className="w-full accent-sky-600 cursor-pointer"
+            className="w-full accent-[#A51C30] cursor-pointer"
           />
           <span className="text-[11px] text-slate-500">
             {planetRadiusEarth < 1.25
@@ -76,7 +76,7 @@ export default function InteractiveTransitSimulator() {
         <div>
           <div className="flex justify-between text-xs text-slate-700 mb-1">
             <span className="font-bold">Host Star Radius (R_☉)</span>
-            <span className="font-mono text-sky-600 font-bold">{stellarRadiusSun.toFixed(2)} Sun</span>
+            <span className="font-mono text-[#A51C30] font-bold">{stellarRadiusSun.toFixed(2)} Sun</span>
           </div>
           <input
             type="range"
@@ -85,7 +85,7 @@ export default function InteractiveTransitSimulator() {
             step="0.05"
             value={stellarRadiusSun}
             onChange={(e) => setStellarRadiusSun(Number(e.target.value))}
-            className="w-full accent-sky-600 cursor-pointer"
+            className="w-full accent-[#A51C30] cursor-pointer"
           />
           <span className="text-[11px] text-slate-500">
             {stellarRadiusSun < 0.5 ? "M-Dwarf Red Dwarf" : stellarRadiusSun < 1.15 ? "G-Type Sun-like Star" : "A/F-Type Hot Star"}
@@ -95,7 +95,7 @@ export default function InteractiveTransitSimulator() {
         <div>
           <div className="flex justify-between text-xs text-slate-700 mb-1">
             <span className="font-bold">Orbital Period (P)</span>
-            <span className="font-mono text-sky-600 font-bold">{orbitalPeriodDays.toFixed(1)} Days</span>
+            <span className="font-mono text-[#A51C30] font-bold">{orbitalPeriodDays.toFixed(1)} Days</span>
           </div>
           <input
             type="range"
@@ -104,7 +104,7 @@ export default function InteractiveTransitSimulator() {
             step="1"
             value={orbitalPeriodDays}
             onChange={(e) => setOrbitalPeriodDays(Number(e.target.value))}
-            className="w-full accent-sky-600 cursor-pointer"
+            className="w-full accent-[#A51C30] cursor-pointer"
           />
           <span className="text-[11px] text-slate-500 font-mono">Semi-major: ~{semiMajorAu.toFixed(3)} AU</span>
         </div>
@@ -112,7 +112,7 @@ export default function InteractiveTransitSimulator() {
         <div>
           <div className="flex justify-between text-xs text-slate-700 mb-1">
             <span className="font-bold">Impact Parameter (b)</span>
-            <span className="font-mono text-sky-600 font-bold">{impactParameter.toFixed(2)}</span>
+            <span className="font-mono text-[#A51C30] font-bold">{impactParameter.toFixed(2)}</span>
           </div>
           <input
             type="range"
@@ -121,7 +121,7 @@ export default function InteractiveTransitSimulator() {
             step="0.05"
             value={impactParameter}
             onChange={(e) => setImpactParameter(Number(e.target.value))}
-            className="w-full accent-sky-600 cursor-pointer"
+            className="w-full accent-[#A51C30] cursor-pointer"
           />
           <span className="text-[11px] text-slate-500">Transit Latitude Cross-section</span>
         </div>
@@ -131,13 +131,13 @@ export default function InteractiveTransitSimulator() {
       <div className="p-6 bg-slate-900 text-white">
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2">
-            <Eye className="w-4 h-4 text-sky-400" />
+            <Eye className="w-4 h-4 text-rose-300" />
             <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
               Photometric Light Curve Model
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-mono">
-            <span className="text-sky-300 font-bold">Transit Depth: {transitDepthPpm.toFixed(0)} ppm ({transitDepthPercent.toFixed(4)}%)</span>
+            <span className="text-rose-200 font-bold">Transit Depth: {transitDepthPpm.toFixed(0)} ppm ({transitDepthPercent.toFixed(4)}%)</span>
             <span className="text-emerald-400">Duration: ~{transitDurationHours.toFixed(1)} Hours</span>
           </div>
         </div>
@@ -164,12 +164,12 @@ export default function InteractiveTransitSimulator() {
                   <path
                     d={`M 0 20 L 170 20 Q 200 20 215 ${dipY} L 285 ${dipY} Q 300 20 330 20 L 500 20`}
                     fill="none"
-                    stroke="#38bdf8"
+                    stroke="#ff7088"
                     strokeWidth="3"
                   />
                   <path
                     d={`M 0 20 L 170 20 Q 200 20 215 ${dipY} L 285 ${dipY} Q 300 20 330 20 L 500 20 L 500 100 L 0 100 Z`}
-                    fill="rgba(56, 189, 248, 0.12)"
+                    fill="rgba(165, 28, 48, 0.25)"
                   />
                 </>
               );
@@ -187,7 +187,7 @@ export default function InteractiveTransitSimulator() {
         <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80">
             <span className="text-[10px] font-mono text-slate-400 uppercase">Transit Depth</span>
-            <div className="text-base font-bold text-sky-400 font-mono">{transitDepthPpm.toFixed(1)} ppm</div>
+            <div className="text-base font-bold text-rose-300 font-mono">{transitDepthPpm.toFixed(1)} ppm</div>
           </div>
           <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80">
             <span className="text-[10px] font-mono text-slate-400 uppercase">Radius Ratio (Rp/R★)</span>

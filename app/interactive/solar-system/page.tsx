@@ -29,7 +29,7 @@ export default function SolarSystemInteractivePage() {
 
         {/* Header */}
         <div className="mb-8 space-y-3 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Compass className="w-4 h-4" />
             <span>Astrophysics Lab</span>
           </div>
@@ -60,7 +60,7 @@ export default function SolarSystemInteractivePage() {
               <p>
                 <strong>3. Law of Harmonies:</strong> The square of the orbital period ($P^2$) is directly proportional to the cube of the semi-major axis ($a^3$) of its orbit:
               </p>
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-center text-sky-700 font-bold">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-center text-[#A51C30] font-bold">
                 P² (years) = a³ (AU)
               </div>
             </div>

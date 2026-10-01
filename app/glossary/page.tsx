@@ -27,7 +27,7 @@ export default function GlossaryPage() {
 
         {/* Header */}
         <div className="mb-10 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <BookOpen className="w-4 h-4" />
             <span>Scientific Reference</span>
           </div>
@@ -64,7 +64,7 @@ export default function GlossaryPage() {
               placeholder="Search glossary terms or formulas..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500"
+              className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#A51C30]"
             />
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function GlossaryPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <h2 className="text-xl font-bold text-slate-900">{item.term}</h2>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-100">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-50 text-sky-800 border border-rose-100">
                       {item.category}
                     </span>
                   </div>
@@ -96,7 +96,7 @@ export default function GlossaryPage() {
                   </p>
 
                   {item.formula && (
-                    <div className="p-3 rounded-xl bg-slate-900 text-sky-300 font-mono text-xs text-center border border-slate-800">
+                    <div className="p-3 rounded-xl bg-slate-900 text-rose-200 font-mono text-xs text-center border border-slate-800">
                       {item.formula}
                     </div>
                   )}

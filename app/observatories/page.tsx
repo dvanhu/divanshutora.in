@@ -30,7 +30,7 @@ export default function ObservatoriesPage() {
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Telescope className="w-4 h-4" />
             <span>Astronomical Infrastructure</span>
           </div>
@@ -66,7 +66,7 @@ export default function ObservatoriesPage() {
                 </div>
 
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <div className="flex items-center gap-1.5 text-xs text-sky-300 font-mono mb-1">
+                  <div className="flex items-center gap-1.5 text-xs text-rose-200 font-mono mb-1">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>{obs.location}</span>
                   </div>
@@ -97,7 +97,7 @@ export default function ObservatoriesPage() {
                     <ul className="space-y-1.5">
                       {obs.keyDiscoveries.map((d, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#A51C30] shrink-0 mt-0.5" />
                           <span>{d}</span>
                         </li>
                       ))}
@@ -112,7 +112,7 @@ export default function ObservatoriesPage() {
                   </span>
                   <Link
                     href="/datasets"
-                    className="inline-flex items-center gap-1 font-bold text-sky-600 hover:text-sky-700"
+                    className="inline-flex items-center gap-1 font-bold text-[#A51C30] hover:text-[#A51C30]"
                   >
                     <span>View Public Archives</span>
                     <ArrowRight className="w-3.5 h-3.5" />

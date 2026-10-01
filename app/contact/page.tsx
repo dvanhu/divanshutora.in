@@ -26,7 +26,7 @@ export default function ContactPage() {
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Mail className="w-4 h-4" />
             <span>Academic Communications</span>
           </div>
@@ -70,7 +70,7 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Dr. Jane Smith"
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-sky-500"
+                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#A51C30]"
                     />
                   </div>
                   <div>
@@ -83,7 +83,7 @@ export default function ContactPage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="j.smith@astronomy.edu"
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-sky-500"
+                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#A51C30]"
                     />
                   </div>
                 </div>
@@ -98,7 +98,7 @@ export default function ContactPage() {
                       value={formData.institution}
                       onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
                       placeholder="Caltech / STScI / CERN"
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-sky-500"
+                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#A51C30]"
                     />
                   </div>
                   <div>
@@ -108,7 +108,7 @@ export default function ContactPage() {
                     <select
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-sky-500"
+                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#A51C30]"
                     >
                       <option value="Research Collaboration">Research Collaboration</option>
                       <option value="Postdoctoral Fellowship">Postdoctoral Fellowship</option>
@@ -128,13 +128,13 @@ export default function ContactPage() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Provide details on your research program, target datasets, or inquiry..."
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-sky-500"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-[#A51C30]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-md shadow-sky-600/20"
+                  className="w-full py-3 rounded-xl bg-[#A51C30] hover:bg-[#A51C30] text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-md shadow-sky-600/20"
                 >
                   <span>Dispatch Communication</span>
                   <Send className="w-3.5 h-3.5" />
@@ -149,14 +149,14 @@ export default function ContactPage() {
               <h3 className="text-base font-bold text-slate-900">Physical & Regional Nodes</h3>
               <div className="space-y-3 text-xs text-slate-600">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#A51C30] shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-900 block">Primary Research Headquarters</strong>
                     <span>Harvard Center for Astrophysics, 60 Garden Street, Cambridge, MA 02138, USA</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
-                  <MapPin className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#A51C30] shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-900 block">European Liaison Center</strong>
                     <span>Karl-Schwarzschild-Straße 2, 85748 Garching bei München, Germany</span>
@@ -166,7 +166,7 @@ export default function ContactPage() {
             </div>
 
             <div className="p-8 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl shadow-xl space-y-3">
-              <span className="text-[10px] uppercase font-mono tracking-widest text-sky-400">Open Office Hours</span>
+              <span className="text-[10px] uppercase font-mono tracking-widest text-rose-300">Open Office Hours</span>
               <h4 className="text-base font-bold">Public Scientific Colloquium</h4>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Join our bi-weekly virtual symposiums featuring guest astrophysicists and JWST observers discussing newly reduced spectral releases.

@@ -28,7 +28,7 @@ export default function ApiReferencePage() {
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Terminal className="w-4 h-4" />
             <span>Developer Documentation</span>
           </div>
@@ -73,19 +73,19 @@ export default function ApiReferencePage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-mono text-slate-600">
                   <tr>
-                    <td className="p-3 text-sky-700 font-semibold">habitable_zone</td>
+                    <td className="p-3 text-[#A51C30] font-semibold">habitable_zone</td>
                     <td className="p-3">boolean</td>
                     <td className="p-3 text-slate-400">false</td>
                     <td className="p-3">Filters worlds within conservative stellar habitable boundary</td>
                   </tr>
                   <tr>
-                    <td className="p-3 text-sky-700 font-semibold">star_class</td>
+                    <td className="p-3 text-[#A51C30] font-semibold">star_class</td>
                     <td className="p-3">string</td>
                     <td className="p-3 text-slate-400">false</td>
                     <td className="p-3">Spectral class (e.g., G, K, M)</td>
                   </tr>
                   <tr>
-                    <td className="p-3 text-sky-700 font-semibold">min_radius_earth</td>
+                    <td className="p-3 text-[#A51C30] font-semibold">min_radius_earth</td>
                     <td className="p-3">float</td>
                     <td className="p-3 text-slate-400">false</td>
                     <td className="p-3">Minimum radius in Earth Radii units (R_⊕)</td>
@@ -99,7 +99,7 @@ export default function ApiReferencePage() {
               <div className="text-[10px] text-slate-500 border-b border-slate-800 pb-2 mb-2">
                 Sample JSON Response (200 OK)
               </div>
-              <pre className="text-sky-300 overflow-x-auto">
+              <pre className="text-rose-200 overflow-x-auto">
 {`{
   "status": "success",
   "count": 1,

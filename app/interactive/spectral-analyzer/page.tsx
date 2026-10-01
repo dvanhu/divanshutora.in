@@ -29,7 +29,7 @@ export default function SpectralAnalyzerPage() {
 
         {/* Header */}
         <div className="mb-8 space-y-3 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
             <span>Infrared Spectroscopy Lab</span>
           </div>
@@ -60,7 +60,7 @@ export default function SpectralAnalyzerPage() {
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               The transmission of monochromatic electromagnetic radiation through an absorbing gas is modeled by the Beer-Lambert relation:
             </p>
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-center text-sky-700 font-bold">
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 font-mono text-center text-[#A51C30] font-bold">
               I(λ) = I₀(λ) · exp[-σ(λ) · N]
             </div>
             <p className="text-xs text-slate-500">

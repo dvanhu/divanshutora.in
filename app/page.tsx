@@ -49,16 +49,16 @@ export default function HomePage() {
       <JsonLd schema={jsonLdOrg} />
 
       {/* Hero Section — Refined Academic & Cosmic Horizon */}
-      <section className="relative overflow-hidden bg-radial from-slate-100/80 via-white to-slate-50 pt-12 pb-18 border-b border-slate-200/80">
+      <section className="relative overflow-hidden bg-radial from-rose-50/40 via-white to-slate-50 pt-12 pb-18 border-b border-slate-200/80">
         {/* Subtle background cosmic grid overlay */}
-        <div className="absolute inset-0 cosmic-grid opacity-50 pointer-events-none"></div>
+        <div className="absolute inset-0 cosmic-grid opacity-60 pointer-events-none"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Pill / Active Bulletin */}
           <div className="flex justify-center mb-6">
             <Link
               href="/missions/james-webb"
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs text-xs text-slate-700 hover:border-[#A51C30]/50 hover:text-slate-900 transition group"
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-rose-200/80 shadow-2xs text-xs text-slate-700 hover:border-[#A51C30] hover:text-[#A51C30] transition group"
             >
               <span className="flex h-2 w-2 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A51C30] opacity-75"></span>
@@ -68,19 +68,19 @@ export default function HomePage() {
               <span className="text-slate-600 truncate max-w-xs sm:max-w-none">
                 Confirmed early galaxy at redshift <span className="font-mono font-medium text-slate-900">z = 14.32</span> (290 Myr post-Big Bang)
               </span>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition" />
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 group-hover:text-[#A51C30] transition" />
             </Link>
           </div>
 
           {/* Main Title & Subhead */}
           <div className="text-center max-w-4xl mx-auto space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#A51C30]/10 border border-[#A51C30]/20 text-[11px] font-mono font-bold tracking-widest text-[#A51C30] uppercase">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-[11px] font-mono font-bold tracking-widest text-[#A51C30] uppercase">
               Astrophysics &bull; Center for Deep Space Research
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.14]">
               Deciphering the Fundamental <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A51C30] via-rose-900 to-slate-900">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A51C30] via-[#821424] to-slate-900">
                 Architecture of the Cosmos
               </span>
             </h1>
@@ -93,23 +93,23 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
               <Link
                 href="/missions"
-                className="px-5 py-2.5 rounded-lg bg-[#A51C30] hover:bg-[#851626] text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 group"
+                className="px-5 py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-sm shadow-md shadow-rose-950/20 transition flex items-center gap-2 group"
               >
                 <Rocket className="w-4 h-4 group-hover:-translate-y-0.5 transition" />
                 <span>Explore Space Missions</span>
               </Link>
               <Link
                 href="/interactive/spectral-analyzer"
-                className="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm border border-slate-300 shadow-2xs transition flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-white hover:bg-rose-50/60 text-slate-800 font-semibold text-sm border border-slate-300 hover:border-rose-300 shadow-2xs transition flex items-center gap-2"
               >
                 <Sparkles className="w-4 h-4 text-[#A51C30]" />
                 <span>Interactive Spectral Lab</span>
               </Link>
               <Link
                 href="/datasets"
-                className="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-2xs transition flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-2xs transition flex items-center gap-2"
               >
-                <Database className="w-4 h-4 text-sky-400" />
+                <Database className="w-4 h-4 text-rose-300" />
                 <span>Open Data Archives</span>
               </Link>
             </div>
@@ -130,12 +130,12 @@ export default function HomePage() {
 
               {/* Floating Telemetry Glass Badges */}
               <div className="absolute top-4 left-4 right-4 flex flex-wrap justify-between items-center gap-2">
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-slate-900 text-xs font-mono font-bold shadow-sm">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-slate-900 text-xs font-mono font-bold shadow-sm">
                   <Radio className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
                   <span>DSN 70m Goldstone Downlink: 32.4 Mbps</span>
                 </div>
-                <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-sky-300 text-xs font-mono border border-slate-700">
-                  <Clock className="w-3.5 h-3.5 text-sky-400" />
+                <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-rose-200 text-xs font-mono border border-slate-700">
+                  <Clock className="w-3.5 h-3.5 text-[#ff7088]" />
                   <span>UTC Telemetry Synchronized</span>
                 </div>
               </div>
@@ -143,11 +143,11 @@ export default function HomePage() {
               {/* Bottom Showcase Caption */}
               <div className="absolute bottom-6 left-6 right-6 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div className="space-y-1 max-w-xl">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-sky-400 font-bold">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-rose-300 font-bold">
                     Observational Target: SMACS J0723.3-7327
                   </span>
                   <h3 className="text-xl sm:text-2xl font-black">
-                    Gravitational Lensing & Ultra-Deep Cosmic Horizons
+                    Gravitational Lensing &amp; Ultra-Deep Cosmic Horizons
                   </h3>
                   <p className="text-xs text-slate-300 line-clamp-2">
                     Magnifying early galaxies that formed less than 300 million years after the Big Bang using the massive gravitational curvature of foreground galaxy clusters.
@@ -156,7 +156,7 @@ export default function HomePage() {
 
                 <Link
                   href="/interactive/spectral-analyzer"
-                  className="px-4 py-2 rounded-xl bg-[#A51C30] hover:bg-[#851626] text-white font-semibold text-xs backdrop-blur-md transition flex items-center gap-1.5 shrink-0 shadow-lg"
+                  className="px-4 py-2 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs backdrop-blur-md transition flex items-center gap-1.5 shrink-0 shadow-lg shadow-rose-950/40"
                 >
                   <span>Analyze Spectra Live</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -175,14 +175,14 @@ export default function HomePage() {
 
             <div className="p-4 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200 shadow-xs text-center hover:shadow-md transition">
               <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 block">Confirmed Exoplanets</span>
-              <span className="text-2xl sm:text-3xl font-black text-sky-700 font-mono">5,680+</span>
+              <span className="text-2xl sm:text-3xl font-black text-[#A51C30] font-mono">5,680+</span>
               <span className="text-[11px] text-slate-500 font-medium block mt-0.5">NASA NExScI Catalog</span>
             </div>
 
             <div className="p-4 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200 shadow-xs text-center hover:shadow-md transition">
               <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 block">JWST Distance</span>
-              <span className="text-2xl sm:text-3xl font-black text-indigo-700 font-mono">1.50M km</span>
-              <span className="text-[11px] text-indigo-600 font-medium block mt-0.5">Sun-Earth L2 Halo</span>
+              <span className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">1.50M km</span>
+              <span className="text-[11px] text-rose-700 font-medium block mt-0.5">Sun-Earth L2 Halo</span>
             </div>
 
             <div className="p-4 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200 shadow-xs text-center hover:shadow-md transition">
@@ -199,7 +199,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
-              <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider mb-2">
                 <Rocket className="w-4 h-4" />
                 <span>Deep Space Exploration Fleet</span>
               </div>
@@ -212,7 +212,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/missions"
-              className="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:text-sky-700 group shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#A51C30] hover:text-[#821424] group shrink-0"
             >
               <span>View All 6 Flagship Missions</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
@@ -224,7 +224,7 @@ export default function HomePage() {
             {missionsData.slice(0, 3).map((mission) => (
               <div
                 key={mission.slug}
-                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl bg-white border border-slate-200 hover:border-rose-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Hero Image */}
@@ -245,7 +245,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-sky-300 block">{mission.agency}</span>
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-rose-300 block">{mission.agency}</span>
                       <h3 className="text-lg font-bold truncate">{mission.title}</h3>
                     </div>
                   </div>
@@ -271,7 +271,7 @@ export default function HomePage() {
                 <div className="px-6 pb-6 pt-0">
                   <Link
                     href={`/missions/${mission.slug}`}
-                    className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-700 hover:text-white font-semibold text-xs transition border border-slate-200 hover:border-sky-600 flex items-center justify-center gap-2 group/btn"
+                    className="w-full py-2.5 rounded-xl bg-rose-50/60 hover:bg-[#A51C30] text-[#A51C30] hover:text-white font-semibold text-xs transition border border-rose-200/80 hover:border-[#A51C30] flex items-center justify-center gap-2 group/btn"
                   >
                     <span>Read Mission Dossier</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition" />
@@ -287,7 +287,7 @@ export default function HomePage() {
       <section className="py-20 bg-slate-50 border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-2">
-            <span className="text-xs font-bold font-mono uppercase tracking-wider text-sky-600 bg-sky-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold font-mono uppercase tracking-wider text-[#A51C30] bg-rose-100/70 border border-rose-200 px-3 py-1 rounded-full">
               Computational Astrophysics
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -303,12 +303,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Core Research Disciplines Grid — Upgraded with High-Res Photographic Space Banners */}
+      {/* Core Research Disciplines Grid */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
-              <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider mb-2">
                 <Compass className="w-4 h-4" />
                 <span>Astrophysics Disciplines</span>
               </div>
@@ -321,7 +321,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/research"
-              className="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:text-sky-700 group shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#A51C30] hover:text-[#821424] group shrink-0"
             >
               <span>Explore All 7 Research Fields</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
@@ -333,7 +333,7 @@ export default function HomePage() {
             {researchData.map((topic) => (
               <div
                 key={topic.slug}
-                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl bg-white border border-slate-200 hover:border-rose-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* High-res Image Header */}
@@ -357,7 +357,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="p-6 space-y-3">
-                    <p className="text-xs text-sky-700 font-semibold line-clamp-1">
+                    <p className="text-xs text-[#A51C30] font-semibold line-clamp-1">
                       {topic.subtitle}
                     </p>
                     <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -379,7 +379,7 @@ export default function HomePage() {
                 <div className="px-6 pb-6 pt-0">
                   <Link
                     href={`/research/${topic.slug}`}
-                    className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-700 hover:text-white font-semibold text-xs transition border border-slate-200 hover:border-sky-600 flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-rose-50/60 hover:bg-[#A51C30] text-[#A51C30] hover:text-white font-semibold text-xs transition border border-rose-200/80 hover:border-[#A51C30] flex items-center justify-center gap-2"
                   >
                     <span>View Research &amp; Datasets</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -391,12 +391,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Peer-Reviewed Publications Spotlight — Upgraded with High-Res Photographic Figures */}
+      {/* Peer-Reviewed Publications Spotlight */}
       <section className="py-20 bg-slate-50 border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
-              <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider mb-2">
                 <BookOpen className="w-4 h-4" />
                 <span>Publications &amp; Pre-prints</span>
               </div>
@@ -409,7 +409,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/papers"
-              className="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:text-sky-700 group shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#A51C30] hover:text-[#821424] group shrink-0"
             >
               <span>Browse Full Publications Archive</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
@@ -421,7 +421,7 @@ export default function HomePage() {
             {papersData.map((paper) => (
               <div
                 key={paper.slug}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-2xl border border-slate-200 hover:border-rose-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   {/* High-res Image Banner */}
@@ -444,7 +444,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <span className="text-[10px] font-mono text-sky-300 block">{paper.publishedDate}</span>
+                      <span className="text-[10px] font-mono text-rose-300 block">{paper.publishedDate}</span>
                       <h3 className="text-sm font-bold leading-snug line-clamp-2">{paper.title}</h3>
                     </div>
                   </div>
@@ -458,7 +458,7 @@ export default function HomePage() {
                       {paper.abstract}
                     </p>
 
-                    <div className="text-[10px] font-mono text-sky-700 bg-sky-50 px-2 py-1 rounded border border-sky-100 truncate">
+                    <div className="text-[10px] font-mono text-[#A51C30] bg-rose-50 px-2.5 py-1 rounded border border-rose-200 truncate">
                       DOI: {paper.doi}
                     </div>
                   </div>
@@ -467,7 +467,7 @@ export default function HomePage() {
                 <div className="px-6 pb-6 pt-0">
                   <Link
                     href={`/papers/${paper.slug}`}
-                    className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-700 hover:text-white font-semibold text-xs transition border border-slate-200 hover:border-sky-600 flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-rose-50/60 hover:bg-[#A51C30] text-[#A51C30] hover:text-white font-semibold text-xs transition border border-rose-200/80 hover:border-[#A51C30] flex items-center justify-center gap-2"
                   >
                     <span>Read Paper &amp; Figures</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -484,7 +484,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* APOD Banner */}
-            <div className="lg:col-span-7 relative h-96 w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-xl group">
+            <div className="lg:col-span-7 relative h-96 w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-xl group">
               <Image
                 src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1600&q=80"
                 alt="Pillars of Creation in Eagle Nebula"
@@ -498,14 +498,14 @@ export default function HomePage() {
               </div>
 
               <div className="absolute bottom-6 left-6 right-6 text-white space-y-2">
-                <span className="text-xs font-mono text-sky-300">Hubble &amp; Webb Multi-Wavelength Composite</span>
+                <span className="text-xs font-mono text-rose-300">Hubble &amp; Webb Multi-Wavelength Composite</span>
                 <h3 className="text-2xl font-bold">The Pillars of Creation in Eagle Nebula (M16)</h3>
                 <p className="text-xs text-slate-300 line-clamp-2">
                   Interstellar gas and dust columns spanning 4 light-years where high-energy stellar winds sculpt new starburst systems.
                 </p>
                 <Link
                   href="/news"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300 pt-1"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-400 hover:text-rose-300 pt-1"
                 >
                   <span>Explore Daily Cosmic Dispatches →</span>
                 </Link>
@@ -518,7 +518,7 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-slate-900 tracking-tight">
                   Research Dispatches
                 </h3>
-                <Link href="/news" className="text-xs font-bold text-sky-600 hover:underline">
+                <Link href="/news" className="text-xs font-bold text-[#A51C30] hover:underline">
                   All News →
                 </Link>
               </div>
@@ -528,13 +528,13 @@ export default function HomePage() {
                   <Link
                     key={item.id}
                     href="/news"
-                    className="block p-4 rounded-xl bg-slate-50 hover:bg-sky-50/70 border border-slate-200/80 hover:border-sky-200 transition group"
+                    className="block p-4 rounded-xl bg-slate-50 hover:bg-rose-50/50 border border-slate-200/80 hover:border-rose-200 transition group"
                   >
                     <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
-                      <span className="text-sky-600 font-bold uppercase">{item.category}</span>
+                      <span className="text-[#A51C30] font-bold uppercase">{item.category}</span>
                       <span>{item.date}</span>
                     </div>
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-700 transition">
+                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#A51C30] transition">
                       {item.title}
                     </h4>
                     <p className="text-xs text-slate-500 mt-1 line-clamp-2">
@@ -549,15 +549,15 @@ export default function HomePage() {
       </section>
 
       {/* Open Science & Academic API Callout */}
-      <section className="py-16 bg-slate-900 text-white relative overflow-hidden">
+      <section className="py-16 bg-slate-950 text-white relative overflow-hidden border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-sky-500/20 text-sky-400">
+                <span className="p-1.5 rounded-lg bg-[#A51C30]/20 text-rose-300">
                   <Database className="w-4 h-4" />
                 </span>
-                <span className="text-xs font-mono uppercase tracking-wider text-sky-400">
+                <span className="text-xs font-mono uppercase tracking-wider text-rose-300 font-bold">
                   Open Science &amp; Public API
                 </span>
               </div>
@@ -570,14 +570,14 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/api-reference"
-                  className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs shadow-lg shadow-rose-950/40 transition flex items-center gap-2"
                 >
                   <span>View API Reference</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/datasets"
-                  className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition"
+                  className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-xs border border-slate-700 transition"
                 >
                   Browse Datasets (FITS/JSON)
                 </Link>
@@ -585,17 +585,17 @@ export default function HomePage() {
             </div>
 
             {/* Code Block Snippet */}
-            <div className="lg:col-span-5 bg-slate-950 rounded-xl border border-slate-800 p-4 font-mono text-xs text-slate-300 shadow-2xl overflow-x-auto">
+            <div className="lg:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 p-5 font-mono text-xs text-slate-300 shadow-2xl overflow-x-auto">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-[11px] text-slate-500">
-                <span className="text-sky-400">GET /api/v2/exoplanets/search</span>
-                <span>HTTPS 200 OK</span>
+                <span className="text-rose-300 font-semibold">GET /api/v2/exoplanets/search</span>
+                <span className="text-emerald-400 font-mono">HTTPS 200 OK</span>
               </div>
-              <pre className="mt-3 text-sky-300 text-[11px] leading-relaxed">
+              <pre className="mt-3 text-rose-200/90 text-[11px] leading-relaxed">
 {`curl -X GET "https://divanshutora.in/api/v2/exoplanets" \\
   -H "Accept: application/json" \\
   -d "habitable_zone=true&star_type=M-dwarf"`}
               </pre>
-              <div className="mt-3 pt-3 border-t border-slate-800 text-[10px] text-slate-500">
+              <div className="mt-3 pt-3 border-t border-slate-800 text-[10px] text-slate-400">
                 Returns calibrated planetary radii, equilibrium temperatures, and atmospheric biosignature metrics.
               </div>
             </div>

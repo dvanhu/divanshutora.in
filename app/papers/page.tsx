@@ -69,7 +69,7 @@ export default function PapersPage() {
                 </div>
 
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-sky-300 block">{paper.journal}</span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-rose-200 block">{paper.journal}</span>
                   <span className="text-xs text-slate-300 font-mono block mt-0.5">Published: {paper.publishedDate}</span>
                 </div>
               </div>
@@ -78,7 +78,7 @@ export default function PapersPage() {
               <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug hover:text-sky-600 transition">
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug hover:text-[#A51C30] transition">
                       <Link href={`/papers/${paper.slug}`}>
                         {paper.title}
                       </Link>
@@ -101,7 +101,7 @@ export default function PapersPage() {
                     <ul className="space-y-1.5">
                       {paper.keyFindings.map((f, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                          <Sparkles className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
+                          <Sparkles className="w-3.5 h-3.5 text-[#A51C30] shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -111,12 +111,12 @@ export default function PapersPage() {
 
                 {/* Footer CTA */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
-                  <span className="text-xs font-mono text-sky-700 bg-sky-50 px-2.5 py-1 rounded border border-sky-100 truncate max-w-xs sm:max-w-md">
+                  <span className="text-xs font-mono text-[#A51C30] bg-rose-50 px-2.5 py-1 rounded border border-rose-100 truncate max-w-xs sm:max-w-md">
                     DOI: {paper.doi}
                   </span>
                   <Link
                     href={`/papers/${paper.slug}`}
-                    className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#A51C30] text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-sm"
                   >
                     <span>Read Full Paper &amp; Figures</span>
                     <ArrowRight className="w-3.5 h-3.5" />

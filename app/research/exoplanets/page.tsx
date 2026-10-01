@@ -46,7 +46,7 @@ export default function ExoplanetsResearchPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
 
             <div className="absolute top-6 left-6 flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-sky-500/90 text-white backdrop-blur-xs">
+              <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-[#A51C30]/90 text-white backdrop-blur-xs">
                 {topic.category}
               </span>
             </div>
@@ -95,7 +95,7 @@ export default function ExoplanetsResearchPage() {
                   <div key={idx} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                     <div className="flex items-center justify-between">
                       <h3 className="text-base font-bold text-slate-900">{b.title}</h3>
-                      <span className="text-xs font-mono font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded">{b.year}</span>
+                      <span className="text-xs font-mono font-bold text-[#A51C30] bg-rose-100 px-2 py-0.5 rounded">{b.year}</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">{b.description}</p>
                   </div>
@@ -109,7 +109,7 @@ export default function ExoplanetsResearchPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {topic.methodologies.map((m, idx) => (
                   <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
-                    <div className="text-xs font-bold text-sky-700">{m.title}</div>
+                    <div className="text-xs font-bold text-[#A51C30]">{m.title}</div>
                     <p className="text-xs text-slate-600">{m.detail}</p>
                   </div>
                 ))}
@@ -122,7 +122,7 @@ export default function ExoplanetsResearchPage() {
               <div className="space-y-3">
                 {topic.keyQuestions.map((q, idx) => (
                   <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <CheckCircle2 className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#A51C30] shrink-0 mt-0.5" />
                     <span className="text-sm text-slate-700">{q}</span>
                   </div>
                 ))}
@@ -137,7 +137,7 @@ export default function ExoplanetsResearchPage() {
               <div className="space-y-2">
                 {topic.activeFacilities.map((fac, idx) => (
                   <div key={idx} className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs font-semibold text-slate-800">
-                    <Telescope className="w-4 h-4 text-sky-600" />
+                    <Telescope className="w-4 h-4 text-[#A51C30]" />
                     <span>{fac}</span>
                   </div>
                 ))}
@@ -146,7 +146,7 @@ export default function ExoplanetsResearchPage() {
               <div className="pt-2">
                 <Link
                   href="/datasets#nasa-exoplanet-archive"
-                  className="w-full py-2.5 rounded-xl bg-sky-50 text-sky-700 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-sky-100 transition"
+                  className="w-full py-2.5 rounded-xl bg-rose-50 text-[#A51C30] font-semibold text-xs flex items-center justify-center gap-2 hover:bg-rose-100 transition"
                 >
                   <span>Query NASA Exoplanet Catalog</span>
                   <ArrowRight className="w-3.5 h-3.5" />

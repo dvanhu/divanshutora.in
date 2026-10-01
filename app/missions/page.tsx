@@ -30,7 +30,7 @@ export default function MissionsPage() {
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Rocket className="w-4 h-4" />
             <span>Planetary & Astrophysics Fleet</span>
           </div>
@@ -71,7 +71,7 @@ export default function MissionsPage() {
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-sky-300 block">{mission.agency}</span>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-rose-200 block">{mission.agency}</span>
                     <h2 className="text-lg font-bold truncate">{mission.title}</h2>
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export default function MissionsPage() {
               <div className="p-6 pt-0">
                 <Link
                   href={`/missions/${mission.slug}`}
-                  className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-700 hover:text-white font-semibold text-xs transition border border-slate-200 hover:border-sky-600 flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-[#A51C30] text-slate-700 hover:text-white font-semibold text-xs transition border border-slate-200 hover:border-[#A51C30] flex items-center justify-center gap-2"
                 >
                   <span>Explore Full Mission Dossier</span>
                   <ArrowRight className="w-3.5 h-3.5" />

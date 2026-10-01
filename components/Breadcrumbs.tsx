@@ -36,7 +36,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs text-slate-500 mb-6 overflow-x-auto whitespace-nowrap py-1">
         <Link
           href="/"
-          className="flex items-center text-slate-500 hover:text-sky-600 transition"
+          className="flex items-center text-slate-500 hover:text-[#A51C30] transition"
         >
           <Home className="w-3.5 h-3.5 mr-1" />
           <span>Home</span>
@@ -47,7 +47,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
             {item.href ? (
               <Link
                 href={item.href}
-                className="text-slate-600 hover:text-sky-600 font-medium transition"
+                className="text-slate-600 hover:text-[#A51C30] font-medium transition"
               >
                 {item.label}
               </Link>

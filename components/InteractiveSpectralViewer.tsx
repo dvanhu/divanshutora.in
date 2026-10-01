@@ -92,18 +92,18 @@ export default function InteractiveSpectralViewer() {
   return (
     <div className="w-full bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
       {/* Tool Header */}
-      <div className="p-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="p-6 bg-gradient-to-r from-slate-950 via-rose-950/40 to-slate-950 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1.5 rounded-lg bg-sky-500/20 text-sky-400">
+            <span className="p-1.5 rounded-lg bg-[#A51C30]/20 text-rose-300">
               <Sparkles className="w-4 h-4" />
             </span>
-            <span className="text-xs font-mono uppercase tracking-wider text-sky-300">
+            <span className="text-xs font-mono uppercase tracking-wider text-rose-200">
               Interactive Astrophysics Lab
             </span>
           </div>
           <h3 className="text-xl font-bold text-white tracking-tight">
-            Transmission Spectrometer & Molecular Fingerprint Analyzer
+            Transmission Spectrometer &amp; Molecular Fingerprint Analyzer
           </h3>
           <p className="text-xs text-slate-300">
             Simulate JWST/NIRSpec transmission spectroscopy across exoplanetary atmospheres.
@@ -135,13 +135,13 @@ export default function InteractiveSpectralViewer() {
                 onClick={() => setSelectedCompound(c)}
                 className={`w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition flex items-center justify-between border ${
                   selectedCompound.id === c.id
-                    ? "bg-sky-600 text-white border-sky-600 shadow-sm"
-                    : "bg-white text-slate-700 border-slate-200 hover:border-sky-300 hover:bg-sky-50/50"
+                    ? "bg-[#A51C30] text-white border-[#A51C30] shadow-sm"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-rose-300 hover:bg-rose-50/50"
                 }`}
               >
                 <span>{c.name} ({c.formula})</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                  selectedCompound.id === c.id ? "bg-sky-700 text-white" : "bg-slate-100 text-slate-500"
+                  selectedCompound.id === c.id ? "bg-[#821424] text-white" : "bg-slate-100 text-slate-500"
                 }`}>
                   {c.category}
                 </span>
@@ -159,7 +159,7 @@ export default function InteractiveSpectralViewer() {
             <select
               value={stellarType}
               onChange={(e) => setStellarType(e.target.value as any)}
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-sky-500"
+              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-[#A51C30]"
             >
               <option value="G-Type (Sun-like)">G2V Yellow Dwarf (T_eff = 5,780 K)</option>
               <option value="M-Dwarf (Red Dwarf)">M4V Red Dwarf (T_eff = 3,100 K)</option>
@@ -170,7 +170,7 @@ export default function InteractiveSpectralViewer() {
           <div>
             <div className="flex justify-between text-xs text-slate-600 mb-1">
               <span className="font-bold uppercase tracking-wider">Detector Instrumental Noise</span>
-              <span className="font-mono text-sky-600 font-bold">{noiseLevel} ppm</span>
+              <span className="font-mono text-[#A51C30] font-bold">{noiseLevel} ppm</span>
             </div>
             <input
               type="range"
@@ -178,7 +178,7 @@ export default function InteractiveSpectralViewer() {
               max="50"
               value={noiseLevel}
               onChange={(e) => setNoiseLevel(Number(e.target.value))}
-              className="w-full accent-sky-600 cursor-pointer"
+              className="w-full accent-[#A51C30] cursor-pointer"
             />
           </div>
         </div>
@@ -186,7 +186,7 @@ export default function InteractiveSpectralViewer() {
         {/* Selected Compound Details */}
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-sky-600 mb-1">
+            <div className="flex items-center gap-2 text-[#A51C30] mb-1">
               <Info className="w-4 h-4" />
               <span className="text-xs font-bold uppercase tracking-wider">Spectral Diagnostics</span>
             </div>
@@ -208,7 +208,7 @@ export default function InteractiveSpectralViewer() {
       <div className="p-6 bg-slate-900 text-white">
         <div className="flex justify-between items-center mb-3">
           <div className="flex items-center gap-2">
-            <BarChart2 className="w-4 h-4 text-sky-400" />
+            <BarChart2 className="w-4 h-4 text-rose-300" />
             <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
               Simulated Normalized Flux vs. Absorption Wavelength
             </span>
@@ -266,7 +266,7 @@ export default function InteractiveSpectralViewer() {
                 return `L ${x - 20} 25 Q ${x} ${dip} ${x + 20} 25`;
               }).join(" ")} L 500 25`}
               fill="none"
-              stroke="#38bdf8"
+              stroke="#ff7088"
               strokeWidth="2.5"
             />
             {/* Filled area */}
@@ -276,7 +276,7 @@ export default function InteractiveSpectralViewer() {
                 const dip = (l.depth / 100) * 55 + 20;
                 return `L ${x - 20} 25 Q ${x} ${dip} ${x + 20} 25`;
               }).join(" ")} L 500 25 L 500 100 L 0 100 Z`}
-              fill="rgba(56, 189, 248, 0.15)"
+              fill="rgba(165, 28, 48, 0.25)"
             />
           </svg>
 
@@ -295,7 +295,7 @@ export default function InteractiveSpectralViewer() {
           {selectedCompound.primaryLines.map((line, idx) => (
             <div key={idx} className="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/80">
               <div className="text-[10px] text-slate-400 font-mono">{line.label}</div>
-              <div className="text-sm font-bold text-sky-300 font-mono">{line.wavelength} nm</div>
+              <div className="text-sm font-bold text-rose-200 font-mono">{line.wavelength} nm</div>
               <div className="text-[11px] text-emerald-400">Dip: -{line.depth}%</div>
             </div>
           ))}

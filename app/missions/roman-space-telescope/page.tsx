@@ -87,7 +87,7 @@ export default function RomanTelescopePage() {
               <div className="space-y-3">
                 {mission.objectives.map((obj, idx) => (
                   <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <CheckCircle2 className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#A51C30] shrink-0 mt-0.5" />
                     <span className="text-sm text-slate-700 leading-relaxed">{obj}</span>
                   </div>
                 ))}
@@ -95,7 +95,7 @@ export default function RomanTelescopePage() {
             </div>
 
             <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4">
-              <div className="flex items-center gap-2 text-sky-600 mb-1">
+              <div className="flex items-center gap-2 text-[#A51C30] mb-1">
                 <Cpu className="w-5 h-5" />
                 <span className="text-xs font-bold uppercase tracking-wider">300MP Wide-Field Detector Suite</span>
               </div>
@@ -103,7 +103,7 @@ export default function RomanTelescopePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 {mission.keyInstruments.map((inst, idx) => (
                   <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
-                    <div className="text-xs font-bold font-mono text-sky-700">{inst.name}</div>
+                    <div className="text-xs font-bold font-mono text-[#A51C30]">{inst.name}</div>
                     <p className="text-xs text-slate-600">{inst.purpose}</p>
                     <div className="text-[10px] text-slate-400 font-mono pt-1 border-t border-slate-200">
                       Manufacturer: {inst.manufacturer}
@@ -135,7 +135,7 @@ export default function RomanTelescopePage() {
               <div className="pt-2">
                 <Link
                   href="/research/dark-matter-energy"
-                  className="w-full py-2.5 rounded-xl bg-sky-50 text-sky-700 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-sky-100 transition"
+                  className="w-full py-2.5 rounded-xl bg-rose-50 text-[#A51C30] font-semibold text-xs flex items-center justify-center gap-2 hover:bg-rose-100 transition"
                 >
                   <span>Explore Dark Energy Research</span>
                   <ArrowRight className="w-3.5 h-3.5" />

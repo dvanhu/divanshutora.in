@@ -148,10 +148,10 @@ export default function InteractiveSolarOrbit() {
       <div className="p-6 bg-slate-900 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1.5 rounded-lg bg-sky-500/20 text-sky-400">
+            <span className="p-1.5 rounded-lg bg-[#A51C30]/20 text-rose-300">
               <Compass className="w-4 h-4" />
             </span>
-            <span className="text-xs font-mono uppercase tracking-wider text-sky-300">
+            <span className="text-xs font-mono uppercase tracking-wider text-rose-200">
               Orbital Mechanics Simulator
             </span>
           </div>
@@ -167,7 +167,7 @@ export default function InteractiveSolarOrbit() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium flex items-center gap-1.5 transition shadow-sm"
+            className="px-3.5 py-1.5 rounded-lg bg-[#A51C30] hover:bg-[#A51C30] text-white text-xs font-medium flex items-center gap-1.5 transition shadow-sm"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             <span>{isPlaying ? "Pause" : "Resume"}</span>
@@ -228,24 +228,24 @@ export default function InteractiveSolarOrbit() {
             </div>
 
             {/* Selected Planet Card */}
-            <div className="p-4 rounded-xl bg-sky-50/60 border border-sky-100 space-y-3">
+            <div className="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="text-base font-bold text-slate-900">{selectedPlanet.name}</h4>
-                <span className="text-xs font-mono font-bold text-sky-700">
+                <span className="text-xs font-mono font-bold text-[#A51C30]">
                   {selectedPlanet.auDistance} AU
                 </span>
               </div>
 
               <div className="space-y-1.5 text-xs text-slate-600">
-                <div className="flex justify-between border-b border-sky-100/80 pb-1">
+                <div className="flex justify-between border-b border-rose-100/80 pb-1">
                   <span className="text-slate-500">Orbital Period:</span>
                   <span className="font-mono font-bold text-slate-800">{selectedPlanet.orbitalPeriodDays} Earth Days</span>
                 </div>
-                <div className="flex justify-between border-b border-sky-100/80 pb-1">
+                <div className="flex justify-between border-b border-rose-100/80 pb-1">
                   <span className="text-slate-500">Volumetric Radius:</span>
                   <span className="font-mono font-bold text-slate-800">{selectedPlanet.radiusKm.toLocaleString()} km</span>
                 </div>
-                <div className="flex justify-between border-b border-sky-100/80 pb-1">
+                <div className="flex justify-between border-b border-rose-100/80 pb-1">
                   <span className="text-slate-500">Orbital Eccentricity (e):</span>
                   <span className="font-mono font-bold text-slate-800">{selectedPlanet.eccentricity}</span>
                 </div>
@@ -261,7 +261,7 @@ export default function InteractiveSolarOrbit() {
           <div className="pt-4 border-t border-slate-100">
             <div className="flex justify-between text-xs text-slate-600 mb-1">
               <span className="font-bold">Time Warp Multiplier</span>
-              <span className="font-mono font-bold text-sky-600">{simSpeed}x</span>
+              <span className="font-mono font-bold text-[#A51C30]">{simSpeed}x</span>
             </div>
             <input
               type="range"
@@ -270,7 +270,7 @@ export default function InteractiveSolarOrbit() {
               step="0.5"
               value={simSpeed}
               onChange={(e) => setSimSpeed(Number(e.target.value))}
-              className="w-full accent-sky-600 cursor-pointer"
+              className="w-full accent-[#A51C30] cursor-pointer"
             />
           </div>
         </div>

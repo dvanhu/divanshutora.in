@@ -40,7 +40,7 @@ export default function ResearchPage() {
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Compass className="w-4 h-4" />
             <span>Academic & Observational Divisions</span>
           </div>
@@ -61,7 +61,7 @@ export default function ResearchPage() {
             >
               <div className="p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">
+                  <div className="w-12 h-12 rounded-xl bg-rose-50 text-[#A51C30] flex items-center justify-center group-hover:bg-[#A51C30] group-hover:text-white transition">
                     {topic.slug === "exoplanets" && <Globe2 className="w-6 h-6" />}
                     {topic.slug === "black-holes" && <CircleDot className="w-6 h-6" />}
                     {topic.slug === "dark-matter-energy" && <Sparkles className="w-6 h-6" />}
@@ -70,16 +70,16 @@ export default function ResearchPage() {
                     {topic.slug === "solar-physics" && <Sun className="w-6 h-6" />}
                     {topic.slug === "quantum-cosmology" && <Layers className="w-6 h-6" />}
                   </div>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-slate-100 text-slate-600 group-hover:bg-sky-50 group-hover:text-sky-700">
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-slate-100 text-slate-600 group-hover:bg-rose-50 group-hover:text-[#A51C30]">
                     {topic.category}
                   </span>
                 </div>
 
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 group-hover:text-sky-600 transition">
+                  <h2 className="text-xl font-bold text-slate-900 group-hover:text-[#A51C30] transition">
                     {topic.title}
                   </h2>
-                  <p className="text-xs text-sky-700 font-medium mt-0.5">
+                  <p className="text-xs text-[#A51C30] font-medium mt-0.5">
                     {topic.subtitle}
                   </p>
                   <p className="text-xs text-slate-600 mt-2 line-clamp-3">
@@ -101,7 +101,7 @@ export default function ResearchPage() {
               <div className="p-6 pt-0">
                 <Link
                   href={`/research/${topic.slug}`}
-                  className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-700 hover:text-white font-semibold text-xs transition border border-slate-200 hover:border-sky-600 flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-[#A51C30] text-slate-700 hover:text-white font-semibold text-xs transition border border-slate-200 hover:border-[#A51C30] flex items-center justify-center gap-2"
                 >
                   <span>Explore Research Division</span>
                   <ArrowRight className="w-3.5 h-3.5" />

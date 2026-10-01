@@ -130,7 +130,7 @@ export default function SearchModal({
       <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[80vh]">
         {/* Search Input Bar */}
         <div className="flex items-center px-4 py-3.5 border-b border-slate-100 bg-slate-50/50">
-          <Search className="w-5 h-5 text-sky-600 mr-3 shrink-0" />
+          <Search className="w-5 h-5 text-[#A51C30] mr-3 shrink-0" />
           <input
             type="text"
             placeholder="Search missions, JWST spectra, exoplanets, datasets, papers..."
@@ -162,10 +162,10 @@ export default function SearchModal({
                 key={idx}
                 href={item.href}
                 onClick={onClose}
-                className="group flex items-start justify-between p-3 rounded-xl hover:bg-sky-50/80 border border-transparent hover:border-sky-100 transition-all text-left"
+                className="group flex items-start justify-between p-3 rounded-xl hover:bg-rose-50/80 border border-transparent hover:border-rose-100 transition-all text-left"
               >
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-slate-100 text-sky-700 group-hover:bg-sky-100 group-hover:text-sky-800 transition shrink-0 mt-0.5">
+                  <div className="p-2 rounded-lg bg-slate-100 text-[#A51C30] group-hover:bg-rose-100 group-hover:text-[#A51C30] transition shrink-0 mt-0.5">
                     {item.category.includes("Mission") ? (
                       <Rocket className="w-4 h-4" />
                     ) : item.category.includes("Telescope") || item.category.includes("Observatory") ? (
@@ -180,10 +180,10 @@ export default function SearchModal({
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-slate-900 group-hover:text-sky-700 transition">
+                      <span className="text-sm font-semibold text-slate-900 group-hover:text-[#A51C30] transition">
                         {item.title}
                       </span>
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-sky-100 group-hover:text-sky-800">
+                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-rose-100 group-hover:text-[#A51C30]">
                         {item.category}
                       </span>
                     </div>
@@ -192,7 +192,7 @@ export default function SearchModal({
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-sky-600 transition shrink-0 mt-2 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0" />
+                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#A51C30] transition shrink-0 mt-2 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0" />
               </Link>
             ))
           )}
@@ -204,7 +204,7 @@ export default function SearchModal({
             <span><kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 shadow-2xs font-mono text-[10px]">ESC</kbd> to close</span>
             <span><kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 shadow-2xs font-mono text-[10px]">↑</kbd> <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 shadow-2xs font-mono text-[10px]">↓</kbd> to navigate</span>
           </div>
-          <span className="text-slate-400">Harvard Astrophysics Research Index</span>
+          <span className="text-slate-400">Astrophysics Research Index</span>
         </div>
       </div>
     </div>

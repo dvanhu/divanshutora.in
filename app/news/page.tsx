@@ -30,7 +30,7 @@ export default function NewsPage() {
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
             <span>Cosmic Dispatches</span>
           </div>
@@ -55,7 +55,7 @@ export default function NewsPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
 
             <div className="absolute top-6 left-6 flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-sky-500/90 text-white backdrop-blur-xs">
+              <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-[#A51C30]/90 text-white backdrop-blur-xs">
                 FEATURED DISPATCH
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/20 text-white backdrop-blur-xs">
@@ -99,7 +99,7 @@ export default function NewsPage() {
                     <span>{item.date}</span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-sky-600 transition">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-[#A51C30] transition">
                     {item.title}
                   </h3>
 

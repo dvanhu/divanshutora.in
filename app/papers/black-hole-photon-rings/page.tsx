@@ -48,7 +48,7 @@ export default function BlackHolePhotonRingsPaperPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
 
             <div className="absolute top-6 left-6 flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500 text-white backdrop-blur-xs">
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#A51C30] text-white backdrop-blur-xs">
                 {paper.category}
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/20 text-white backdrop-blur-xs">
@@ -66,7 +66,7 @@ export default function BlackHolePhotonRingsPaperPage() {
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1 text-xs">
             <div className="font-mono text-slate-700 font-semibold">{paper.authors.join("; ")}</div>
             <div className="text-slate-500">{paper.institution}</div>
-            <div className="font-mono text-sky-600 pt-1">DOI: {paper.doi} • Published: {paper.publishedDate}</div>
+            <div className="font-mono text-[#A51C30] pt-1">DOI: {paper.doi} • Published: {paper.publishedDate}</div>
           </div>
 
           <div className="space-y-3 pt-2">
@@ -80,8 +80,8 @@ export default function BlackHolePhotonRingsPaperPage() {
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">Key Scientific Findings</h2>
             <div className="space-y-2">
               {paper.keyFindings.map((f, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-sky-50/50 border border-sky-100">
-                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+                <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-rose-50/50 border border-rose-100">
+                  <CheckCircle2 className="w-4 h-4 text-[#A51C30] shrink-0 mt-0.5" />
                   <span className="text-xs sm:text-sm text-slate-700">{f}</span>
                 </div>
               ))}
@@ -119,7 +119,7 @@ export default function BlackHolePhotonRingsPaperPage() {
 
           <div className="space-y-3 pt-6 border-t border-slate-100">
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">BibTeX Citation</h2>
-            <pre className="p-4 rounded-xl bg-slate-950 text-sky-300 font-mono text-[11px] overflow-x-auto leading-relaxed">
+            <pre className="p-4 rounded-xl bg-slate-950 text-rose-200 font-mono text-[11px] overflow-x-auto leading-relaxed">
 {`@article{Malhotra2024PhotonRings,
   author = {Malhotra, V. and Price, K.},
   title = {Interferometric Signatures of Higher-Order Photon Subrings in Polarized Supermassive Black Hole Accretion},

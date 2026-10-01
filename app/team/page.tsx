@@ -30,7 +30,7 @@ export default function TeamPage() {
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Users className="w-4 h-4" />
             <span>Faculty & Research Fellows</span>
           </div>
@@ -62,7 +62,7 @@ export default function TeamPage() {
               <div className="space-y-3 flex-1">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900">{member.name}</h2>
-                  <div className="text-xs font-semibold text-sky-700">{member.role}</div>
+                  <div className="text-xs font-semibold text-[#A51C30]">{member.role}</div>
                   <div className="text-[11px] text-slate-500 font-mono mt-0.5">{member.discipline}</div>
                 </div>
 
@@ -72,7 +72,7 @@ export default function TeamPage() {
 
                 <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-[11px] text-slate-600 space-y-1">
                   <div className="font-semibold text-slate-800">
-                    <span className="text-sky-600">Research Highlight: </span>
+                    <span className="text-[#A51C30]">Research Highlight: </span>
                     {member.highlight}
                   </div>
                   <div className="text-slate-400 font-mono">
