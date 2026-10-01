@@ -1,69 +1,512 @@
+import React from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { 
+  Telescope, 
+  Rocket, 
+  Sparkles, 
+  BookOpen, 
+  Database, 
+  Activity, 
+  ArrowRight, 
+  Compass, 
+  Globe2, 
+  CircleDot, 
+  Dna, 
+  Sun,
+  Layers,
+  ChevronRight,
+  ExternalLink,
+  ShieldCheck
+} from "lucide-react";
+import { missionsData } from "@/data/missionsData";
+import { researchData } from "@/data/researchData";
+import { papersData } from "@/data/papersData";
+import { newsData } from "@/data/newsData";
+import InteractiveSpectralViewer from "@/components/InteractiveSpectralViewer";
+import JsonLd from "@/components/JsonLd";
 
-export default function Home() {
+export default function HomePage() {
+  const jsonLdOrg = {
+    "@context": "https://schema.org",
+    "@type": "ResearchOrganization",
+    "name": "AstroNova Institute for Deep Space Research",
+    "alternateName": "AstroNova Astrophysics",
+    "url": "https://astronova-research.org",
+    "logo": "https://astronova-research.org/favicon.svg",
+    "sameAs": [
+      "https://twitter.com/NASA",
+      "https://www.esa.int"
+    ],
+    "description": "Open-access astrophysics institute synthesizing deep space mission telemetry, exoplanetary transmission spectrometry, and cosmological datasets."
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <JsonLd schema={jsonLdOrg} />
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-sky-50/60 via-white to-slate-50 pt-12 pb-20 border-b border-slate-200/80">
+        {/* Subtle background cosmic grid overlay */}
+        <div className="absolute inset-0 cosmic-grid opacity-60 pointer-events-none"></div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Top Pill / Active Bulletin */}
+          <div className="flex justify-center mb-6">
+            <Link
+              href="/missions/james-webb"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200/80 shadow-xs text-xs text-slate-700 hover:border-sky-400 hover:text-sky-700 transition"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <span className="flex h-2 w-2 relative">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+              </span>
+              <span className="font-semibold text-sky-800">JWST Science Update:</span>
+              <span>Galaxy confirmed at Redshift z = 14.32 (290 Myr post-Big Bang)</span>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+            </Link>
+          </div>
+
+          {/* Main Title & Subhead */}
+          <div className="text-center max-w-4xl mx-auto space-y-6">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
+              Deciphering the <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-sky-500">
+                Architecture of the Cosmos
+              </span>
+            </h1>
+
+            <p className="text-base sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              AstroNova is an open scientific research institute dedicated to deep space telemetry, exoplanetary atmospheric spectroscopy, black hole astrophysics, and global telescope data aggregation.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <Link
+                href="/missions"
+                className="px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-md shadow-sky-600/20 hover:shadow-lg transition flex items-center gap-2"
+              >
+                <Rocket className="w-4 h-4" />
+                <span>Explore Space Missions</span>
+              </Link>
+              <Link
+                href="/interactive/spectral-analyzer"
+                className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-semibold text-sm border border-slate-200 shadow-xs transition flex items-center gap-2"
+              >
+                <Sparkles className="w-4 h-4 text-indigo-600" />
+                <span>Interactive Spectral Lab</span>
+              </Link>
+              <Link
+                href="/datasets"
+                className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-xs transition flex items-center gap-2"
+              >
+                <Database className="w-4 h-4 text-sky-400" />
+                <span>Open Data Archives</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Scientific Telemetry Metric Strip */}
+          <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            <div className="p-4 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-center">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 block">Cosmic Age</span>
+              <span className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">13.787 Gy</span>
+              <span className="text-[11px] text-emerald-600 font-medium block mt-0.5">± 0.020 Gyr (Planck)</span>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-center">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 block">Confirmed Exoplanets</span>
+              <span className="text-2xl sm:text-3xl font-black text-sky-700 font-mono">5,680+</span>
+              <span className="text-[11px] text-slate-500 font-medium block mt-0.5">NASA NExScI Catalog</span>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-center">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 block">JWST Distance</span>
+              <span className="text-2xl sm:text-3xl font-black text-indigo-700 font-mono">1.50M km</span>
+              <span className="text-[11px] text-indigo-600 font-medium block mt-0.5">Sun-Earth L2 Halo</span>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs text-center">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 block">Voyager 1 Distance</span>
+              <span className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">163.2 AU</span>
+              <span className="text-[11px] text-amber-600 font-medium block mt-0.5">24.4B km (Interstellar)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Flagship Space Missions Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider mb-2">
+                <Rocket className="w-4 h-4" />
+                <span>Deep Space Exploration Fleet</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Vanguard Space Missions
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base mt-1 max-w-xl">
+                Real-time operational status, scientific payloads, and telemetry from humanity&apos;s robotic explorers and crewed lunar campaigns.
+              </p>
+            </div>
+            <Link
+              href="/missions"
+              className="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:text-sky-700 group shrink-0"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <span>View All 6 Flagship Missions</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+            </Link>
+          </div>
+
+          {/* Missions Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {missionsData.slice(0, 3).map((mission) => (
+              <div
+                key={mission.slug}
+                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  {/* Hero Image */}
+                  <div className="relative h-52 w-full overflow-hidden bg-slate-950">
+                    <Image
+                      src={mission.heroImage}
+                      alt={mission.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                    
+                    {/* Status Badge */}
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold font-mono tracking-wider bg-white/95 text-slate-900 shadow-sm flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      {mission.status}
+                    </div>
+
+                    <div className="absolute bottom-3 left-3 right-3 text-white">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-sky-300 block">{mission.agency}</span>
+                      <h3 className="text-lg font-bold truncate">{mission.title}</h3>
+                    </div>
+                  </div>
+
+                  {/* Body Info */}
+                  <div className="p-6 space-y-4">
+                    <p className="text-xs text-slate-600 line-clamp-2">
+                      {mission.description}
+                    </p>
+
+                    {/* Key Telemetry Stats */}
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                      {mission.telemetry.slice(0, 2).map((t, idx) => (
+                        <div key={idx} className="p-2 rounded-lg bg-slate-50 border border-slate-100">
+                          <span className="text-[10px] text-slate-400 uppercase font-mono block">{t.label}</span>
+                          <span className="text-xs font-bold text-slate-800 font-mono truncate block">{t.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-6 pt-0">
+                  <Link
+                    href={`/missions/${mission.slug}`}
+                    className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-700 hover:text-white font-semibold text-xs transition border border-slate-200 hover:border-sky-600 flex items-center justify-center gap-2 group/btn"
+                  >
+                    <span>Read Mission Dossier</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Interactive Tool Feature Section */}
+      <section className="py-20 bg-slate-50 border-y border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-2">
+            <span className="text-xs font-bold font-mono uppercase tracking-wider text-sky-600 bg-sky-100 px-3 py-1 rounded-full">
+              Computational Astrophysics
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Interactive Atmospheric Transmission Spectrometer
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base">
+              Test how light from distant stars is filtered by exoplanetary atmospheres. Observe real molecular absorption dips for water vapor, methane, carbon dioxide, and ozone.
+            </p>
+          </div>
+
+          {/* Embedded Interactive Viewer */}
+          <InteractiveSpectralViewer />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Core Research Disciplines Grid */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider mb-2">
+                <Compass className="w-4 h-4" />
+                <span>Astrophysics Disciplines</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Core Research Programs
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base mt-1 max-w-xl">
+                Explore dedicated divisions probing fundamental physics, extreme cosmic environments, and the search for prebiotic chemistry.
+              </p>
+            </div>
+            <Link
+              href="/research"
+              className="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:text-sky-700 group shrink-0"
+            >
+              <span>Explore All 7 Research Fields</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+            </Link>
+          </div>
+
+          {/* Research Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {researchData.map((topic) => (
+              <Link
+                key={topic.slug}
+                href={`/research/${topic.slug}`}
+                className="group p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">
+                      {topic.slug === "exoplanets" && <Globe2 className="w-6 h-6" />}
+                      {topic.slug === "black-holes" && <CircleDot className="w-6 h-6" />}
+                      {topic.slug === "dark-matter-energy" && <Sparkles className="w-6 h-6" />}
+                      {topic.slug === "astrobiology" && <Dna className="w-6 h-6" />}
+                      {topic.slug === "gravitational-waves" && <Activity className="w-6 h-6" />}
+                      {topic.slug === "solar-physics" && <Sun className="w-6 h-6" />}
+                      {topic.slug === "quantum-cosmology" && <Layers className="w-6 h-6" />}
+                    </div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-slate-100 text-slate-600 group-hover:bg-sky-50 group-hover:text-sky-700">
+                      {topic.category}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition">
+                      {topic.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                      {topic.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-sky-600">
+                  <span>View Research & Datasets</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Peer-Reviewed Publications Spotlight */}
+      <section className="py-20 bg-slate-50 border-t border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider mb-2">
+                <BookOpen className="w-4 h-4" />
+                <span>Publications & Pre-prints</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Recent Scientific Papers
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base mt-1 max-w-xl">
+                Open access astrophysical treatises, spectroscopic reductions, and theoretical modeling with complete figures and citations.
+              </p>
+            </div>
+            <Link
+              href="/papers"
+              className="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:text-sky-700 group shrink-0"
+            >
+              <span>Browse Full Publications Archive</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+            </Link>
+          </div>
+
+          {/* Papers Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {papersData.map((paper) => (
+              <div
+                key={paper.slug}
+                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-2">
+                    <span className="text-sky-600 font-bold">{paper.journal}</span>
+                    <span>{paper.publishedDate}</span>
+                  </div>
+
+                  <h3 className="text-base font-bold text-slate-900 leading-snug hover:text-sky-600 transition">
+                    <Link href={`/papers/${paper.slug}`}>
+                      {paper.title}
+                    </Link>
+                  </h3>
+
+                  <p className="text-xs text-slate-500 mt-2 font-mono">
+                    {paper.authors.join(", ")}
+                  </p>
+
+                  <p className="text-xs text-slate-600 mt-3 line-clamp-3">
+                    {paper.abstract}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-[11px] font-mono text-slate-500">
+                    Citations: <strong className="text-slate-900">{paper.citationsCount}</strong>
+                  </span>
+                  <Link
+                    href={`/papers/${paper.slug}`}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-700"
+                  >
+                    <span>Read Paper</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Astronomy Picture of the Day & Breaking News */}
+      <section className="py-20 bg-white border-t border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* APOD Banner */}
+            <div className="lg:col-span-7 relative h-96 w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-xl group">
+              <Image
+                src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1600&q=80"
+                alt="Pillars of Creation in Eagle Nebula"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+              
+              <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-slate-900 text-xs font-bold font-mono">
+                APOD CURATED FEATURE
+              </div>
+
+              <div className="absolute bottom-6 left-6 right-6 text-white space-y-2">
+                <span className="text-xs font-mono text-sky-300">Hubble & Webb Multi-Wavelength Composite</span>
+                <h3 className="text-2xl font-bold">The Pillars of Creation in Eagle Nebula (M16)</h3>
+                <p className="text-xs text-slate-300 line-clamp-2">
+                  Interstellar gas and dust columns spanning 4 light-years where high-energy stellar winds sculpt new starburst systems.
+                </p>
+                <Link
+                  href="/news"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300 pt-1"
+                >
+                  <span>Explore Daily Cosmic Dispatches →</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* News Stream */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+                  Research Dispatches
+                </h3>
+                <Link href="/news" className="text-xs font-bold text-sky-600 hover:underline">
+                  All News →
+                </Link>
+              </div>
+
+              <div className="space-y-3">
+                {newsData.slice(0, 3).map((item) => (
+                  <Link
+                    key={item.id}
+                    href="/news"
+                    className="block p-4 rounded-xl bg-slate-50 hover:bg-sky-50/70 border border-slate-200/80 hover:border-sky-200 transition group"
+                  >
+                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
+                      <span className="text-sky-600 font-bold uppercase">{item.category}</span>
+                      <span>{item.date}</span>
+                    </div>
+                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-700 transition">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                      {item.summary}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Open Science & Academic API Callout */}
+      <section className="py-16 bg-slate-900 text-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex items-center gap-2">
+                <span className="p-1.5 rounded-lg bg-sky-500/20 text-sky-400">
+                  <Database className="w-4 h-4" />
+                </span>
+                <span className="text-xs font-mono uppercase tracking-wider text-sky-400">
+                  Open Science & Public API
+                </span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+                Programmatic Access to Celestial Ephemerides & Spectra
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 max-w-xl">
+                Query over 5,600 exoplanets, high-redshift galaxy spectra from JWST, and real-time planetary orbits using our open REST and GraphQL endpoints.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/api-reference"
+                  className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center gap-2"
+                >
+                  <span>View API Reference</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/datasets"
+                  className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition"
+                >
+                  Browse Datasets (FITS/JSON)
+                </Link>
+              </div>
+            </div>
+
+            {/* Code Block Snippet */}
+            <div className="lg:col-span-5 bg-slate-950 rounded-xl border border-slate-800 p-4 font-mono text-xs text-slate-300 shadow-2xl overflow-x-auto">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-[11px] text-slate-500">
+                <span className="text-sky-400">GET /api/v2/exoplanets/search</span>
+                <span>HTTPS 200 OK</span>
+              </div>
+              <pre className="mt-3 text-sky-300 text-[11px] leading-relaxed">
+{`curl -X GET "https://astronova-research.org/api/v2/exoplanets" \\
+  -H "Accept: application/json" \\
+  -d "habitable_zone=true&star_type=M-dwarf"`}
+              </pre>
+              <div className="mt-3 pt-3 border-t border-slate-800 text-[10px] text-slate-500">
+                Returns calibrated planetary radii, equilibrium temperatures, and atmospheric biosignature metrics.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

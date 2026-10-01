@@ -1,0 +1,146 @@
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Metadata } from "next";
+import { Sparkles, CheckCircle2, Telescope, ArrowRight } from "lucide-react";
+import { researchData } from "@/data/researchData";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+
+const topic = researchData.find((r) => r.slug === "dark-matter-energy")!;
+
+export const metadata: Metadata = {
+  title: `${topic.title} | Cosmology Division`,
+  description: topic.summary,
+};
+
+export default function DarkMatterEnergyPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": topic.title,
+    "description": topic.overview,
+    "image": topic.heroImage,
+    "author": { "@type": "Organization", "name": "AstroNova Institute" }
+  };
+
+  return (
+    <div className="py-10 bg-slate-50 min-h-screen">
+      <JsonLd schema={jsonLd} />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs items={[{ label: "Research", href: "/research" }, { label: topic.title }]} />
+
+        <div className="relative rounded-3xl overflow-hidden bg-slate-950 text-white shadow-2xl mb-12 border border-slate-800">
+          <div className="relative h-80 sm:h-96 w-full">
+            <Image
+              src={topic.heroImage}
+              alt={topic.title}
+              fill
+              priority
+              className="object-cover opacity-80"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+
+            <div className="absolute top-6 left-6 flex items-center gap-2">
+              <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-purple-500/90 text-white backdrop-blur-xs">
+                {topic.category}
+              </span>
+            </div>
+
+            <div className="absolute bottom-8 left-8 right-8 space-y-2">
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight">{topic.title}</h1>
+              <p className="text-sm sm:text-lg text-sky-200 max-w-3xl leading-relaxed">
+                {topic.subtitle}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+          {topic.metrics.map((m, idx) => (
+            <div key={idx} className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block mb-1">{m.label}</span>
+              <span className="text-base sm:text-xl font-bold text-slate-900 font-mono block">{m.value}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-8 space-y-10">
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">The 95% Invisible Cosmos</h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                {topic.overview}
+              </p>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Breakthrough Findings</h2>
+              <div className="grid grid-cols-1 gap-4">
+                {topic.breakthroughFindings.map((b, idx) => (
+                  <div key={idx} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-base font-bold text-slate-900">{b.title}</h3>
+                      <span className="text-xs font-mono font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded">{b.year}</span>
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">{b.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Cosmological Probes & Methodologies</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {topic.methodologies.map((m, idx) => (
+                  <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+                    <div className="text-xs font-bold text-sky-700">{m.title}</div>
+                    <p className="text-xs text-slate-600">{m.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">The Hubble Tension & Dark Sector Questions</h2>
+              <div className="space-y-3">
+                {topic.keyQuestions.map((q, idx) => (
+                  <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <CheckCircle2 className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
+                    <span className="text-sm text-slate-700">{q}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 space-y-6">
+            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-4">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400">Key Observational Surveys</h3>
+              <div className="space-y-2">
+                {topic.activeFacilities.map((fac, idx) => (
+                  <div key={idx} className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs font-semibold text-slate-800">
+                    <Telescope className="w-4 h-4 text-sky-600" />
+                    <span>{fac}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  href="/missions/roman-space-telescope"
+                  className="w-full py-2.5 rounded-xl bg-sky-50 text-sky-700 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-sky-100 transition"
+                >
+                  <span>Explore Nancy Grace Roman Survey</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
