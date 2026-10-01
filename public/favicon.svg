@@ -1,41 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0284c7" />
-      <stop offset="50%" stop-color="#4f46e5" />
-      <stop offset="100%" stop-color="#0f172a" />
-    </linearGradient>
-    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="50%" stop-color="#818cf8" />
-      <stop offset="100%" stop-color="#c084fc" />
-    </linearGradient>
-    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="40%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#1d4ed8" />
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <!-- Wreath Outer Laurel Ring -->
+  <g stroke="#262626" stroke-width="2" stroke-linejoin="round">
+    <!-- Golden Leaf Clusters Left -->
+    <path d="M 140 70 C 110 90 90 130 85 180 C 80 230 95 270 130 300 C 115 285 105 250 105 210 C 105 160 120 110 150 80 Z" fill="#D4AF37" />
+    <path d="M 120 100 C 95 120 80 160 78 200 C 76 230 84 260 100 285 C 90 265 86 235 88 205 C 90 165 105 130 128 108 Z" fill="#E6C655" />
+    <path d="M 155 55 C 135 70 120 95 112 125 C 122 105 138 88 160 75 Z" fill="#D4AF37" />
+    <path d="M 175 45 C 150 55 135 75 128 100 C 138 85 155 70 180 62 Z" fill="#E6C655" />
+    <path d="M 200 40 C 180 42 160 52 145 68 C 160 60 178 54 200 52 Z" fill="#C59B27" />
 
-  <!-- Dark Rounded Container with subtle border -->
-  <rect width="128" height="128" rx="28" fill="url(#bgGrad)" />
-  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="3" />
+    <!-- Golden Leaf Clusters Right -->
+    <path d="M 260 70 C 290 90 310 130 315 180 C 320 230 305 270 270 300 C 285 285 295 250 295 210 C 295 160 280 110 250 80 Z" fill="#D4AF37" />
+    <path d="M 280 100 C 305 120 320 160 322 200 C 324 230 316 260 300 285 C 310 265 314 235 312 205 C 310 165 295 130 272 108 Z" fill="#E6C655" />
+    <path d="M 245 55 C 265 70 280 95 288 125 C 278 105 262 88 240 75 Z" fill="#D4AF37" />
+    <path d="M 225 45 C 250 55 265 75 272 100 C 262 85 245 70 220 62 Z" fill="#E6C655" />
+    <path d="M 200 40 C 220 42 240 52 255 68 C 240 60 222 54 200 52 Z" fill="#C59B27" />
 
-  <!-- Outer Orbital Ring -->
-  <ellipse cx="64" cy="64" rx="46" ry="18" stroke="url(#orbitGrad)" stroke-width="4.5" stroke-dasharray="6 3" transform="rotate(-35 64 64)" opacity="0.85" filter="url(#glow)" />
+    <!-- Berries -->
+    <circle cx="160" cy="65" r="5" fill="#8B0000" />
+    <circle cx="240" cy="65" r="5" fill="#8B0000" />
+    <circle cx="130" cy="115" r="5" fill="#8B0000" />
+    <circle cx="270" cy="115" r="5" fill="#8B0000" />
+    <circle cx="100" cy="180" r="5" fill="#8B0000" />
+    <circle cx="300" cy="180" r="5" fill="#8B0000" />
+    <circle cx="110" cy="245" r="5" fill="#8B0000" />
+    <circle cx="290" cy="245" r="5" fill="#8B0000" />
+  </g>
 
-  <!-- Inner Planetary Core -->
-  <circle cx="64" cy="64" r="24" fill="url(#coreGrad)" />
-  <circle cx="56" cy="56" r="7" fill="#ffffff" opacity="0.6" />
+  <!-- Central Crimson Shield -->
+  <g filter="drop-shadow(0px 3px 6px rgba(0,0,0,0.4))">
+    <path d="M 120 80 L 280 80 C 280 180 265 245 200 285 C 135 245 120 180 120 80 Z" fill="#A51C30" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" />
+  </g>
 
-  <!-- Foreground Orbital Arc -->
-  <path d="M 28 72 A 46 18 0 0 0 98 56" stroke="#ffffff" stroke-width="5" fill="none" transform="rotate(-35 64 64)" stroke-linecap="round" filter="url(#glow)" />
+  <!-- 3 Open Veritas Books -->
+  <!-- Top Left: VE -->
+  <g transform="translate(136, 110)">
+    <rect x="-2" y="-2" width="56" height="46" rx="2" fill="#C59B27" stroke="#1A1A1A" stroke-width="2" />
+    <path d="M 2 2 Q 14 0 25 3 L 25 39 Q 14 36 2 38 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" />
+    <path d="M 50 2 Q 38 0 27 3 L 27 39 Q 38 36 50 38 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" />
+    <text x="7" y="27" font-family="'Times New Roman', 'Georgia', serif" font-size="20" font-weight="bold" fill="#1A1A1A" letter-spacing="1">VE</text>
+  </g>
 
-  <!-- Geometric Starlight Cross -->
-  <polygon points="64,18 67,32 81,35 67,38 64,52 61,38 47,35 61,32" fill="#38bdf8" />
-  <polygon points="102,86 104,94 112,96 104,98 102,106 100,98 92,96 100,94" fill="#fbbf24" />
+  <!-- Top Right: RI -->
+  <g transform="translate(212, 110)">
+    <rect x="-2" y="-2" width="56" height="46" rx="2" fill="#C59B27" stroke="#1A1A1A" stroke-width="2" />
+    <path d="M 2 2 Q 14 0 25 3 L 25 39 Q 14 36 2 38 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" />
+    <path d="M 50 2 Q 38 0 27 3 L 27 39 Q 38 36 50 38 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" />
+    <text x="9" y="27" font-family="'Times New Roman', 'Georgia', serif" font-size="20" font-weight="bold" fill="#1A1A1A" letter-spacing="1">RI</text>
+  </g>
+
+  <!-- Bottom Center: TAS -->
+  <g transform="translate(172, 185)">
+    <rect x="-2" y="-2" width="58" height="46" rx="2" fill="#C59B27" stroke="#1A1A1A" stroke-width="2" />
+    <path d="M 2 2 Q 14 0 26 3 L 26 39 Q 14 36 2 38 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" />
+    <path d="M 52 2 Q 40 0 28 3 L 28 39 Q 40 36 52 38 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" />
+    <text x="6" y="27" font-family="'Times New Roman', 'Georgia', serif" font-size="18" font-weight="bold" fill="#1A1A1A" letter-spacing="1">TAS</text>
+  </g>
+
+  <!-- Lower Harvard Scroll Banner -->
+  <g transform="translate(0, 5)">
+    <path d="M 98 275 C 85 285 88 310 102 322 L 120 305 L 112 282 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+    <path d="M 302 275 C 315 285 312 310 298 322 L 280 305 L 288 282 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+    <path d="M 112 276 C 145 305 255 305 288 276 L 278 315 C 245 342 155 342 122 315 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5" />
+    
+    <path id="favHarvardArc" d="M 128 314 C 160 338 240 338 272 314" fill="none" />
+    <text font-family="'Times New Roman', 'Georgia', serif" font-size="24" font-weight="900" fill="#1A1A1A" letter-spacing="4">
+      <textPath href="#favHarvardArc" startOffset="50%" text-anchor="middle">
+        HARVARD
+      </textPath>
+    </text>
+  </g>
 </svg>
