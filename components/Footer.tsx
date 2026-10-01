@@ -17,7 +17,7 @@ export default function Footer() {
                 <Sparkles className="w-4 h-4" />
               </span>
               <span className="text-xs font-bold uppercase tracking-wider text-rose-300">
-                Harvard Astrophysics Research Dispatch
+                Astrophysics Research Dispatch
               </span>
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -120,7 +120,7 @@ export default function Footer() {
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Institution</h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li><Link href="/about" className="hover:text-rose-400 transition">About Harvard Astrophysics</Link></li>
+              <li><Link href="/about" className="hover:text-rose-400 transition">About the Center</Link></li>
               <li><Link href="/team" className="hover:text-rose-400 transition">Principal Investigators</Link></li>
               <li><Link href="/papers" className="hover:text-rose-400 transition">Publications &amp; DOIs</Link></li>
               <li><Link href="/news" className="hover:text-rose-400 transition">Research News &amp; APOD</Link></li>
@@ -137,13 +137,13 @@ export default function Footer() {
             <div className="relative w-7 h-7 shrink-0">
               <Image
                 src="/harvard-logo.svg"
-                alt="Harvard University Veritas"
+                alt="Astrophysics Research Crest"
                 width={28}
                 height={28}
                 className="object-contain"
               />
             </div>
-            <span>&copy; 2026 Harvard University &bull; Center for Astrophysics &amp; Space Research. Open Access Initiative.</span>
+            <span>&copy; 2026 Center for Astrophysics &bull; Deep Space Research. Open Access Initiative.</span>
           </div>
 
           <div className="flex items-center gap-6">

@@ -33,15 +33,15 @@ export default function HomePage() {
   const jsonLdOrg = {
     "@context": "https://schema.org",
     "@type": "ResearchOrganization",
-    "name": "Harvard University Center for Astrophysics",
-    "alternateName": "Harvard Astrophysics",
+    "name": "Center for Astrophysics & Deep Space Research",
+    "alternateName": "Astrophysics Research Portal",
     "url": "https://divanshutora.in",
     "logo": "https://divanshutora.in/favicon.svg",
     "sameAs": [
       "https://twitter.com/NASA",
       "https://www.esa.int"
     ],
-    "description": "Harvard University Center for Astrophysics platform synthesizing deep space mission telemetry, exoplanetary transmission spectrometry, and cosmological datasets."
+    "description": "Center for Astrophysics platform synthesizing deep space mission telemetry, exoplanetary transmission spectrometry, and cosmological datasets."
   };
 
   return (
@@ -75,7 +75,7 @@ export default function HomePage() {
           {/* Main Title & Subhead */}
           <div className="text-center max-w-4xl mx-auto space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#A51C30]/10 border border-[#A51C30]/20 text-[11px] font-mono font-bold tracking-widest text-[#A51C30] uppercase">
-              Harvard University &bull; Center for Astrophysics
+              Astrophysics &bull; Center for Deep Space Research
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.14]">

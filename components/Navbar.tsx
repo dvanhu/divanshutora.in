@@ -36,7 +36,7 @@ export default function Navbar() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <span className="font-mono text-[11px] text-slate-200 truncate">
-              HARVARD ASTROPHYSICS TELEMETRY: ALL 18 GLOBAL OBSERVATORY NODES NOMINAL
+              ASTROPHYSICS TELEMETRY: ALL 18 GLOBAL OBSERVATORY NODES NOMINAL
             </span>
           </div>
           <div className="hidden md:flex items-center gap-4 text-[11px] font-mono text-slate-400">
@@ -50,29 +50,26 @@ export default function Navbar() {
 
         {/* Main Navbar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-          {/* Logo with Harvard University Veritas Shield */}
-          <Link href="/" className="flex items-center gap-3.5 group shrink-0 py-1">
-            <div className="relative w-12 h-12 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+          {/* Logo with Crest */}
+          <Link href="/" className="flex items-center gap-3 group shrink-0 py-1">
+            <div className="relative w-11 h-11 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
               <Image
                 src="/harvard-logo.svg"
-                alt="Harvard University Veritas Crest"
-                width={48}
-                height={48}
+                alt="Astrophysics Research Crest"
+                width={44}
+                height={44}
                 priority
                 className="object-contain drop-shadow-sm"
               />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-serif font-black tracking-tight text-lg text-slate-900 leading-tight">
-                  HARVARD
-                </span>
-                <span className="text-[10px] font-mono font-bold tracking-widest uppercase bg-[#A51C30]/10 text-[#A51C30] px-2 py-0.5 rounded border border-[#A51C30]/20">
+                <span className="font-serif font-black tracking-tight text-xl text-slate-900 leading-none">
                   ASTROPHYSICS
                 </span>
               </div>
-              <p className="text-[11px] tracking-wide text-slate-600 font-serif">
-                Center for Astrophysics &bull; Deep Space Research
+              <p className="text-[11px] tracking-wide text-slate-600 font-serif mt-0.5">
+                Center for Deep Space Research
               </p>
             </div>
           </Link>

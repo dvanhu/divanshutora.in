@@ -7,13 +7,13 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   metadataBase: new URL("https://divanshutora.in"),
   title: {
-    default: "Harvard Astrophysics — Center for Deep Space Research",
-    template: "%s | Harvard University Astrophysics"
+    default: "Astrophysics — Center for Deep Space Research",
+    template: "%s | Astrophysics"
   },
-  description: "Harvard University Center for Astrophysics deep space research platform. Explore deep space missions (Artemis, JWST, Perseverance, Europa Clipper), exoplanetary atmospheres, black hole spacetime physics, gravitational waves, and NASA/ESA public open datasets.",
+  description: "Center for Astrophysics & Deep Space Research platform. Explore deep space missions (Artemis, JWST, Perseverance, Europa Clipper), exoplanetary atmospheres, black hole spacetime physics, gravitational waves, and NASA/ESA public open datasets.",
   keywords: [
-    "Harvard University",
-    "Harvard Astrophysics",
+    "Astrophysics",
+    "Deep Space Research",
     "Space Research",
     "James Webb Space Telescope",
     "JWST Spectroscopy",
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     "Astronomical Observatories",
     "Cosmology"
   ],
-  authors: [{ name: "Harvard University Center for Astrophysics" }],
-  creator: "Harvard University Department of Astronomy",
-  publisher: "Harvard University Open Science Initiative",
+  authors: [{ name: "Center for Astrophysics & Deep Space Research" }],
+  creator: "Department of Astronomy",
+  publisher: "Astrophysics Open Science Initiative",
   robots: {
     index: true,
     follow: true,
@@ -55,21 +55,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://divanshutora.in",
-    siteName: "Harvard University Center for Astrophysics",
-    title: "Harvard Astrophysics — Center for Deep Space Research",
+    siteName: "Astrophysics — Center for Deep Space Research",
+    title: "Astrophysics — Center for Deep Space Research",
     description: "Explore the frontiers of astronomy, deep space telemetry, exoplanetary habitability, and open cosmological datasets.",
     images: [
       {
         url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
         width: 1200,
         height: 630,
-        alt: "Harvard University Deep Space Research Infrared Survey",
+        alt: "Deep Space Research Infrared Survey",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Harvard Astrophysics — Center for Deep Space Research",
+    title: "Astrophysics — Center for Deep Space Research",
     description: "Open access scientific research on deep space exploration, JWST spectrometry, and cosmological discoveries.",
     images: ["https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"],
   },
