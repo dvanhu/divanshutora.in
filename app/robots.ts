@@ -16,6 +16,14 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "Bingbot",
         allow: "/",
       },
+      {
+        userAgent: "GPTBot",
+        allow: "/",
+      },
+      {
+        userAgent: "ClaudeBot",
+        allow: "/",
+      },
     ],
     sitemap: "https://divanshutora.in/sitemap.xml",
     host: "https://divanshutora.in",

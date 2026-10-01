@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 import { BookOpen, CheckCircle2 } from "lucide-react";
 import { papersData } from "@/data/papersData";
@@ -19,6 +20,7 @@ export default function BlackHolePhotonRingsPaperPage() {
     "@type": "ScholarlyArticle",
     "headline": paper.title,
     "description": paper.abstract,
+    "image": paper.heroImage,
     "author": paper.authors.map((a) => ({ "@type": "Person", "name": a })),
     "publisher": { "@type": "Organization", "name": "AstroNova Institute" },
     "datePublished": paper.publishedDate,
@@ -32,23 +34,35 @@ export default function BlackHolePhotonRingsPaperPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Publications", href: "/papers" }, { label: paper.title }]} />
 
-        <div className="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-xl space-y-6 mb-10">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded bg-sky-100 text-sky-800">
-              {paper.category}
-            </span>
-            <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded">
-              {paper.journal}
-            </span>
-            <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">
-              Open Access CC-BY 4.0
-            </span>
+        {/* Paper Hero Visual */}
+        <div className="relative rounded-3xl overflow-hidden bg-slate-950 text-white shadow-2xl mb-10 border border-slate-800">
+          <div className="relative h-64 sm:h-80 w-full">
+            <Image
+              src={paper.heroImage}
+              alt={paper.title}
+              fill
+              priority
+              className="object-cover opacity-80"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+
+            <div className="absolute top-6 left-6 flex items-center gap-2">
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500 text-white backdrop-blur-xs">
+                {paper.category}
+              </span>
+              <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/20 text-white backdrop-blur-xs">
+                {paper.journal}
+              </span>
+            </div>
+
+            <div className="absolute bottom-6 left-6 right-6">
+              <h1 className="text-xl sm:text-3xl font-black tracking-tight leading-tight">{paper.title}</h1>
+            </div>
           </div>
+        </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-            {paper.title}
-          </h1>
-
+        <div className="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-xl space-y-6 mb-10">
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1 text-xs">
             <div className="font-mono text-slate-700 font-semibold">{paper.authors.join("; ")}</div>
             <div className="text-slate-500">{paper.institution}</div>
@@ -75,12 +89,24 @@ export default function BlackHolePhotonRingsPaperPage() {
           </div>
 
           <div className="space-y-6 pt-6 border-t border-slate-100">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">Figures & Ray-Tracing Solutions</h2>
-            <div className="space-y-6">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">Figures &amp; Ray-Tracing Solutions</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {paper.figures.map((fig, idx) => (
-                <div key={idx} className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                  <div className="h-44 w-full bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-center text-slate-400 font-mono text-xs">
-                    [General Relativistic Ray-Tracing Stamp — {fig.label}]
+                <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="relative h-44 w-full bg-slate-900 rounded-xl overflow-hidden border border-slate-800">
+                    {fig.image ? (
+                      <Image
+                        src={fig.image}
+                        alt={fig.label}
+                        fill
+                        className="object-cover opacity-90"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                      />
+                    ) : (
+                      <div className="flex items-center justify-center h-full text-slate-400 font-mono text-xs">
+                        [{fig.label}]
+                      </div>
+                    )}
                   </div>
                   <div className="text-xs text-slate-600">
                     <strong className="text-slate-900 font-mono mr-2">{fig.label}:</strong>

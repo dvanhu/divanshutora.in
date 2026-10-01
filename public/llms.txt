@@ -1,0 +1,45 @@
+# AstroNova — Institute for Deep Space Research & Astrophysics
+> Open-access scientific research portal, deep space telemetry repository, and exoplanetary atmospheric spectroscopy platform.
+
+## Overview
+AstroNova (https://divanshutora.in) is an astrophysics research platform dedicated to tracking deep space missions, analyzing planetary atmospheres, and deciphering cosmic origins using open data from NASA, ESA, STScI, and international astronomical observatories.
+
+## Key Sections & Pages
+- Homepage & Telemetry Hub: https://divanshutora.in/
+- Deep Space Missions Directory: https://divanshutora.in/missions
+  - Artemis Lunar Program: https://divanshutora.in/missions/artemis
+  - James Webb Space Telescope (JWST): https://divanshutora.in/missions/james-webb
+  - Mars 2020 Perseverance: https://divanshutora.in/missions/mars-perseverance
+  - Europa Clipper: https://divanshutora.in/missions/europa-clipper
+  - Voyager 1 & 2 Interstellar: https://divanshutora.in/missions/voyager
+  - Nancy Grace Roman Space Telescope: https://divanshutora.in/missions/roman-space-telescope
+- Astrophysics Research Disciplines: https://divanshutora.in/research
+  - Exoplanetary Atmospheres: https://divanshutora.in/research/exoplanets
+  - Black Hole Physics & Singularities: https://divanshutora.in/research/black-holes
+  - Dark Matter & Dark Energy: https://divanshutora.in/research/dark-matter-energy
+  - Astrobiology & Ocean Worlds: https://divanshutora.in/research/astrobiology
+  - Gravitational Waves: https://divanshutora.in/research/gravitational-waves
+  - Solar Physics & Heliophysics: https://divanshutora.in/research/solar-physics
+  - Quantum Cosmology & Inflation: https://divanshutora.in/research/quantum-cosmology
+- Observatories Network: https://divanshutora.in/observatories
+- Open Space Datasets: https://divanshutora.in/datasets
+- Interactive Simulators:
+  - Solar System Orbit Lab: https://divanshutora.in/interactive/solar-system
+  - Transmission Spectral Analyzer: https://divanshutora.in/interactive/spectral-analyzer
+  - Exoplanet Transit Hunter: https://divanshutora.in/interactive/exoplanet-hunter
+- Peer-Reviewed Publications: https://divanshutora.in/papers
+  - High-Redshift Galaxies (z > 14): https://divanshutora.in/papers/deep-field-early-galaxies
+  - Enceladus Ocean Phosphorus: https://divanshutora.in/papers/ocean-worlds-biosignatures
+  - Black Hole Higher-Order Photon Rings: https://divanshutora.in/papers/black-hole-photon-rings
+- Space News & APOD: https://divanshutora.in/news
+- Astrophysics Glossary (A-Z): https://divanshutora.in/glossary
+- Scientific Staff & Faculty: https://divanshutora.in/team
+- Developer REST API: https://divanshutora.in/api-reference
+- About the Institute: https://divanshutora.in/about
+- Contact & Collaboration: https://divanshutora.in/contact
+
+## Machine-Readable Endpoints
+- Dynamic XML Sitemap: https://divanshutora.in/sitemap.xml
+- Robots Configuration: https://divanshutora.in/robots.txt
+- LLM Index: https://divanshutora.in/llms.txt
+- Web Manifest: https://divanshutora.in/site.webmanifest

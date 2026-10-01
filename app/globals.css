@@ -22,48 +22,53 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+code, kbd, samp, pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 /* Custom scientific grid and subtle background patterns */
 .cosmic-grid {
   background-image: 
-    radial-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
-    radial-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
+    radial-gradient(rgba(14, 165, 233, 0.12) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(99, 102, 241, 0.08) 1.2px, transparent 1.2px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
 }
 
 .cosmic-grid-dense {
-  background-image: linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(226, 232, 240, 0.7) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(226, 232, 240, 0.7) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 /* Scientific Glassmorphism */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
 }
 
 .glass-panel-subtle {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(241, 245, 249, 0.9);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(241, 245, 249, 0.95);
 }
 
 /* Glow effects */
 .cosmic-glow-blue {
-  box-shadow: 0 0 30px -5px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 35px -5px rgba(56, 189, 248, 0.35);
 }
 
 .cosmic-glow-indigo {
-  box-shadow: 0 0 30px -5px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 0 35px -5px rgba(99, 102, 241, 0.35);
 }
 
 /* Custom Scrollbar */

@@ -24,13 +24,9 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
-  const toggleDropdown = (name: string) => {
-    setOpenDropdown(openDropdown === name ? null : name);
-  };
-
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 transition-all shadow-2xs">
         {/* Top Mini Banner / Live Status */}
         <div className="bg-slate-950 text-slate-300 text-xs py-1.5 px-4 sm:px-8 flex justify-between items-center border-b border-slate-800">
           <div className="flex items-center gap-2 overflow-hidden">
@@ -53,17 +49,19 @@ export default function Navbar() {
 
         {/* Main Navbar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo with custom glowing emblem */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-sky-400 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition">
-              <Telescope className="w-5 h-5" />
+            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-slate-900 flex items-center justify-center text-white shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform duration-300 border border-sky-400/40">
+              {/* Outer orbital sparkle */}
+              <div className="absolute inset-0 rounded-xl border border-sky-300/30 animate-pulse"></div>
+              <Telescope className="w-5 h-5 text-sky-200 group-hover:text-white transition-colors" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-black tracking-tight text-lg text-slate-900 font-sans">
                   ASTRONOVA
                 </span>
-                <span className="text-[10px] font-bold tracking-widest uppercase bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] font-bold tracking-widest uppercase bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded border border-sky-200/60">
                   RESEARCH
                 </span>
               </div>

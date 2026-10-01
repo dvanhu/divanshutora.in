@@ -91,6 +91,9 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#0284c7" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <link href="https://divanshutora.in/" hrefLang="x-default" rel="alternate" />
         <link href="https://fr.divanshutora.in/" hrefLang="fr" rel="alternate" />
         <link href="https://de.divanshutora.in/" hrefLang="de" rel="alternate" />
