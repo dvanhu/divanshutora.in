@@ -22,7 +22,7 @@ export default function ExoplanetsResearchPage() {
     "headline": topic.title,
     "description": topic.overview,
     "image": topic.heroImage,
-    "author": { "@type": "Organization", "name": "AstroNova Institute" }
+    "author": { "@type": "Organization", "name": "Harvard University Center for Astrophysics" }
   };
 
   return (

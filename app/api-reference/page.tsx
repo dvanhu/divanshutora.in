@@ -7,16 +7,16 @@ import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Public Space Science REST API & Ephemeris Reference",
-  description: "Comprehensive documentation for AstroNova's open REST and GraphQL endpoints for exoplanetary catalogs, real-time mission telemetry, and JWST spectra.",
+  description: "Comprehensive documentation for Harvard Astrophysics open REST and GraphQL endpoints for exoplanetary catalogs, real-time mission telemetry, and JWST spectra.",
 };
 
 export default function ApiReferencePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "AstroNova Public Space Science REST API Documentation",
+    "headline": "Harvard Astrophysics Public Space Science REST API Documentation",
     "description": "Developer API reference for planetary orbits, JWST spectra, and exoplanet archives.",
-    "url": "https://astronova-research.org/api-reference"
+    "url": "https://divanshutora.in/api-reference"
   };
 
   return (
@@ -141,7 +141,7 @@ export default function ApiReferencePage() {
 
             <div className="bg-slate-950 rounded-2xl p-4 border border-slate-800 text-xs font-mono text-slate-300">
               <pre className="text-emerald-400 overflow-x-auto">
-{`curl -X GET "https://astronova-research.org/api/v2/telemetry/active-fleet" \\
+{`curl -X GET "https://divanshutora.in/api/v2/telemetry/active-fleet" \\
   -H "Accept: application/json"`}
               </pre>
             </div>

@@ -138,7 +138,7 @@ export default function Navbar() {
                     </div>
                   </Link>
                   <div className="pt-2 mt-1 border-t border-slate-100 px-2">
-                    <Link href="/missions" className="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center justify-between">
+                    <Link href="/missions" className="text-xs font-semibold text-[#A51C30] hover:text-[#851626] flex items-center justify-between">
                       <span>View All Space Missions</span>
                       <span>&rarr;</span>
                     </Link>
@@ -192,7 +192,7 @@ export default function Navbar() {
                     <div className="text-[11px] text-slate-500">Origins of spacetime &amp; Planck scale physics</div>
                   </Link>
                   <div className="pt-2 mt-1 border-t border-slate-100 px-2">
-                    <Link href="/research" className="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center justify-between">
+                    <Link href="/research" className="text-xs font-semibold text-[#A51C30] hover:text-[#851626] flex items-center justify-between">
                       <span>Explore All Research Disciplines</span>
                       <span>&rarr;</span>
                     </Link>

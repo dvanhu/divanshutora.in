@@ -16,9 +16,9 @@ export default function NewsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "AstroNova Space Research News & APOD Dispatches",
+    "name": "Harvard Astrophysics Space Research News & APOD Dispatches",
     "description": "Daily astrophysical news, press releases, and curated APOD highlights.",
-    "url": "https://astronova-research.org/news"
+    "url": "https://divanshutora.in/news"
   };
 
   return (

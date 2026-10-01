@@ -19,16 +19,16 @@ import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Astrophysics & Cosmology Research Disciplines",
-  description: "Explore core astrophysics research fields at AstroNova: exoplanetary atmospheres, supermassive black holes, dark matter, ocean worlds astrobiology, gravitational wave astronomy, solar physics, and quantum cosmology.",
+  description: "Explore core astrophysics research fields at Harvard Center for Astrophysics: exoplanetary atmospheres, supermassive black holes, dark matter, ocean worlds astrobiology, gravitational wave astronomy, solar physics, and quantum cosmology.",
 };
 
 export default function ResearchPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "AstroNova Astrophysics Research Disciplines",
+    "name": "Harvard Astrophysics Research Disciplines",
     "description": "Scientific disciplines investigating the fundamental physics and evolution of the universe.",
-    "url": "https://astronova-research.org/research"
+    "url": "https://divanshutora.in/research"
   };
 
   return (

@@ -4,8 +4,8 @@ import { Shield, Lock } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy & Open Science Data Charter | AstroNova",
-  description: "AstroNova Institute's privacy policy, telemetry logging policies, cookie governance, and adherence to open access academic compliance.",
+  title: "Privacy Policy & Open Science Data Charter | Harvard Astrophysics",
+  description: "Harvard University Center for Astrophysics privacy policy, telemetry logging policies, cookie governance, and adherence to open access academic compliance.",
 };
 
 export default function PrivacyPage() {
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
 
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-xs space-y-6">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Shield className="w-4 h-4" />
             <span>Open Science Compliance</span>
           </div>
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
             <section className="space-y-2">
               <h2 className="text-base font-bold text-slate-900">1. Institutional Commitment</h2>
               <p>
-                The AstroNova Institute operates strictly in service of scientific research and public education. We do not sell, rent, monetize, or broker personal user data to third-party commercial entities.
+                The Harvard Center for Astrophysics operates strictly in service of scientific research and public education. We do not sell, rent, monetize, or broker personal user data to third-party commercial entities.
               </p>
             </section>
 
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
             <section className="space-y-2">
               <h2 className="text-base font-bold text-slate-900">3. Scientific Newsletter & Email Communications</h2>
               <p>
-                If you subscribe to the AstroNova Research Dispatch, your email address is stored securely and used solely to transmit periodic scientific syntheses, launch alerts, and APOD highlights. You may unsubscribe at any time via the one-click header link.
+                If you subscribe to the Harvard Astrophysics Research Dispatch, your email address is stored securely and used solely to transmit periodic scientific syntheses, launch alerts, and APOD highlights. You may unsubscribe at any time via the one-click header link.
               </p>
             </section>
 

@@ -8,17 +8,17 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Scientific Staff & Principal Investigators | AstroNova",
-  description: "Meet the astrophysicists, cosmologists, and aerospace researchers leading observational and theoretical campaigns at AstroNova Institute.",
+  title: "Scientific Staff & Principal Investigators | Harvard Astrophysics",
+  description: "Meet the astrophysicists, cosmologists, and aerospace researchers leading observational and theoretical campaigns at Harvard Center for Astrophysics.",
 };
 
 export default function TeamPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "AstroNova Scientific Staff & Principal Investigators",
+    "name": "Harvard Astrophysics Scientific Staff & Principal Investigators",
     "description": "Directory of lead researchers, astrophysicists, and cosmologists.",
-    "url": "https://astronova-research.org/team"
+    "url": "https://divanshutora.in/team"
   };
 
   return (

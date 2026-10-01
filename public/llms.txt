@@ -1,8 +1,8 @@
-# AstroNova — Institute for Deep Space Research & Astrophysics
-> Open-access scientific research portal, deep space telemetry repository, and exoplanetary atmospheric spectroscopy platform.
+# Harvard Astrophysics — Center for Deep Space Research
+> Harvard University Center for Astrophysics platform, deep space telemetry repository, and exoplanetary atmospheric spectroscopy platform.
 
 ## Overview
-AstroNova (https://divanshutora.in) is an astrophysics research platform dedicated to tracking deep space missions, analyzing planetary atmospheres, and deciphering cosmic origins using open data from NASA, ESA, STScI, and international astronomical observatories.
+Harvard Astrophysics (https://divanshutora.in) is an astrophysics research platform dedicated to tracking deep space missions, analyzing planetary atmospheres, and deciphering cosmic origins using open data from NASA, ESA, STScI, and international astronomical observatories.
 
 ## Key Sections & Pages
 - Homepage & Telemetry Hub: https://divanshutora.in/

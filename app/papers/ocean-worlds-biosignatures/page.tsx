@@ -22,7 +22,7 @@ export default function OceanWorldsPaperPage() {
     "description": paper.abstract,
     "image": paper.heroImage,
     "author": paper.authors.map((a) => ({ "@type": "Person", "name": a })),
-    "publisher": { "@type": "Organization", "name": "AstroNova Institute" },
+    "publisher": { "@type": "Organization", "name": "Harvard University Center for Astrophysics" },
     "datePublished": paper.publishedDate,
     "identifier": paper.doi
   };

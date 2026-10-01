@@ -7,17 +7,17 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About AstroNova Institute for Deep Space Research",
-  description: "Learn about AstroNova Institute's mission, astrophysics research programs, global observatory partnerships, and open science initiatives.",
+  title: "About Harvard University Center for Astrophysics",
+  description: "Learn about Harvard University Center for Astrophysics's mission, astrophysics research programs, global observatory partnerships, and open science initiatives.",
 };
 
 export default function AboutPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "About AstroNova Institute",
+    "name": "About Harvard Center for Astrophysics",
     "description": "Information regarding the institute's mission, research charters, and astrophysics consortium.",
-    "url": "https://astronova-research.org/about"
+    "url": "https://divanshutora.in/about"
   };
 
   return (
@@ -25,26 +25,26 @@ export default function AboutPage() {
       <JsonLd schema={jsonLd} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: "About AstroNova" }]} />
+        <Breadcrumbs items={[{ label: "About" }]} />
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <Telescope className="w-4 h-4" />
             <span>Institutional Charter</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
-            About the AstroNova Institute
+            About the Harvard Center for Astrophysics
           </h1>
           <p className="text-base text-slate-600 leading-relaxed">
-            Founded to accelerate open-access astrophysics, the AstroNova Institute bridges observational telemetry from deep space flagships with supercomputer cosmological simulations and open science pipelines.
+            Founded to advance observational and theoretical astrophysics, the Harvard Center for Astrophysics bridges telemetry from deep space flagships with supercomputer cosmological simulations and open science pipelines.
           </p>
         </div>
 
         {/* Pillars Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <div className="p-8 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#A51C30] flex items-center justify-center font-bold">
               <Globe className="w-5 h-5" />
             </div>
             <h2 className="text-lg font-bold text-slate-900">Unrestricted Open Data</h2>
@@ -82,14 +82,14 @@ export default function AboutPage() {
               The twenty-first century has ushered in a golden age of astronomy. With the deployment of cryogenic space flagships like JWST and next-generation ground surveys like the Vera C. Rubin Observatory, astronomers now collect terabytes of multi-wavelength data every single night.
             </p>
             <p>
-              AstroNova was formed to curate, synthesize, and democratize these colossal datasets. By building interactive scientific tooling, machine learning automated transit detection pipelines, and open REST APIs, we empower researchers, university students, and citizen scientists to explore the universe without computational barriers.
+              Harvard Astrophysics was formed to curate, synthesize, and democratize these colossal datasets. By building interactive scientific tooling, machine learning automated transit detection pipelines, and open REST APIs, we empower researchers, university students, and citizen scientists to explore the universe without computational barriers.
             </p>
           </div>
 
           <div className="pt-4 flex flex-wrap items-center gap-4">
             <Link
               href="/team"
-              className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#851626] text-white font-semibold text-xs transition flex items-center gap-2"
             >
               <span>Meet the Scientific Staff</span>
               <ArrowRight className="w-3.5 h-3.5" />

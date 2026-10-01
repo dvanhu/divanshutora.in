@@ -16,7 +16,7 @@ export default function PapersPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "AstroNova Scientific Papers Archive",
+    "name": "Harvard Astrophysics Scientific Papers Archive",
     "description": "Peer-reviewed astrophysical treatises and open research preprints.",
     "url": "https://divanshutora.in/papers"
   };
@@ -30,7 +30,7 @@ export default function PapersPage() {
 
         {/* Header */}
         <div className="mb-12 space-y-4 max-w-3xl">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <BookOpen className="w-4 h-4" />
             <span>Open Access Repository</span>
           </div>
@@ -38,7 +38,7 @@ export default function PapersPage() {
             Scientific Publications
           </h1>
           <p className="text-base text-slate-600 leading-relaxed">
-            Read peer-reviewed research papers produced by AstroNova fellows in collaboration with NASA, ESA, and international observatories. All figures, data reductions, and citations are fully open access.
+            Read peer-reviewed research papers produced by Harvard Astrophysics fellows in collaboration with NASA, ESA, and international observatories. All figures, data reductions, and citations are fully open access.
           </p>
         </div>
 

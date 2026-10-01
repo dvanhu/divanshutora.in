@@ -4,8 +4,8 @@ import { FileText, Award } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Terms of Service & Open Access Citation Guidelines | AstroNova",
-  description: "AstroNova Institute's terms of service, Creative Commons CC-BY 4.0 open access license guidelines, and academic citation formats.",
+  title: "Terms of Service & Open Access Citation Guidelines | Harvard Astrophysics",
+  description: "Harvard University Center for Astrophysics terms of service, Creative Commons CC-BY 4.0 open access license guidelines, and academic citation formats.",
 };
 
 export default function TermsPage() {
@@ -15,7 +15,7 @@ export default function TermsPage() {
         <Breadcrumbs items={[{ label: "Terms of Service" }]} />
 
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-xs space-y-6">
-          <div className="flex items-center gap-2 text-sky-600 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#A51C30] text-xs font-bold uppercase tracking-wider">
             <FileText className="w-4 h-4" />
             <span>Academic Guidelines</span>
           </div>
@@ -32,7 +32,7 @@ export default function TermsPage() {
             <section className="space-y-2">
               <h2 className="text-base font-bold text-slate-900">1. Creative Commons Open Access (CC-BY 4.0)</h2>
               <p>
-                Unless explicitly noted otherwise, all original text, theoretical derivations, reduced spectrum plots, and educational simulators produced by the AstroNova Institute are licensed under the Creative Commons Attribution 4.0 International License (CC-BY 4.0). You are free to share and adapt the material for any purpose, including commercial projects, provided appropriate credit is given.
+                Unless explicitly noted otherwise, all original text, theoretical derivations, reduced spectrum plots, and educational simulators produced by the Harvard Center for Astrophysics are licensed under the Creative Commons Attribution 4.0 International License (CC-BY 4.0). You are free to share and adapt the material for any purpose, including commercial projects, provided appropriate credit is given.
               </p>
             </section>
 
@@ -42,9 +42,9 @@ export default function TermsPage() {
                 When referencing datasets, reductions, or tools from this portal in scientific literature or academic papers, please utilize the following standardized citation format:
               </p>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 space-y-1">
-                <div className="font-bold">AstroNova Open Astrophysics Consortium (2026).</div>
-                <div>AstroNova Deep Space Research Portal &amp; Ephemeris Infrastructure.</div>
-                <div className="text-sky-600">https://astronova-research.org • DOI: 10.3847/astronova.2026.01</div>
+                <div className="font-bold">Harvard Center for Astrophysics Consortium (2026).</div>
+                <div>Harvard Deep Space Research Portal &amp; Ephemeris Infrastructure.</div>
+                <div className="text-[#A51C30]">https://divanshutora.in • DOI: 10.3847/harvard-cfa.2026.01</div>
               </div>
             </section>
 

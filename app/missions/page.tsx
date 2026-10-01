@@ -18,7 +18,7 @@ export default function MissionsPage() {
     "@type": "CollectionPage",
     "name": "Deep Space Exploration Missions Directory",
     "description": "Comprehensive index of interplanetary probes, space telescopes, and crewed lunar campaigns.",
-    "url": "https://astronova-research.org/missions"
+    "url": "https://divanshutora.in/missions"
   };
 
   return (

@@ -48,7 +48,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900">Communication Dispatched</h3>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Thank you for reaching out to the AstroNova Scientific Directorate. An investigator will review your communication within 2 business days.
+                  Thank you for reaching out to the Harvard Astrophysics Directorate. An investigator will review your communication within 2 business days.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
@@ -152,7 +152,7 @@ export default function ContactPage() {
                   <MapPin className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-900 block">Primary Research Headquarters</strong>
-                    <span>AstroNova Astrophysics Complex, 100 Celestial Way, Pasadena, CA 91101, USA</span>
+                    <span>Harvard Center for Astrophysics, 60 Garden Street, Cambridge, MA 02138, USA</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 pt-2 border-t border-slate-100">

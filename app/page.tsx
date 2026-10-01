@@ -33,75 +33,81 @@ export default function HomePage() {
   const jsonLdOrg = {
     "@context": "https://schema.org",
     "@type": "ResearchOrganization",
-    "name": "AstroNova Institute for Deep Space Research",
-    "alternateName": "AstroNova Astrophysics",
+    "name": "Harvard University Center for Astrophysics",
+    "alternateName": "Harvard Astrophysics",
     "url": "https://divanshutora.in",
     "logo": "https://divanshutora.in/favicon.svg",
     "sameAs": [
       "https://twitter.com/NASA",
       "https://www.esa.int"
     ],
-    "description": "Open-access astrophysics institute synthesizing deep space mission telemetry, exoplanetary transmission spectrometry, and cosmological datasets."
+    "description": "Harvard University Center for Astrophysics platform synthesizing deep space mission telemetry, exoplanetary transmission spectrometry, and cosmological datasets."
   };
 
   return (
     <>
       <JsonLd schema={jsonLdOrg} />
 
-      {/* Hero Section — Upgraded Editorial Cosmic Design */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-sky-100/50 via-white to-slate-50 pt-10 pb-20 border-b border-slate-200/80">
+      {/* Hero Section — Refined Academic & Cosmic Horizon */}
+      <section className="relative overflow-hidden bg-radial from-slate-100/80 via-white to-slate-50 pt-12 pb-18 border-b border-slate-200/80">
         {/* Subtle background cosmic grid overlay */}
-        <div className="absolute inset-0 cosmic-grid opacity-70 pointer-events-none"></div>
+        <div className="absolute inset-0 cosmic-grid opacity-50 pointer-events-none"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Pill / Active Bulletin */}
           <div className="flex justify-center mb-6">
             <Link
               href="/missions/james-webb"
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-sky-300/80 shadow-xs text-xs text-slate-700 hover:border-sky-500 hover:text-sky-700 transition"
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs text-xs text-slate-700 hover:border-[#A51C30]/50 hover:text-slate-900 transition group"
             >
               <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A51C30] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#A51C30]"></span>
               </span>
-              <span className="font-bold text-sky-800">JWST Science Update:</span>
-              <span className="truncate max-w-xs sm:max-w-none">Galaxy confirmed at Redshift z = 14.32 (290 Myr post-Big Bang)</span>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <span className="font-semibold text-[#A51C30]">JWST Discovery:</span>
+              <span className="text-slate-600 truncate max-w-xs sm:max-w-none">
+                Confirmed early galaxy at redshift <span className="font-mono font-medium text-slate-900">z = 14.32</span> (290 Myr post-Big Bang)
+              </span>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition" />
             </Link>
           </div>
 
           {/* Main Title & Subhead */}
-          <div className="text-center max-w-4xl mx-auto space-y-6">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.08] font-sans">
-              Deciphering the <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-sky-500">
+          <div className="text-center max-w-4xl mx-auto space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#A51C30]/10 border border-[#A51C30]/20 text-[11px] font-mono font-bold tracking-widest text-[#A51C30] uppercase">
+              Harvard University &bull; Center for Astrophysics
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.14]">
+              Deciphering the Fundamental <br className="hidden sm:inline" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A51C30] via-rose-900 to-slate-900">
                 Architecture of the Cosmos
               </span>
             </h1>
 
-            <p className="text-base sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              AstroNova is an open scientific research institute dedicated to deep space telemetry, exoplanetary atmospheric spectroscopy, black hole astrophysics, and global telescope data aggregation.
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              Pioneering deep space exploration, exoplanetary atmospheric spectroscopy, black hole physics, and open astronomical data science.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
               <Link
                 href="/missions"
-                className="px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-md shadow-sky-600/25 hover:shadow-lg transition flex items-center gap-2 group"
+                className="px-5 py-2.5 rounded-lg bg-[#A51C30] hover:bg-[#851626] text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 group"
               >
                 <Rocket className="w-4 h-4 group-hover:-translate-y-0.5 transition" />
                 <span>Explore Space Missions</span>
               </Link>
               <Link
                 href="/interactive/spectral-analyzer"
-                className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-semibold text-sm border border-slate-200 shadow-xs transition flex items-center gap-2"
+                className="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm border border-slate-300 shadow-2xs transition flex items-center gap-2"
               >
-                <Sparkles className="w-4 h-4 text-indigo-600" />
+                <Sparkles className="w-4 h-4 text-[#A51C30]" />
                 <span>Interactive Spectral Lab</span>
               </Link>
               <Link
                 href="/datasets"
-                className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-xs transition flex items-center gap-2"
+                className="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-2xs transition flex items-center gap-2"
               >
                 <Database className="w-4 h-4 text-sky-400" />
                 <span>Open Data Archives</span>
@@ -150,7 +156,7 @@ export default function HomePage() {
 
                 <Link
                   href="/interactive/spectral-analyzer"
-                  className="px-4 py-2 rounded-xl bg-sky-600/90 hover:bg-sky-500 text-white font-semibold text-xs backdrop-blur-md transition flex items-center gap-1.5 shrink-0 shadow-lg"
+                  className="px-4 py-2 rounded-xl bg-[#A51C30] hover:bg-[#851626] text-white font-semibold text-xs backdrop-blur-md transition flex items-center gap-1.5 shrink-0 shadow-lg"
                 >
                   <span>Analyze Spectra Live</span>
                   <ArrowRight className="w-3.5 h-3.5" />

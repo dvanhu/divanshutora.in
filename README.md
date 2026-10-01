@@ -1,6 +1,6 @@
-# 🌌 AstroNova — Institute for Deep Space Research & Astrophysics Platform
+# 🌌 Harvard Astrophysics — Center for Deep Space Research Platform
 
-An open-access deep space research portal and astrophysics documentation platform built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and modern **Tailwind CSS**.
+An open-access deep space research portal and astrophysics platform built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and modern **Tailwind CSS**.
 
 Featuring **33+ fully articulated static routes**, interactive astronomical simulators (spectrometers, Keplerian orbital mechanics, and transit light curve estimators), deep space mission telemetry dossiers, peer-reviewed paper archives with BibTeX citation generation, public NASA/ESA open data catalogs, dynamic XML sitemaps, robots.txt, and complete JSON-LD structured schemas.
 
@@ -64,7 +64,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ```text
 divanshutora/
 ├── app/
-│   ├── about/                             # About the AstroNova Institute & Charter
+│   ├── about/                             # About the Harvard Center for Astrophysics & Charter
 │   ├── api-reference/                     # Space Data REST & GraphQL API Reference
 │   ├── contact/                           # Academic Collaboration & Research Contact
 │   ├── datasets/                          # Open Space Datasets (NASA PDS, MAST, Gaia, GWOSC)
@@ -101,7 +101,7 @@ divanshutora/
 │   ├── team/                              # Scientific Staff & Principal Investigators
 │   ├── terms/                             # Terms of Service & Open Access License (CC-BY 4.0)
 │   ├── layout.tsx                         # Root layout with SEO, OpenGraph & Theme
-│   ├── page.tsx                           # AstroNova Portal Hub & Live Telemetry
+│   ├── page.tsx                           # Harvard Astrophysics Portal Hub & Live Telemetry
 │   ├── robots.ts                          # Dynamic robots.txt Generator
 │   └── sitemap.ts                         # Dynamic XML sitemap.xml Generator
 ├── components/                            # Reusable UI Components

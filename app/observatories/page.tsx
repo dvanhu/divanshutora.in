@@ -18,7 +18,7 @@ export default function ObservatoriesPage() {
     "@type": "CollectionPage",
     "name": "Global & Space Astronomical Observatories",
     "description": "Scientific network of premier optical, infrared, submillimeter, and high-energy observatories.",
-    "url": "https://astronova-research.org/observatories"
+    "url": "https://divanshutora.in/observatories"
   };
 
   return (

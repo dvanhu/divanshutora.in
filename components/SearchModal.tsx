@@ -55,7 +55,7 @@ export default function SearchModal({
     { title: "Exoplanet Transit Light Curve Simulator", category: "Interactive Tool", href: "/interactive/exoplanet-hunter", description: "Calculate transit depth and planetary radius light curve dips.", icon: "tool" },
     { title: "Astrophysics Lexicon & Glossary", category: "Reference", href: "/glossary", description: "Definitions and mathematical formulas for 40+ cosmological concepts.", icon: "glossary" },
     { title: "Space Science REST API & Ephemeris", category: "Developer API", href: "/api-reference", description: "Programmatic access to planetary ephemerides and telemetry streams.", icon: "database" },
-    { title: "Scientific Staff & Principal Investigators", category: "About", href: "/team", description: "Meet the astrophysicists, cosmologists, and engineers at AstroNova.", icon: "about" },
+    { title: "Scientific Staff & Principal Investigators", category: "About", href: "/team", description: "Meet the astrophysicists, cosmologists, and engineers at Harvard Center for Astrophysics.", icon: "about" },
     { title: "Global Observatory Network", category: "Observatories", href: "/observatories", description: "Keck, ALMA, VLT, Chandra, Vera C. Rubin, and orbital flagships.", icon: "telescope" },
     { title: "Open Space Datasets Catalog", category: "Datasets", href: "/datasets", description: "NASA PDS, STScI MAST, ESA Gaia, and GWOSC open science data.", icon: "database" },
     { title: "Space Research News & Press Releases", category: "News", href: "/news", description: "Latest astronomical breakthroughs, launches, and APOD analysis.", icon: "news" },
@@ -204,7 +204,7 @@ export default function SearchModal({
             <span><kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 shadow-2xs font-mono text-[10px]">ESC</kbd> to close</span>
             <span><kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 shadow-2xs font-mono text-[10px]">↑</kbd> <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 shadow-2xs font-mono text-[10px]">↓</kbd> to navigate</span>
           </div>
-          <span className="text-slate-400">AstroNova Open Research Index</span>
+          <span className="text-slate-400">Harvard Astrophysics Research Index</span>
         </div>
       </div>
     </div>

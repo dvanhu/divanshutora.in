@@ -16,13 +16,13 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://astronova-research.org"
+        "item": "https://divanshutora.in"
       },
       ...items.map((it, idx) => ({
         "@type": "ListItem",
         "position": idx + 2,
         "name": it.label,
-        ...(it.href ? { "item": `https://astronova-research.org${it.href}` } : {})
+        ...(it.href ? { "item": `https://divanshutora.in${it.href}` } : {})
       }))
     ]
   };
