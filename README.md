@@ -1,4 +1,4 @@
-# 🌌 Harvard Astrophysics — Center for Deep Space Research Platform
+# 🌌 Astrophysics — Center for Deep Space Research Platform
 
 An open-access deep space research portal and astrophysics platform built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and modern **Tailwind CSS**.
 
