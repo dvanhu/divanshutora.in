@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import RouteScrollReset from "@/components/RouteScrollReset";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://divanshutora.in"),
@@ -93,7 +94,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -110,6 +111,7 @@ export default function RootLayout({
         <link href="https://es.divanshutora.in/" hrefLang="es" rel="alternate" />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#A51C30] selection:text-white">
+        <RouteScrollReset />
         <Navbar />
         <main className="flex-1">
           {children}

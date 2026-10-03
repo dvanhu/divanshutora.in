@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -35,6 +35,12 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const pathname = usePathname();
+
+  // Instantly close all dropdowns and mobile menus when route changes
+  useEffect(() => {
+    setOpenDropdown(null);
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
@@ -88,7 +94,7 @@ export default function Navbar() {
                   <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Active &amp; Upcoming Campaigns
                   </div>
-                  <Link href="/interactive/mission-timeline" className="flex items-start gap-2.5 p-2 rounded-xl bg-rose-50/60 hover:bg-rose-100/70 transition">
+                  <Link href="/interactive/mission-timeline" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl bg-rose-50/60 hover:bg-rose-100/70 transition">
                     <Clock className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
@@ -98,28 +104,28 @@ export default function Navbar() {
                       <div className="text-[11px] text-slate-500">Artemis II, Europa Clipper, Roman</div>
                     </div>
                   </Link>
-                  <Link href="/missions/james-webb" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/missions/james-webb" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Sparkles className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">James Webb Space Telescope</div>
                       <div className="text-[11px] text-slate-500">Deep infrared early universe survey</div>
                     </div>
                   </Link>
-                  <Link href="/missions/artemis" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/missions/artemis" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Rocket className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Artemis Lunar Program</div>
                       <div className="text-[11px] text-slate-500">Crewed Lunar South Pole exploration</div>
                     </div>
                   </Link>
-                  <Link href="/missions/europa-clipper" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/missions/europa-clipper" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Activity className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Europa Clipper</div>
                       <div className="text-[11px] text-slate-500">Jupiter ocean world habitability</div>
                     </div>
                   </Link>
-                  <Link href="/missions/roman-space-telescope" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/missions/roman-space-telescope" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Telescope className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Nancy Grace Roman Telescope</div>
@@ -127,7 +133,7 @@ export default function Navbar() {
                     </div>
                   </Link>
                   <div className="pt-2 mt-1 border-t border-slate-100 px-2">
-                    <Link href="/missions" className="text-xs font-semibold text-[#A51C30] hover:text-[#821424] flex items-center justify-between">
+                    <Link href="/missions" onClick={() => setOpenDropdown(null)} className="text-xs font-semibold text-[#A51C30] hover:text-[#821424] flex items-center justify-between">
                       <span>View All Space Missions</span>
                       <span>&rarr;</span>
                     </Link>
@@ -142,7 +148,10 @@ export default function Navbar() {
               onMouseEnter={() => setOpenDropdown("research")}
               onMouseLeave={() => setOpenDropdown(null)}
             >
-              <button className={`flex items-center gap-1 px-3 py-2 rounded-lg transition ${isActive("/research") ? "text-[#A51C30] font-semibold bg-rose-50/50" : "hover:text-[#A51C30] hover:bg-rose-50/60"}`}>
+              <button 
+                onClick={() => setOpenDropdown(openDropdown === "research" ? null : "research")}
+                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition ${isActive("/research") ? "text-[#A51C30] font-semibold bg-rose-50/50" : "hover:text-[#A51C30] hover:bg-rose-50/60"}`}
+              >
                 <span>Research Fields</span>
                 <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-[#A51C30] transition" />
               </button>
@@ -152,28 +161,28 @@ export default function Navbar() {
                   <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Core Astrophysics Tracks
                   </div>
-                  <Link href="/research/exoplanets" className="p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/research/exoplanets" onClick={() => setOpenDropdown(null)} className="p-2 rounded-xl hover:bg-rose-50 transition">
                     <div className="text-xs font-semibold text-slate-900">Exoplanetary Atmospheres</div>
                     <div className="text-[11px] text-slate-500">Transmission spectroscopy &amp; biosignatures</div>
                   </Link>
-                  <Link href="/research/black-holes" className="p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/research/black-holes" onClick={() => setOpenDropdown(null)} className="p-2 rounded-xl hover:bg-rose-50 transition">
                     <div className="text-xs font-semibold text-slate-900">Black Holes &amp; Extreme Spacetime</div>
                     <div className="text-[11px] text-slate-500">Event Horizon Telescope &amp; photon subrings</div>
                   </Link>
-                  <Link href="/research/dark-matter-energy" className="p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/research/dark-matter-energy" onClick={() => setOpenDropdown(null)} className="p-2 rounded-xl hover:bg-rose-50 transition">
                     <div className="text-xs font-semibold text-slate-900">Dark Matter &amp; Dark Energy</div>
                     <div className="text-[11px] text-slate-500">Cosmic microwave background &amp; expansion</div>
                   </Link>
-                  <Link href="/research/astrobiology" className="p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/research/astrobiology" onClick={() => setOpenDropdown(null)} className="p-2 rounded-xl hover:bg-rose-50 transition">
                     <div className="text-xs font-semibold text-slate-900">Astrobiology &amp; Ocean Worlds</div>
                     <div className="text-[11px] text-slate-500">Hydrothermal kinetics on Enceladus</div>
                   </Link>
-                  <Link href="/research/gravitational-waves" className="p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/research/gravitational-waves" onClick={() => setOpenDropdown(null)} className="p-2 rounded-xl hover:bg-rose-50 transition">
                     <div className="text-xs font-semibold text-slate-900">Gravitational Waves (LIGO/Virgo)</div>
                     <div className="text-[11px] text-slate-500">Multi-messenger compact binary mergers</div>
                   </Link>
                   <div className="pt-2 mt-1 border-t border-slate-100 px-2">
-                    <Link href="/research" className="text-xs font-semibold text-[#A51C30] hover:text-[#821424] flex items-center justify-between">
+                    <Link href="/research" onClick={() => setOpenDropdown(null)} className="text-xs font-semibold text-[#A51C30] hover:text-[#821424] flex items-center justify-between">
                       <span>Explore All Research Disciplines</span>
                       <span>&rarr;</span>
                     </Link>
@@ -193,7 +202,10 @@ export default function Navbar() {
               onMouseEnter={() => setOpenDropdown("tools")}
               onMouseLeave={() => setOpenDropdown(null)}
             >
-              <button className={`flex items-center gap-1 px-3 py-2 rounded-lg transition ${isActive("/interactive") ? "text-[#A51C30] font-semibold bg-rose-50/50" : "hover:text-[#A51C30] hover:bg-rose-50/60"}`}>
+              <button 
+                onClick={() => setOpenDropdown(openDropdown === "tools" ? null : "tools")}
+                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition ${isActive("/interactive") ? "text-[#A51C30] font-semibold bg-rose-50/50" : "hover:text-[#A51C30] hover:bg-rose-50/60"}`}
+              >
                 <span className="flex items-center gap-1">
                   <span>Interactive</span>
                   <span className="bg-[#A51C30] text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">Suite</span>
@@ -206,7 +218,7 @@ export default function Navbar() {
                   <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Scientific Simulators &amp; Tools
                   </div>
-                  <Link href="/interactive/celestial-map" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/interactive/celestial-map" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Compass className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900 flex items-center gap-1">
@@ -216,7 +228,7 @@ export default function Navbar() {
                       <div className="text-[11px] text-slate-500">Interactive star chart &amp; Sgr A*, M87* targets</div>
                     </div>
                   </Link>
-                  <Link href="/interactive/exoplanet-3d" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/interactive/exoplanet-3d" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Globe2 className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900 flex items-center gap-1">
@@ -226,7 +238,7 @@ export default function Navbar() {
                       <div className="text-[11px] text-slate-500">Procedural 3D planetary spheres &amp; shaders</div>
                     </div>
                   </Link>
-                  <Link href="/interactive/quiz" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/interactive/quiz" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Sparkles className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900 flex items-center gap-1">
@@ -236,28 +248,28 @@ export default function Navbar() {
                       <div className="text-[11px] text-slate-500">Test knowledge &amp; earn verifiable certificate</div>
                     </div>
                   </Link>
-                  <Link href="/interactive/calculators" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/interactive/calculators" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Calculator className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Astrophysics Calculators</div>
                       <div className="text-[11px] text-slate-500">Transit depth, redshift lookback, Kerr BH</div>
                     </div>
                   </Link>
-                  <Link href="/interactive/fits-inspector" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/interactive/fits-inspector" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <FileCode className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">FITS Header &amp; Light-Curve Fitter</div>
                       <div className="text-[11px] text-slate-500">JWST/Kepler metadata &amp; Mandel-Agol fitting</div>
                     </div>
                   </Link>
-                  <Link href="/interactive/spectral-analyzer" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/interactive/spectral-analyzer" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Sparkles className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Atmospheric Spectral Analyzer</div>
                       <div className="text-[11px] text-slate-500">Simulate molecular gas absorption lines</div>
                     </div>
                   </Link>
-                  <Link href="/interactive/solar-system" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/interactive/solar-system" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Compass className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Solar System Orbit Lab</div>
@@ -274,7 +286,10 @@ export default function Navbar() {
               onMouseEnter={() => setOpenDropdown("resources")}
               onMouseLeave={() => setOpenDropdown(null)}
             >
-              <button className={`flex items-center gap-1 px-3 py-2 rounded-lg transition ${isActive("/papers") || isActive("/datasets") ? "text-[#A51C30] font-semibold bg-rose-50/50" : "hover:text-[#A51C30] hover:bg-rose-50/60"}`}>
+              <button 
+                onClick={() => setOpenDropdown(openDropdown === "resources" ? null : "resources")}
+                className={`flex items-center gap-1 px-3 py-2 rounded-lg transition ${isActive("/papers") || isActive("/datasets") ? "text-[#A51C30] font-semibold bg-rose-50/50" : "hover:text-[#A51C30] hover:bg-rose-50/60"}`}
+              >
                 <span>Data &amp; Papers</span>
                 <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-[#A51C30] transition" />
               </button>
@@ -284,28 +299,28 @@ export default function Navbar() {
                   <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Open Science Hub
                   </div>
-                  <Link href="/papers" className="flex items-start gap-2 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/papers" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2 p-2 rounded-xl hover:bg-rose-50 transition">
                     <BookOpen className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Research Publications</div>
                       <div className="text-[11px] text-slate-500">Peer-reviewed preprints &amp; DOIs</div>
                     </div>
                   </Link>
-                  <Link href="/datasets" className="flex items-start gap-2 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/datasets" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Database className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Open Space Datasets</div>
                       <div className="text-[11px] text-slate-500">NASA PDS, Gaia DR3, STScI MAST</div>
                     </div>
                   </Link>
-                  <Link href="/news" className="flex items-start gap-2 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/news" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Sparkles className="w-4 h-4 text-amber-600 mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Research News &amp; APOD</div>
                       <div className="text-[11px] text-slate-500">Daily discoveries and launch reports</div>
                     </div>
                   </Link>
-                  <Link href="/glossary" className="flex items-start gap-2 p-2 rounded-xl hover:bg-rose-50 transition">
+                  <Link href="/glossary" onClick={() => setOpenDropdown(null)} className="flex items-start gap-2 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Compass className="w-4 h-4 text-emerald-600 mt-1 shrink-0" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Astrophysics Glossary</div>
