@@ -24,12 +24,12 @@ const MILESTONES: Milestone[] = [
     id: "artemis-2",
     name: "Artemis II: Crewed Lunar Orbit Flyby",
     agency: "NASA / ESA / CSA",
-    targetDate: "2025-09-15T12:00:00Z",
-    displayDate: "September 2025",
+    targetDate: "2026-11-15T12:00:00Z",
+    displayDate: "November 2026",
     phase: "Launch & Translunar Injection",
     description: "The first crewed voyage beyond low Earth orbit since Apollo 17 in 1972. Four astronauts will fly around the Moon's far side on a free-return trajectory.",
     destination: "Lunar Far Side / Deep Space",
-    heroImage: "https://images.unsplash.com/photo-1517976487515-5645cb75ff13?auto=format&fit=crop&w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=1200&q=80",
     link: "/missions/artemis",
     metrics: [
       { label: "Crew", value: "4 Astronauts" },
@@ -47,7 +47,7 @@ const MILESTONES: Milestone[] = [
     phase: "Jovian Capture & Flybys",
     description: "Arrives at the Jovian system to conduct 49 close low-altitude flybys of ice moon Europa, measuring subsurface ocean depth, salinity, and plume ice vapor.",
     destination: "Jupiter & Moon Europa",
-    heroImage: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&q=80",
     link: "/missions/europa-clipper",
     metrics: [
       { label: "Flybys", value: "49 Low Flybys" },
@@ -65,13 +65,31 @@ const MILESTONES: Milestone[] = [
     phase: "Launch to Sun-Earth L2",
     description: "Equipped with a 300-megapixel Wide-Field Instrument offering a field of view 100 times larger than Hubble, investigating dark energy and exoplanet microlensing.",
     destination: "Sun-Earth L2 (1.5M km)",
-    heroImage: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
     link: "/missions/roman-space-telescope",
     metrics: [
       { label: "Camera Sensor", value: "300 Megapixels" },
       { label: "Field of View", value: "100x Hubble FOV" },
       { label: "Survey Capability", value: "Billions of Galaxies" },
       { label: "Coronagraph", value: "Direct Exoplanet Imager" },
+    ],
+  },
+  {
+    id: "artemis-3",
+    name: "Artemis III: Lunar South Pole Surface Landing",
+    agency: "NASA / Axiom / SpaceX",
+    targetDate: "2027-09-30T00:00:00Z",
+    displayDate: "September 2027",
+    phase: "Starship HLS Moon Landing",
+    description: "Humanity returns to the lunar surface at Shackleton Crater with the first woman and next man walking on the Moon, conducting water-ice sample extraction.",
+    destination: "Lunar South Pole (89.9°S)",
+    heroImage: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1200&q=80",
+    link: "/missions/artemis",
+    metrics: [
+      { label: "Surface Stay", value: "6.5 Earth Days" },
+      { label: "EVAs Planned", value: "4 Moonwalks" },
+      { label: "Target Site", value: "Malapert Mountain" },
+      { label: "Lander", value: "Starship HLS" },
     ],
   },
 ];
@@ -145,21 +163,23 @@ export default function MissionCountdownHub() {
       {/* Main Countdown Display Card in Clean Light Theme */}
       <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-rose-50/40 via-white to-slate-50 text-slate-900 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12">
         {/* Left Col: Image Banner */}
-        <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
+        <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-slate-900 overflow-hidden">
           <Image
             src={selectedMilestone.heroImage}
             alt={selectedMilestone.name}
             fill
-            className="object-cover opacity-90"
+            unoptimized
+            className="object-cover opacity-95 transition-opacity duration-500"
             sizes="(max-width: 1024px) 100vw, 40vw"
+            priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-900/60 via-transparent to-transparent" />
-          <div className="absolute top-4 left-4">
-            <span className="px-3 py-1 rounded-full bg-[#A51C30] text-white text-xs font-mono font-bold shadow-sm">
+          <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-950/80 via-slate-950/30 to-transparent pointer-events-none" />
+          <div className="absolute top-4 left-4 z-10">
+            <span className="px-3 py-1 rounded-full bg-[#A51C30] text-white text-xs font-mono font-bold shadow-md">
               {selectedMilestone.agency}
             </span>
           </div>
-          <div className="absolute bottom-4 left-4 right-4 text-xs font-mono text-white font-medium">
+          <div className="absolute bottom-4 left-4 right-4 text-xs font-mono text-white/90 font-medium z-10 drop-shadow-md">
             Destination: {selectedMilestone.destination}
           </div>
         </div>
