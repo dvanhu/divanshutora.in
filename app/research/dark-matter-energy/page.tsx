@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import { Metadata } from "next";
 import { Sparkles, CheckCircle2, Telescope, ArrowRight } from "lucide-react";
@@ -52,7 +52,7 @@ export default function DarkMatterEnergyPage() {
               </div>
             </div>
             <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full bg-slate-100 overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-200">
-              <Image
+              <SafeImage
                 src={topic.heroImage}
                 alt={topic.title}
                 fill

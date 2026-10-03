@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Rocket, Clock, Calendar, ChevronRight, ShieldCheck, Zap, Activity } from "lucide-react";
+import SafeImage from "@/components/SafeImage";
 
 interface Milestone {
   id: string;
@@ -164,11 +164,10 @@ export default function MissionCountdownHub() {
       <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-rose-50/40 via-white to-slate-50 text-slate-900 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12">
         {/* Left Col: Image Banner */}
         <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-slate-900 overflow-hidden">
-          <Image
+          <SafeImage
             src={selectedMilestone.heroImage}
             alt={selectedMilestone.name}
             fill
-            unoptimized
             className="object-cover opacity-95 transition-opacity duration-500"
             sizes="(max-width: 1024px) 100vw, 40vw"
             priority

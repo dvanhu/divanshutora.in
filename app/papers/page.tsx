@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import { Metadata } from "next";
 import { BookOpen, FileText, ArrowRight, Sparkles, ShieldCheck, Download, ExternalLink, ChevronRight } from "lucide-react";
 import { papersData } from "@/data/papersData";
@@ -64,7 +64,7 @@ export default function PapersPage() {
             >
               {/* Paper Thumbnail / Figure Stamp Col */}
               <div className="lg:col-span-4 relative min-h-[260px] lg:min-h-full bg-slate-100 overflow-hidden">
-                <Image
+                <SafeImage
                   src={paper.heroImage}
                   alt={paper.title}
                   fill

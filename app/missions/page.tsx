@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import { Metadata } from "next";
 import { Rocket, ArrowRight, Activity, Calendar, MapPin, DollarSign } from "lucide-react";
 import { missionsData } from "@/data/missionsData";
@@ -52,7 +52,7 @@ export default function MissionsPage() {
               <div>
                 {/* Hero Image Container */}
                 <div className="relative h-56 w-full overflow-hidden bg-slate-100">
-                  <Image
+                  <SafeImage
                     src={mission.heroImage}
                     alt={mission.title}
                     fill

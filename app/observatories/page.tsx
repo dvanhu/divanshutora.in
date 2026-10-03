@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import { Metadata } from "next";
 import { Telescope, MapPin, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
@@ -64,7 +64,7 @@ export default function ObservatoriesPage() {
               >
                 {/* Image Col */}
                 <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-full bg-slate-100 overflow-hidden group">
-                  <Image
+                  <SafeImage
                     src={obs.image}
                     alt={obs.name}
                     fill

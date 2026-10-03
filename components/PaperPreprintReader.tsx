@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import SafeImage from "./SafeImage";
 import Link from "next/link";
 import { ResearchPaper } from "@/data/papersData";
 import MathFormula from "./MathFormula";
@@ -249,7 +249,7 @@ export default function PaperPreprintReader({ paper }: PaperPreprintReaderProps)
                 className="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:shadow-md transition flex flex-col"
               >
                 <div className="relative h-48 w-full overflow-hidden bg-slate-100">
-                  <Image
+                  <SafeImage
                     src={fig.image}
                     alt={fig.caption}
                     fill
@@ -407,7 +407,7 @@ export default function PaperPreprintReader({ paper }: PaperPreprintReaderProps)
             </div>
 
             <div className="relative h-80 sm:h-[450px] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
-              <Image
+              <SafeImage
                 src={paper.figures[selectedFigure].image}
                 alt={paper.figures[selectedFigure].caption}
                 fill

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import { 
   Telescope, 
   Rocket, 
@@ -128,7 +128,7 @@ export default function HomePage() {
           {/* Hero Rich Visual Showcase: Real NASA Deep Space Observation Canvas Banner */}
           <div className="mt-8 sm:mt-12 relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-lg group">
             <div className="relative h-64 sm:h-80 lg:h-96 w-full">
-              <Image
+              <SafeImage
                 src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80"
                 alt="Cosmic Deep Space Infrared Survey"
                 fill
@@ -253,7 +253,7 @@ export default function HomePage() {
                 <div>
                   {/* Hero Image */}
                   <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100">
-                    <Image
+                    <SafeImage
                       src={mission.heroImage}
                       alt={mission.title}
                       fill
@@ -398,7 +398,7 @@ export default function HomePage() {
                 <div>
                   {/* High-res Image Header */}
                   <div className="relative h-44 w-full overflow-hidden bg-slate-100">
-                    <Image
+                    <SafeImage
                       src={topic.heroImage}
                       alt={topic.title}
                       fill
@@ -486,7 +486,7 @@ export default function HomePage() {
                 <div>
                   {/* High-res Image Banner */}
                   <div className="relative h-48 w-full overflow-hidden bg-slate-100">
-                    <Image
+                    <SafeImage
                       src={paper.heroImage}
                       alt={paper.title}
                       fill

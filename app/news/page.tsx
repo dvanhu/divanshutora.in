@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import { Metadata } from "next";
 import { Sparkles, Calendar, Tag, ArrowRight } from "lucide-react";
@@ -64,7 +64,7 @@ export default function NewsPage() {
               </div>
             </div>
             <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full bg-slate-100 overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-200">
-              <Image
+              <SafeImage
                 src={newsData[0].image}
                 alt={newsData[0].title}
                 fill
@@ -85,7 +85,7 @@ export default function NewsPage() {
             >
               <div>
                 <div className="relative h-48 w-full overflow-hidden bg-slate-100">
-                  <Image
+                  <SafeImage
                     src={item.image}
                     alt={item.title}
                     fill
