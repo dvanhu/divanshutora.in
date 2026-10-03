@@ -52,7 +52,7 @@ export default function ContactPage() {
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="px-6 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-xs transition"
+                  className="px-6 py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs transition shadow-md shadow-rose-950/20"
                 >
                   Send Another Inquiry
                 </button>

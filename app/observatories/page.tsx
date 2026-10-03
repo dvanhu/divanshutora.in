@@ -63,12 +63,12 @@ export default function ObservatoriesPage() {
                 className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 scroll-mt-24"
               >
                 {/* Image Col */}
-                <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-full bg-slate-950 overflow-hidden group">
+                <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-full bg-slate-100 overflow-hidden group">
                   <Image
                     src={obs.image}
                     alt={obs.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
                     sizes="(max-width: 1024px) 100vw, 40vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-950/80 via-slate-950/20 to-transparent"></div>

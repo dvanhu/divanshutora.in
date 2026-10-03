@@ -48,7 +48,7 @@ export default function GlossaryPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                   selectedCategory === cat
-                    ? "bg-slate-900 text-white shadow-xs"
+                    ? "bg-[#A51C30] text-white shadow-xs"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -86,7 +86,7 @@ export default function GlossaryPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <h2 className="text-xl font-bold text-slate-900">{item.term}</h2>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-50 text-sky-800 border border-rose-100">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-50 text-[#A51C30] border border-rose-100">
                       {item.category}
                     </span>
                   </div>
@@ -96,7 +96,7 @@ export default function GlossaryPage() {
                   </p>
 
                   {item.formula && (
-                    <div className="p-3 rounded-xl bg-slate-900 text-rose-200 font-mono text-xs text-center border border-slate-800">
+                    <div className="p-3 rounded-xl bg-slate-50 text-[#A51C30] font-mono font-bold text-xs text-center border border-slate-200">
                       {item.formula}
                     </div>
                   )}

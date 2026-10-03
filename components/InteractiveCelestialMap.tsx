@@ -28,7 +28,7 @@ const TARGETS: CelestialTarget[] = [
     distance: "26,670 light-years",
     constellation: "Sagittarius",
     description: "Supermassive black hole at the center of the Milky Way with a mass of 4.15 million solar masses.",
-    color: "#f43f5e",
+    color: "#e11d48",
     link: "/papers/black-hole-photon-rings",
   },
   {
@@ -41,7 +41,7 @@ const TARGETS: CelestialTarget[] = [
     distance: "53.5 million light-years",
     constellation: "Virgo",
     description: "Supermassive black hole with relativistic plasma jet imaged by the Event Horizon Telescope.",
-    color: "#f97316",
+    color: "#ea580c",
     link: "/research/black-holes",
   },
   {
@@ -54,7 +54,7 @@ const TARGETS: CelestialTarget[] = [
     distance: "39.46 light-years",
     constellation: "Aquarius",
     description: "Ultra-cool red dwarf star hosting 7 terrestrial Earth-sized exoplanets, 3 in the habitable zone.",
-    color: "#06b6d4",
+    color: "#0284c7",
     link: "/research/exoplanets",
   },
   {
@@ -67,7 +67,7 @@ const TARGETS: CelestialTarget[] = [
     distance: "124 light-years",
     constellation: "Leo",
     description: "Candidate Hycean world in habitable zone with JWST methane and carbon dioxide atmospheric detections.",
-    color: "#3b82f6",
+    color: "#2563eb",
     link: "/interactive/spectral-analyzer",
   },
   {
@@ -80,7 +80,7 @@ const TARGETS: CelestialTarget[] = [
     distance: "4.6 billion light-years (Lens)",
     constellation: "Volans",
     description: "Massive galaxy cluster acting as a cosmic gravitational lens magnifying galaxies up to z > 14.",
-    color: "#a855f7",
+    color: "#7c3aed",
     link: "/papers/deep-field-early-galaxies",
   },
   {
@@ -93,7 +93,7 @@ const TARGETS: CelestialTarget[] = [
     distance: "6,500 light-years",
     constellation: "Taurus",
     description: "Pulsar wind nebula remnant of a historical supernova observed by astronomers in the year 1054 CE.",
-    color: "#10b981",
+    color: "#059669",
     link: "/observatories",
   },
   {
@@ -106,7 +106,7 @@ const TARGETS: CelestialTarget[] = [
     distance: "642.5 light-years",
     constellation: "Orion",
     description: "Red supergiant star approaching core-collapse supernova stage; undergoes massive periodic dust ejections.",
-    color: "#e11d48",
+    color: "#b91c1c",
     link: "/research/solar-physics",
   },
   {
@@ -119,7 +119,7 @@ const TARGETS: CelestialTarget[] = [
     distance: "2.537 million light-years",
     constellation: "Andromeda",
     description: "Nearest major spiral galaxy to the Milky Way, containing over one trillion stars.",
-    color: "#8b5cf6",
+    color: "#6d28d9",
     link: "/research/quantum-cosmology",
   },
 ];
@@ -149,16 +149,14 @@ export default function InteractiveCelestialMap() {
       const width = canvas.width;
       const height = canvas.height;
 
-      // Background
-      ctx.fillStyle = "#030712";
+      // Clean crisp light observatory chart background
+      ctx.fillStyle = "#f8fafc";
       ctx.fillRect(0, 0, width, height);
 
       ctx.save();
-      // Apply Pan & Zoom
       ctx.translate(width / 2 + panX, height / 2 + panY);
       ctx.scale(zoom, zoom);
 
-      // Coordinate converter: RA (0..24h) -> X (-width*0.4 .. width*0.4), Dec (-90..+90) -> Y (+height*0.4 .. -height*0.4)
       const mapWidth = width * 0.85;
       const mapHeight = height * 0.75;
 
@@ -168,8 +166,8 @@ export default function InteractiveCelestialMap() {
         return { x, y };
       };
 
-      // 1. Draw Starfield Background Dots (Pseudo-random static stars)
-      ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+      // 1. Starfield Background Dots (High-contrast slate/navy dots)
+      ctx.fillStyle = "rgba(15, 23, 42, 0.25)";
       for (let i = 0; i < 200; i++) {
         const sx = ((Math.sin(i * 99) * 10000) % (mapWidth / 2));
         const sy = ((Math.cos(i * 33) * 10000) % (mapHeight / 2));
@@ -179,8 +177,8 @@ export default function InteractiveCelestialMap() {
         ctx.fill();
       }
 
-      // 2. Draw Milky Way Galactic Plane (Subtle Curved Gradient Band)
-      ctx.strokeStyle = "rgba(165, 28, 48, 0.15)";
+      // 2. Milky Way Galactic Band
+      ctx.strokeStyle = "rgba(165, 28, 48, 0.10)";
       ctx.lineWidth = 36;
       ctx.beginPath();
       for (let i = 0; i <= 50; i++) {
@@ -192,12 +190,11 @@ export default function InteractiveCelestialMap() {
       }
       ctx.stroke();
 
-      // 3. Draw Celestial Coordinate Grid
+      // 3. Grid
       if (showGrid) {
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+        ctx.strokeStyle = "#cbd5e1";
         ctx.lineWidth = 1;
 
-        // RA vertical lines (Every 2 hours)
         for (let ra = 0; ra <= 24; ra += 2) {
           const top = raDecToXY(ra, 90);
           const bottom = raDecToXY(ra, -90);
@@ -206,12 +203,11 @@ export default function InteractiveCelestialMap() {
           ctx.lineTo(bottom.x, bottom.y);
           ctx.stroke();
 
-          ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+          ctx.fillStyle = "#64748b";
           ctx.font = "9px monospace";
           ctx.fillText(`${ra}h`, top.x - 6, bottom.y + 14);
         }
 
-        // Dec horizontal lines (Every 30 degrees)
         for (let dec = -60; dec <= 60; dec += 30) {
           const left = raDecToXY(0, dec);
           const right = raDecToXY(24, dec);
@@ -220,13 +216,12 @@ export default function InteractiveCelestialMap() {
           ctx.lineTo(right.x, right.y);
           ctx.stroke();
 
-          ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+          ctx.fillStyle = "#64748b";
           ctx.font = "9px monospace";
           ctx.fillText(`${dec > 0 ? "+" : ""}${dec}°`, left.x - 28, left.y + 3);
         }
 
-        // Celestial Equator (Dec = 0)
-        ctx.strokeStyle = "rgba(225, 29, 72, 0.35)";
+        ctx.strokeStyle = "#A51C30";
         ctx.lineWidth = 1.5;
         const eqLeft = raDecToXY(0, 0);
         const eqRight = raDecToXY(24, 0);
@@ -236,34 +231,31 @@ export default function InteractiveCelestialMap() {
         ctx.stroke();
       }
 
-      // 4. Render Target Markers
+      // 4. Targets
       filteredTargets.forEach((target) => {
         const { x, y } = raDecToXY(target.raHours, target.decDeg);
         const isSelected = selectedTarget?.id === target.id;
 
-        // Outer pulse glow if selected
         if (isSelected) {
           ctx.strokeStyle = target.color;
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(x, y, 14, 0, Math.PI * 2);
           ctx.stroke();
 
-          ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
+          ctx.fillStyle = "rgba(165, 28, 48, 0.15)";
           ctx.beginPath();
           ctx.arc(x, y, 10, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Inner marker dot
         ctx.fillStyle = target.color;
         ctx.beginPath();
-        ctx.arc(x, y, isSelected ? 5 : 3.5, 0, Math.PI * 2);
+        ctx.arc(x, y, isSelected ? 5.5 : 4, 0, Math.PI * 2);
         ctx.fill();
 
-        // Label
-        ctx.fillStyle = isSelected ? "#ffffff" : "rgba(255, 255, 255, 0.75)";
-        ctx.font = isSelected ? "bold 11px sans-serif" : "10px sans-serif";
+        ctx.fillStyle = isSelected ? "#A51C30" : "#0f172a";
+        ctx.font = isSelected ? "bold 11px sans-serif" : "600 10px sans-serif";
         ctx.fillText(target.name, x + 8, y + 3);
       });
 
@@ -273,7 +265,6 @@ export default function InteractiveCelestialMap() {
     render();
   }, [selectedTarget, zoom, panX, panY, showGrid, filterType, filteredTargets]);
 
-  // Mouse handlers for dragging/panning
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     setIsDragging(true);
     setDragStart({ x: e.clientX - panX, y: e.clientY - panY });
@@ -288,35 +279,35 @@ export default function InteractiveCelestialMap() {
   const handleMouseUp = () => setIsDragging(false);
 
   return (
-    <div className="bg-slate-950 text-white rounded-3xl border border-slate-800 shadow-2xl p-5 sm:p-8 space-y-6">
+    <div className="bg-white text-slate-900 rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-950/60 border border-rose-800 text-xs font-mono font-bold text-rose-300 uppercase mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-mono font-bold text-[#A51C30] uppercase mb-2">
             <Compass className="w-3.5 h-3.5" />
             <span>Interactive Celestial Target Sphere</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Equatorial Coordinate Sky Map (RA &amp; Dec)
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Pan across the celestial sphere to track landmark black holes, exoplanetary systems, and JWST deep fields.
           </p>
         </div>
 
         {/* Map Controls */}
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex bg-slate-900 border border-slate-800 rounded-xl p-1 text-xs">
+          <div className="flex bg-slate-100 border border-slate-200 rounded-xl p-1 text-xs">
             <button
               onClick={() => setZoom((z) => Math.min(2.5, z + 0.25))}
-              className="p-1.5 rounded-lg hover:bg-slate-800 transition"
+              className="p-1.5 rounded-lg hover:bg-white transition text-slate-700"
               title="Zoom In"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
             <button
               onClick={() => setZoom((z) => Math.max(0.75, z - 0.25))}
-              className="p-1.5 rounded-lg hover:bg-slate-800 transition"
+              className="p-1.5 rounded-lg hover:bg-white transition text-slate-700"
               title="Zoom Out"
             >
               <ZoomOut className="w-4 h-4" />
@@ -327,7 +318,7 @@ export default function InteractiveCelestialMap() {
                 setPanX(0);
                 setPanY(0);
               }}
-              className="p-1.5 rounded-lg hover:bg-slate-800 transition"
+              className="p-1.5 rounded-lg hover:bg-white transition text-slate-700"
               title="Reset View"
             >
               <RotateCcw className="w-4 h-4" />
@@ -338,8 +329,8 @@ export default function InteractiveCelestialMap() {
             onClick={() => setShowGrid(!showGrid)}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
               showGrid
-                ? "bg-rose-900/40 border-rose-700 text-rose-200"
-                : "bg-slate-900 border-slate-800 text-slate-400"
+                ? "bg-rose-50 border-rose-200 text-[#A51C30]"
+                : "bg-slate-100 border-slate-200 text-slate-600"
             }`}
           >
             Grid ({showGrid ? "On" : "Off"})
@@ -355,10 +346,10 @@ export default function InteractiveCelestialMap() {
             <button
               key={cat}
               onClick={() => setFilterType(cat)}
-              className={`px-3 py-1 rounded-xl whitespace-nowrap transition font-medium ${
+              className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition font-medium ${
                 filterType === cat
-                  ? "bg-white text-slate-950 font-bold"
-                  : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white"
+                  ? "bg-[#A51C30] text-white font-bold shadow-2xs"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
               {cat}
@@ -367,10 +358,10 @@ export default function InteractiveCelestialMap() {
         )}
       </div>
 
-      {/* Main Grid: Interactive Canvas + Detail Inspector Panel */}
+      {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Canvas Sky Map */}
-        <div className="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+        <div className="lg:col-span-8 relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs">
           <canvas
             ref={canvasRef}
             width={750}
@@ -382,58 +373,56 @@ export default function InteractiveCelestialMap() {
             className="w-full h-[320px] sm:h-[420px] cursor-grab active:cursor-grabbing block"
           />
 
-          <div className="absolute bottom-3 left-3 text-[10px] font-mono bg-slate-900/80 px-2.5 py-1 rounded-lg border border-slate-800 text-slate-400 pointer-events-none">
+          <div className="absolute bottom-3 left-3 text-[10px] font-mono bg-white/95 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs pointer-events-none">
             Drag to pan &bull; Zoom: {zoom.toFixed(2)}x &bull; Red line: Celestial Equator
           </div>
         </div>
 
         {/* Selected Target Dossier */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-            <div className="flex justify-between items-start">
-              <div>
-                <span
-                  className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5"
-                  style={{
-                    backgroundColor: `${selectedTarget.color}20`,
-                    color: selectedTarget.color,
-                  }}
-                >
-                  {selectedTarget.type}
-                </span>
-                <h3 className="text-xl font-black text-white">{selectedTarget.name}</h3>
-                <p className="text-xs text-slate-400 font-mono">{selectedTarget.catalogName}</p>
-              </div>
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+            <div>
+              <span
+                className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5"
+                style={{
+                  backgroundColor: `${selectedTarget.color}15`,
+                  color: selectedTarget.color,
+                }}
+              >
+                {selectedTarget.type}
+              </span>
+              <h3 className="text-xl font-black text-slate-900">{selectedTarget.name}</h3>
+              <p className="text-xs text-slate-500 font-mono">{selectedTarget.catalogName}</p>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed font-serif">
+            <p className="text-xs text-slate-700 leading-relaxed font-serif">
               {selectedTarget.description}
             </p>
 
             {/* Coordinates Strip */}
             <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-              <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="text-[10px] text-slate-500 block">Right Ascension (RA)</span>
-                <span className="text-rose-400 font-bold">{selectedTarget.raHours}h J2000</span>
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+                <span className="text-[10px] text-slate-500 block">Right Ascension</span>
+                <span className="text-[#A51C30] font-bold">{selectedTarget.raHours}h J2000</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="text-[10px] text-slate-500 block">Declination (Dec)</span>
-                <span className="text-cyan-400 font-bold">{selectedTarget.decDeg > 0 ? "+" : ""}{selectedTarget.decDeg}°</span>
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+                <span className="text-[10px] text-slate-500 block">Declination</span>
+                <span className="text-sky-700 font-bold">{selectedTarget.decDeg > 0 ? "+" : ""}{selectedTarget.decDeg}°</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200">
                 <span className="text-[10px] text-slate-500 block">Distance</span>
-                <span className="text-slate-200 font-bold truncate block">{selectedTarget.distance}</span>
+                <span className="text-slate-800 font-bold truncate block">{selectedTarget.distance}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200">
                 <span className="text-[10px] text-slate-500 block">Constellation</span>
-                <span className="text-amber-300 font-bold">{selectedTarget.constellation}</span>
+                <span className="text-amber-800 font-bold">{selectedTarget.constellation}</span>
               </div>
             </div>
 
             {selectedTarget.link && (
               <a
                 href={selectedTarget.link}
-                className="w-full py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-2xs"
               >
                 <span>Explore Research &amp; Spectra</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -443,7 +432,7 @@ export default function InteractiveCelestialMap() {
 
           {/* Quick Target Selector Pills */}
           <div className="space-y-1.5">
-            <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block px-1">
+            <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider block px-1">
               Select Pointing Target:
             </span>
             <div className="grid grid-cols-2 gap-1.5">
@@ -453,8 +442,8 @@ export default function InteractiveCelestialMap() {
                   onClick={() => setSelectedTarget(t)}
                   className={`p-2 rounded-xl text-left text-xs font-semibold transition border truncate ${
                     selectedTarget.id === t.id
-                      ? "bg-rose-950/50 border-rose-600 text-white"
-                      : "bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-white"
+                      ? "bg-rose-50 border-[#A51C30] text-[#A51C30] font-bold shadow-2xs"
+                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
                   }`}
                 >
                   {t.name}

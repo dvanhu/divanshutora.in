@@ -282,20 +282,20 @@ export default function AstrophysicsCalculators() {
 
           {/* Results & Math Outputs */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 text-white shadow-xl space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-rose-400 uppercase">
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 text-slate-900 shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#A51C30] uppercase">
                   Calculated Observables
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">JWST / Roman Precision</span>
+                <span className="text-[11px] font-mono text-slate-500 font-medium">JWST / Roman Precision</span>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <div className="text-xs text-slate-400">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="text-xs text-slate-600 font-medium">
                     Transit Depth (<MathFormula math="\delta" />)
                   </div>
-                  <div className="text-2xl font-black font-mono text-rose-400 mt-1">
+                  <div className="text-2xl font-black font-mono text-[#A51C30] mt-1">
                     {transitDepthPpm > 10000
                       ? `${transitDepthPercent.toFixed(3)} %`
                       : `${transitDepthPpm.toFixed(1)} ppm`}
@@ -305,11 +305,11 @@ export default function AstrophysicsCalculators() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <div className="text-xs text-slate-400">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="text-xs text-slate-600 font-medium">
                     Scale Height (<MathFormula math="H" />)
                   </div>
-                  <div className="text-2xl font-black font-mono text-cyan-400 mt-1">
+                  <div className="text-2xl font-black font-mono text-sky-700 mt-1">
                     {scaleHeightKm.toFixed(1)} km
                   </div>
                   <div className="text-[10px] text-slate-500 font-mono mt-0.5">
@@ -317,26 +317,26 @@ export default function AstrophysicsCalculators() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 col-span-2">
-                  <div className="text-xs text-slate-400">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 col-span-2">
+                  <div className="text-xs text-slate-600 font-medium">
                     5-Scale-Height Atmosphere Feature (<MathFormula math="\Delta \delta" />)
                   </div>
-                  <div className="text-2xl font-black font-mono text-amber-300 mt-1">
+                  <div className="text-2xl font-black font-mono text-amber-700 mt-1">
                     {signalDelta.toFixed(1)} ppm
                   </div>
-                  <div className="text-xs text-slate-400 mt-1">
+                  <div className="text-xs text-slate-600 mt-1">
                     {signalDelta >= 25 ? (
-                      <span className="text-emerald-400 font-semibold">✓ Readily detectable by JWST NIRSpec (S/N &gt; 5)</span>
+                      <span className="text-emerald-700 font-semibold">✓ Readily detectable by JWST NIRSpec (S/N &gt; 5)</span>
                     ) : (
-                      <span className="text-amber-400 font-semibold">⚠ Challenging detection; requires &gt; 10 stacked transits</span>
+                      <span className="text-amber-700 font-semibold">⚠ Challenging detection; requires &gt; 10 stacked transits</span>
                     )}
                   </div>
                 </div>
               </div>
 
               {/* Formula reference */}
-              <div className="pt-2 border-t border-slate-800/80">
-                <div className="text-[11px] font-mono text-slate-400 mb-1">Theoretical Formulation:</div>
+              <div className="pt-2 border-t border-slate-200">
+                <div className="text-[11px] font-mono text-slate-500 mb-1">Theoretical Formulation:</div>
                 <MathFormula
                   math="\delta = \left(\frac{R_p}{R_*}\right)^2, \quad H = \frac{k_B T_{\text{eq}}}{\mu g}, \quad \Delta \delta \approx \frac{10 R_p H}{R_*^2}"
                   block
@@ -418,18 +418,18 @@ export default function AstrophysicsCalculators() {
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 text-white shadow-xl space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-rose-400 uppercase">
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 text-slate-900 shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#A51C30] uppercase">
                   Relativistic Cosmic Chronology
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">Lambda-CDM Metric</span>
+                <span className="text-[11px] font-mono text-slate-500 font-medium">Lambda-CDM Metric</span>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <div className="text-xs text-slate-400">Lookback Time</div>
-                  <div className="text-2xl font-black font-mono text-rose-400 mt-1">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="text-xs text-slate-600 font-medium">Lookback Time</div>
+                  <div className="text-2xl font-black font-mono text-[#A51C30] mt-1">
                     {cosmoResults.lookbackGyr.toFixed(3)} Gyr
                   </div>
                   <div className="text-[10px] text-slate-500 font-mono mt-0.5">
@@ -437,9 +437,9 @@ export default function AstrophysicsCalculators() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <div className="text-xs text-slate-400">Cosmic Age at Emission</div>
-                  <div className="text-2xl font-black font-mono text-cyan-400 mt-1">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="text-xs text-slate-600 font-medium">Cosmic Age at Emission</div>
+                  <div className="text-2xl font-black font-mono text-sky-700 mt-1">
                     {cosmoResults.ageAtZ < 1
                       ? `${(cosmoResults.ageAtZ * 1000).toFixed(0)} Myr`
                       : `${cosmoResults.ageAtZ.toFixed(2)} Gyr`}
@@ -449,9 +449,9 @@ export default function AstrophysicsCalculators() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <div className="text-xs text-slate-400">Cosmic Scale Factor (a)</div>
-                  <div className="text-2xl font-black font-mono text-amber-300 mt-1">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="text-xs text-slate-600 font-medium">Cosmic Scale Factor (a)</div>
+                  <div className="text-2xl font-black font-mono text-amber-700 mt-1">
                     {(1 / (1 + redshiftZ)).toFixed(4)}
                   </div>
                   <div className="text-[10px] text-slate-500 font-mono mt-0.5">
@@ -459,9 +459,9 @@ export default function AstrophysicsCalculators() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <div className="text-xs text-slate-400">Wavelength Shift Factor</div>
-                  <div className="text-2xl font-black font-mono text-emerald-400 mt-1">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="text-xs text-slate-600 font-medium">Wavelength Shift Factor</div>
+                  <div className="text-2xl font-black font-mono text-emerald-700 mt-1">
                     {(1 + redshiftZ).toFixed(2)}×
                   </div>
                   <div className="text-[10px] text-slate-500 font-mono mt-0.5">
@@ -557,20 +557,20 @@ export default function AstrophysicsCalculators() {
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 text-white shadow-xl space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-rose-400 uppercase">
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 text-slate-900 shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <span className="text-xs font-mono font-bold tracking-widest text-[#A51C30] uppercase">
                   Spacetime Geometry
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">General Relativity</span>
+                <span className="text-[11px] font-mono text-slate-500 font-medium">General Relativity</span>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <div className="text-xs text-slate-400">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="text-xs text-slate-600 font-medium">
                     Event Horizon Radius (<MathFormula math="r_+" />)
                   </div>
-                  <div className="text-2xl font-black font-mono text-rose-400 mt-1">
+                  <div className="text-2xl font-black font-mono text-[#A51C30] mt-1">
                     {rKerrHorizonKm > 1e6
                       ? `${(rKerrHorizonKm / 1e6).toFixed(2)}M km`
                       : `${rKerrHorizonKm.toLocaleString(undefined, { maximumFractionDigits: 0 })} km`}
@@ -580,11 +580,11 @@ export default function AstrophysicsCalculators() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <div className="text-xs text-slate-400">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="text-xs text-slate-600 font-medium">
                     Innermost Stable Orbit (<MathFormula math="r_{\text{ISCO}}" />)
                   </div>
-                  <div className="text-2xl font-black font-mono text-cyan-400 mt-1">
+                  <div className="text-2xl font-black font-mono text-sky-700 mt-1">
                     {rIscoKm > 1e6
                       ? `${(rIscoKm / 1e6).toFixed(2)}M km`
                       : `${rIscoKm.toLocaleString(undefined, { maximumFractionDigits: 0 })} km`}
@@ -594,14 +594,14 @@ export default function AstrophysicsCalculators() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 col-span-2">
-                  <div className="text-xs text-slate-400">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 col-span-2">
+                  <div className="text-xs text-slate-600 font-medium">
                     Hawking Radiation Temperature (<MathFormula math="T_H" />)
                   </div>
-                  <div className="text-2xl font-black font-mono text-amber-300 mt-1">
+                  <div className="text-2xl font-black font-mono text-amber-700 mt-1">
                     {hawkingTempK.toExponential(3)} Kelvin
                   </div>
-                  <div className="text-xs text-slate-400 mt-1">
+                  <div className="text-xs text-slate-600 mt-1">
                     Astrophysical black holes absorb CMB photons (2.73 K) faster than they radiate.
                   </div>
                 </div>

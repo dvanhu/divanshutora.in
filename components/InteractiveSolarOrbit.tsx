@@ -143,22 +143,22 @@ export default function InteractiveSolarOrbit() {
   }, [isPlaying, simSpeed]);
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+    <div className="w-full bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="p-6 bg-slate-900 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="p-6 bg-white border-b border-slate-200 text-slate-900 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1.5 rounded-lg bg-[#A51C30]/20 text-rose-300">
+            <span className="p-1.5 rounded-lg bg-rose-50 text-[#A51C30] border border-rose-200">
               <Compass className="w-4 h-4" />
             </span>
-            <span className="text-xs font-mono uppercase tracking-wider text-rose-200">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#A51C30] font-bold">
               Orbital Mechanics Simulator
             </span>
           </div>
-          <h3 className="text-xl font-bold text-white tracking-tight">
+          <h3 className="text-xl font-bold text-slate-900 tracking-tight">
             Keplerian Solar System Dynamics Lab
           </h3>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-600">
             Real-time orbital resonance, semi-major axes, and period calculations based on Kepler&apos;s Third Law (P² = a³).
           </p>
         </div>
@@ -167,7 +167,7 @@ export default function InteractiveSolarOrbit() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="px-3.5 py-1.5 rounded-lg bg-[#A51C30] hover:bg-[#A51C30] text-white text-xs font-medium flex items-center gap-1.5 transition shadow-sm"
+            className="px-3.5 py-1.5 rounded-lg bg-[#A51C30] hover:bg-[#821424] text-white text-xs font-medium flex items-center gap-1.5 transition shadow-sm"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             <span>{isPlaying ? "Pause" : "Resume"}</span>
@@ -177,7 +177,7 @@ export default function InteractiveSolarOrbit() {
               setPlanets(initialPlanets);
               setSimSpeed(1);
             }}
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition border border-slate-200"
             title="Reset simulation"
           >
             <RotateCcw className="w-4 h-4" />
@@ -193,10 +193,10 @@ export default function InteractiveSolarOrbit() {
             ref={canvasRef}
             width={600}
             height={500}
-            className="w-full max-w-[600px] h-auto rounded-xl bg-white shadow-inner border border-slate-200"
+            className="w-full max-w-[600px] h-auto rounded-xl bg-white shadow-xs border border-slate-200"
           />
 
-          <div className="absolute top-6 left-6 px-3 py-1.5 rounded-lg bg-white/90 backdrop-blur-xs border border-slate-200 text-[11px] font-mono text-slate-600 shadow-xs">
+          <div className="absolute top-6 left-6 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-xs border border-slate-200 text-[11px] font-mono text-slate-600 shadow-xs">
             Simulation Speed: {simSpeed}x Real Earth Scale
           </div>
         </div>
@@ -217,7 +217,7 @@ export default function InteractiveSolarOrbit() {
                   onClick={() => setSelectedPlanet(p)}
                   className={`py-2 px-1 text-center rounded-xl text-xs font-semibold transition border ${
                     selectedPlanet.name === p.name
-                      ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                      ? "bg-[#A51C30] text-white border-[#A51C30] shadow-xs"
                       : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
                   }`}
                 >

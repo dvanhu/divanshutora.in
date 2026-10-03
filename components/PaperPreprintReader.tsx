@@ -75,7 +75,7 @@ export default function PaperPreprintReader({ paper }: PaperPreprintReaderProps)
             onClick={() => setIsTwoColumn(!isTwoColumn)}
             className={`hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
               isTwoColumn
-                ? "bg-slate-900 text-white border-slate-900"
+                ? "bg-[#A51C30] text-white border-[#A51C30]"
                 : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
             }`}
           >
@@ -95,7 +95,7 @@ export default function PaperPreprintReader({ paper }: PaperPreprintReaderProps)
           {/* Print / PDF download */}
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#A51C30] hover:bg-[#821424] text-white transition shadow-2xs"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Print PDF</span>
@@ -248,15 +248,15 @@ export default function PaperPreprintReader({ paper }: PaperPreprintReaderProps)
                 onClick={() => setSelectedFigure(idx)}
                 className="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:shadow-md transition flex flex-col"
               >
-                <div className="relative h-48 w-full overflow-hidden bg-slate-950">
+                <div className="relative h-48 w-full overflow-hidden bg-slate-100">
                   <Image
                     src={fig.image}
                     alt={fig.caption}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-transparent transition" />
-                  <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-slate-900/80 text-white opacity-0 group-hover:opacity-100 transition">
+                  <div className="absolute inset-0 bg-slate-900/5 group-hover:bg-transparent transition" />
+                  <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-white/90 text-slate-700 border border-slate-200 opacity-0 group-hover:opacity-100 transition shadow-xs">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -299,7 +299,7 @@ export default function PaperPreprintReader({ paper }: PaperPreprintReaderProps)
 
       {/* Citation Modal */}
       {showCitationModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
@@ -350,7 +350,7 @@ export default function PaperPreprintReader({ paper }: PaperPreprintReaderProps)
 
             {/* Textarea */}
             <div className="relative">
-              <pre className="p-4 bg-slate-900 text-rose-100 rounded-xl font-mono text-xs overflow-x-auto max-h-60 leading-relaxed whitespace-pre-wrap">
+              <pre className="p-4 bg-slate-50 text-slate-800 border border-slate-200 rounded-xl font-mono text-xs overflow-x-auto max-h-60 leading-relaxed whitespace-pre-wrap">
                 {getCitationText()}
               </pre>
             </div>
@@ -388,25 +388,25 @@ export default function PaperPreprintReader({ paper }: PaperPreprintReaderProps)
       {selectedFigure !== null && (
         <div 
           onClick={() => setSelectedFigure(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-slate-950/90 backdrop-blur-md animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-150"
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl space-y-4 p-6"
+            className="bg-white border border-slate-200 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl space-y-4 p-6 text-slate-900"
           >
-            <div className="flex justify-between items-center text-white pb-2 border-b border-slate-800">
-              <span className="font-mono text-xs font-bold text-rose-400">
+            <div className="flex justify-between items-center pb-2 border-b border-slate-100">
+              <span className="font-mono text-xs font-bold text-[#A51C30]">
                 {paper.figures[selectedFigure].label}
               </span>
               <button
                 onClick={() => setSelectedFigure(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white transition"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative h-80 sm:h-[450px] w-full rounded-2xl overflow-hidden bg-black">
+            <div className="relative h-80 sm:h-[450px] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
               <Image
                 src={paper.figures[selectedFigure].image}
                 alt={paper.figures[selectedFigure].caption}

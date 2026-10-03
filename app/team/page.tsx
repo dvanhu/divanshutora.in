@@ -49,7 +49,7 @@ export default function TeamPage() {
               key={idx}
               className="p-6 sm:p-8 bg-white rounded-3xl border border-slate-200 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row gap-6 items-start"
             >
-              <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-950 shrink-0 border border-slate-100 shadow-sm">
+              <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-slate-100 shrink-0 border border-slate-100 shadow-sm">
                 <Image
                   src={member.image}
                   alt={member.name}

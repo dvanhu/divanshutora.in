@@ -25,29 +25,29 @@ export default function InteractiveTransitSimulator() {
   );
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+    <div className="w-full bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="p-6 bg-slate-900 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="p-6 bg-white border-b border-slate-200 text-slate-900 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1.5 rounded-lg bg-[#A51C30]/20 text-rose-300">
+            <span className="p-1.5 rounded-lg bg-rose-50 text-[#A51C30] border border-rose-200">
               <Sparkles className="w-4 h-4" />
             </span>
-            <span className="text-xs font-mono uppercase tracking-wider text-rose-200">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#A51C30] font-bold">
               Photometric Light Curve Laboratory
             </span>
           </div>
-          <h3 className="text-xl font-bold text-white tracking-tight">
-            Exoplanet Transit Light Curve & Radius Estimator
+          <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+            Exoplanet Transit Light Curve &amp; Radius Estimator
           </h3>
-          <p className="text-xs text-slate-300">
-            Simulate Kepler & TESS transit depth (ΔF/F ≈ (R_p / R_★)²) and calculate planetary volumetric classification.
+          <p className="text-xs text-slate-600">
+            Simulate Kepler &amp; TESS transit depth (ΔF/F ≈ (R_p / R_★)²) and calculate planetary volumetric classification.
           </p>
         </div>
       </div>
 
       {/* Control Grid */}
-      <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-slate-50 border-b border-slate-200">
+      <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 bg-slate-50/70 border-b border-slate-200">
         <div>
           <div className="flex justify-between text-xs text-slate-700 mb-1">
             <span className="font-bold">Planet Radius (R_⊕)</span>
@@ -128,32 +128,32 @@ export default function InteractiveTransitSimulator() {
       </div>
 
       {/* Graphical Transit Output */}
-      <div className="p-6 bg-slate-900 text-white">
+      <div className="p-6 bg-white text-slate-900">
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2">
-            <Eye className="w-4 h-4 text-rose-300" />
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
+            <Eye className="w-4 h-4 text-[#A51C30]" />
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-700 font-bold">
               Photometric Light Curve Model
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-mono">
-            <span className="text-rose-200 font-bold">Transit Depth: {transitDepthPpm.toFixed(0)} ppm ({transitDepthPercent.toFixed(4)}%)</span>
-            <span className="text-emerald-400">Duration: ~{transitDurationHours.toFixed(1)} Hours</span>
+            <span className="text-[#A51C30] font-bold">Transit Depth: {transitDepthPpm.toFixed(0)} ppm ({transitDepthPercent.toFixed(4)}%)</span>
+            <span className="text-emerald-700 font-bold">Duration: ~{transitDurationHours.toFixed(1)} Hours</span>
           </div>
         </div>
 
         {/* Visualizer SVG */}
-        <div className="relative h-48 w-full bg-slate-950/80 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
-          <div className="flex justify-between text-[10px] font-mono text-slate-400 border-b border-slate-800 pb-1">
+        <div className="relative h-48 w-full bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+          <div className="flex justify-between text-[10px] font-mono text-slate-500 border-b border-slate-200 pb-1">
             <span>Flux = 1.0000 (Out of Transit)</span>
             <span>Relative Brightness Normalized</span>
           </div>
 
           <svg className="w-full h-32 overflow-visible" viewBox="0 0 500 100" preserveAspectRatio="none">
             {/* Grid */}
-            <line x1="0" y1="20" x2="500" y2="20" stroke="#334155" strokeDasharray="3 3" strokeWidth="1" />
-            <line x1="0" y1="50" x2="500" y2="50" stroke="#334155" strokeDasharray="3 3" strokeWidth="1" />
-            <line x1="0" y1="80" x2="500" y2="80" stroke="#334155" strokeDasharray="3 3" strokeWidth="1" />
+            <line x1="0" y1="20" x2="500" y2="20" stroke="#cbd5e1" strokeDasharray="3 3" strokeWidth="1" />
+            <line x1="0" y1="50" x2="500" y2="50" stroke="#cbd5e1" strokeDasharray="3 3" strokeWidth="1" />
+            <line x1="0" y1="80" x2="500" y2="80" stroke="#cbd5e1" strokeDasharray="3 3" strokeWidth="1" />
 
             {/* Dip depth mapped onto 20 to 85 px */}
             {(() => {

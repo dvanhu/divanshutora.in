@@ -103,9 +103,9 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/interactive/celestial-map"
-                className="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm shadow-2xs transition flex items-center gap-2"
+                className="px-4 sm:px-5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#A51C30] font-semibold text-xs sm:text-sm border border-rose-200/80 shadow-2xs transition flex items-center gap-2"
               >
-                <Compass className="w-4 h-4 text-rose-300" />
+                <Compass className="w-4 h-4 text-[#A51C30]" />
                 <span>Interactive Sky Map</span>
               </Link>
               <Link
@@ -126,26 +126,26 @@ export default function HomePage() {
           </div>
 
           {/* Hero Rich Visual Showcase: Real NASA Deep Space Observation Canvas Banner */}
-          <div className="mt-8 sm:mt-12 relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl group">
+          <div className="mt-8 sm:mt-12 relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-lg group">
             <div className="relative h-64 sm:h-80 lg:h-96 w-full">
               <Image
                 src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80"
                 alt="Cosmic Deep Space Infrared Survey"
                 fill
                 priority
-                className="object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 1280px) 100vw, 1200px"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
 
               {/* Floating Telemetry Glass Badges */}
               <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex flex-wrap justify-between items-center gap-2">
-                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-slate-900 text-[11px] sm:text-xs font-mono font-bold shadow-sm">
+                <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-slate-900 text-[11px] sm:text-xs font-mono font-bold shadow-xs border border-slate-200">
                   <Radio className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
                   <span>DSN 70m Goldstone Downlink: 32.4 Mbps</span>
                 </div>
-                <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-rose-200 text-xs font-mono border border-slate-700">
-                  <Clock className="w-3.5 h-3.5 text-[#ff7088]" />
+                <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#A51C30] text-xs font-mono font-bold border border-slate-200 shadow-xs">
+                  <Clock className="w-3.5 h-3.5 text-[#A51C30]" />
                   <span>UTC Telemetry Synchronized</span>
                 </div>
               </div>
@@ -159,14 +159,14 @@ export default function HomePage() {
                   <h3 className="text-lg sm:text-2xl font-black">
                     Gravitational Lensing &amp; Ultra-Deep Cosmic Horizons
                   </h3>
-                  <p className="text-xs text-slate-300 line-clamp-2">
+                  <p className="text-xs text-slate-200 line-clamp-2">
                     Magnifying early galaxies that formed less than 300 million years after the Big Bang using the massive gravitational curvature of foreground galaxy clusters.
                   </p>
                 </div>
 
                 <Link
                   href="/interactive/spectral-analyzer"
-                  className="px-4 py-2 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs backdrop-blur-md transition flex items-center gap-1.5 shrink-0 shadow-lg shadow-rose-950/40 self-start sm:self-auto"
+                  className="px-4 py-2 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs backdrop-blur-md transition flex items-center gap-1.5 shrink-0 shadow-md shadow-rose-950/30 self-start sm:self-auto"
                 >
                   <span>Analyze Spectra Live</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -252,12 +252,12 @@ export default function HomePage() {
               >
                 <div>
                   {/* Hero Image */}
-                  <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-950">
+                  <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100">
                     <Image
                       src={mission.heroImage}
                       alt={mission.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
@@ -308,33 +308,32 @@ export default function HomePage() {
       </section>
 
       {/* Computational Astrophysics & Calculators Feature Banner */}
-      <section className="py-12 bg-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 cosmic-grid-dark opacity-50 pointer-events-none" />
+      <section className="py-12 bg-slate-50 border-y border-slate-200/80 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-rose-950/40 border border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-900/60 border border-rose-700 text-xs font-mono font-bold text-rose-300 uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-mono font-bold text-[#A51C30] uppercase">
                 <Calculator className="w-3.5 h-3.5" />
                 <span>Interactive Computation Suite</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Precision Observational Calculators &amp; FITS Suite
               </h2>
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                 Calculate exoplanet transit depths in ppm, atmospheric scale heights ($H$), cosmological lookback chronologies ($z \to t_L$), and Kerr black hole event horizons and ISCO radii in real time.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/interactive/celestial-map"
-                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm border border-slate-700 transition flex items-center gap-2"
+                className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-200 transition flex items-center gap-2"
               >
-                <Compass className="w-4 h-4 text-rose-300" />
+                <Compass className="w-4 h-4 text-[#A51C30]" />
                 <span>Celestial Sky Map</span>
               </Link>
               <Link
                 href="/interactive/calculators"
-                className="px-5 py-3 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs sm:text-sm shadow-xl shadow-rose-950/50 transition flex items-center gap-2"
+                className="px-5 py-3 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs sm:text-sm shadow-md shadow-rose-950/20 transition flex items-center gap-2"
               >
                 <span>Launch Calculators</span>
                 <ArrowRight className="w-4 h-4" />
@@ -398,15 +397,15 @@ export default function HomePage() {
               >
                 <div>
                   {/* High-res Image Header */}
-                  <div className="relative h-44 w-full overflow-hidden bg-slate-950">
+                  <div className="relative h-44 w-full overflow-hidden bg-slate-100">
                     <Image
                       src={topic.heroImage}
                       alt={topic.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
 
                     <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono tracking-wider bg-white/95 text-slate-900 shadow-sm">
                       {topic.category}
@@ -486,15 +485,15 @@ export default function HomePage() {
               >
                 <div>
                   {/* High-res Image Banner */}
-                  <div className="relative h-48 w-full overflow-hidden bg-slate-950">
+                  <div className="relative h-48 w-full overflow-hidden bg-slate-100">
                     <Image
                       src={paper.heroImage}
                       alt={paper.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 1024px) 100vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
 
                     <div className="absolute top-3 left-3 px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-white/95 text-slate-900 shadow-sm">
                       {paper.journal.split(",")[0]}

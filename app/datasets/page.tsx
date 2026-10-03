@@ -50,7 +50,7 @@ export default function DatasetsPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                   selectedCategory === cat
-                    ? "bg-slate-900 text-white shadow-xs"
+                    ? "bg-[#A51C30] text-white shadow-xs"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -89,7 +89,7 @@ export default function DatasetsPage() {
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-rose-100 text-sky-800">
+                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-rose-50 text-[#A51C30] border border-rose-100">
                         {dataset.category}
                       </span>
                       <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
@@ -126,12 +126,12 @@ export default function DatasetsPage() {
                 </div>
 
                 {/* Programmatic Query Block */}
-                <div className="bg-slate-950 rounded-2xl p-4 border border-slate-800 text-xs font-mono text-slate-300 space-y-2">
-                  <div className="flex justify-between items-center text-[10px] text-slate-500 border-b border-slate-800 pb-2">
-                    <span className="text-rose-300">API Endpoint & Sample Query</span>
+                <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs font-mono text-slate-800 space-y-2">
+                  <div className="flex justify-between items-center text-[10px] text-slate-500 border-b border-slate-200 pb-2">
+                    <span className="text-[#A51C30] font-bold">API Endpoint &amp; Sample Query</span>
                     <span>REST / TAP protocol</span>
                   </div>
-                  <pre className="text-emerald-400 overflow-x-auto py-1">
+                  <pre className="text-slate-800 overflow-x-auto py-1 font-mono">
                     {dataset.sampleQuery}
                   </pre>
                 </div>

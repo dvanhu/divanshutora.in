@@ -51,12 +51,12 @@ export default function MissionsPage() {
             >
               <div>
                 {/* Hero Image Container */}
-                <div className="relative h-56 w-full overflow-hidden bg-slate-950">
+                <div className="relative h-56 w-full overflow-hidden bg-slate-100">
                   <Image
                     src={mission.heroImage}
                     alt={mission.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>

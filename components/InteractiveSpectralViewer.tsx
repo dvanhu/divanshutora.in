@@ -205,21 +205,21 @@ export default function InteractiveSpectralViewer() {
       </div>
 
       {/* Graphical Spectrum Output */}
-      <div className="p-6 bg-slate-900 text-white">
+      <div className="p-6 bg-white border-t border-slate-200 text-slate-900">
         <div className="flex justify-between items-center mb-3">
           <div className="flex items-center gap-2">
-            <BarChart2 className="w-4 h-4 text-rose-300" />
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
+            <BarChart2 className="w-4 h-4 text-[#A51C30]" />
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-700 font-bold">
               Simulated Normalized Flux vs. Absorption Wavelength
             </span>
           </div>
-          <span className="text-xs font-mono text-emerald-400">
+          <span className="text-xs font-mono text-emerald-700 font-bold">
             SNR: ~{(1000 / noiseLevel).toFixed(1)}:1
           </span>
         </div>
 
         {/* Optical / Infrared Rainbow Band with Absorption Lines */}
-        <div className="relative h-14 w-full rounded-xl overflow-hidden mb-6 border border-slate-700 shadow-inner flex items-center">
+        <div className="relative h-14 w-full rounded-xl overflow-hidden mb-6 border border-slate-200 shadow-xs flex items-center">
           {/* Continuous rainbow spectrum background */}
           <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-blue-500 via-emerald-400 via-amber-400 to-rose-600 opacity-90"></div>
           
@@ -230,13 +230,13 @@ export default function InteractiveSpectralViewer() {
             return (
               <div
                 key={idx}
-                className="absolute top-0 bottom-0 bg-slate-950/90 shadow-md group cursor-pointer"
+                className="absolute top-0 bottom-0 bg-slate-900/90 shadow-md group cursor-pointer"
                 style={{
                   left: `${percent}%`,
                   width: `${Math.max(4, line.depth / 15)}px`,
                 }}
               >
-                <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] font-mono px-2 py-0.5 rounded shadow whitespace-nowrap opacity-0 group-hover:opacity-100 transition z-10">
+                <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono px-2 py-0.5 rounded shadow whitespace-nowrap opacity-0 group-hover:opacity-100 transition z-10">
                   {line.label} (Abs: {line.depth}%)
                 </div>
               </div>
@@ -245,8 +245,8 @@ export default function InteractiveSpectralViewer() {
         </div>
 
         {/* Synthetic Photometric Curve Visualization */}
-        <div className="relative h-44 w-full bg-slate-950/80 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
-          <div className="flex justify-between text-[10px] font-mono text-slate-500 border-b border-slate-800 pb-1">
+        <div className="relative h-44 w-full bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+          <div className="flex justify-between text-[10px] font-mono text-slate-500 border-b border-slate-200 pb-1">
             <span>1.000 Flux (Continuum)</span>
             <span>Transmission Dip Depth ΔF/F (%)</span>
           </div>
@@ -254,9 +254,9 @@ export default function InteractiveSpectralViewer() {
           {/* SVG Spectral Waveform */}
           <svg className="w-full h-28 overflow-visible" viewBox="0 0 500 100" preserveAspectRatio="none">
             {/* Grid lines */}
-            <line x1="0" y1="20" x2="500" y2="20" stroke="#334155" strokeDasharray="3 3" strokeWidth="1" />
-            <line x1="0" y1="50" x2="500" y2="50" stroke="#334155" strokeDasharray="3 3" strokeWidth="1" />
-            <line x1="0" y1="80" x2="500" y2="80" stroke="#334155" strokeDasharray="3 3" strokeWidth="1" />
+            <line x1="0" y1="20" x2="500" y2="20" stroke="#cbd5e1" strokeDasharray="3 3" strokeWidth="1" />
+            <line x1="0" y1="50" x2="500" y2="50" stroke="#cbd5e1" strokeDasharray="3 3" strokeWidth="1" />
+            <line x1="0" y1="80" x2="500" y2="80" stroke="#cbd5e1" strokeDasharray="3 3" strokeWidth="1" />
 
             {/* Dynamic Curve with Dips */}
             <path
@@ -266,7 +266,7 @@ export default function InteractiveSpectralViewer() {
                 return `L ${x - 20} 25 Q ${x} ${dip} ${x + 20} 25`;
               }).join(" ")} L 500 25`}
               fill="none"
-              stroke="#ff7088"
+              stroke="#A51C30"
               strokeWidth="2.5"
             />
             {/* Filled area */}
@@ -276,12 +276,12 @@ export default function InteractiveSpectralViewer() {
                 const dip = (l.depth / 100) * 55 + 20;
                 return `L ${x - 20} 25 Q ${x} ${dip} ${x + 20} 25`;
               }).join(" ")} L 500 25 L 500 100 L 0 100 Z`}
-              fill="rgba(165, 28, 48, 0.25)"
+              fill="rgba(165, 28, 48, 0.08)"
             />
           </svg>
 
           {/* Wavelength Scale */}
-          <div className="flex justify-between text-[10px] font-mono text-slate-400 border-t border-slate-800 pt-1">
+          <div className="flex justify-between text-[10px] font-mono text-slate-500 border-t border-slate-200 pt-1">
             <span>0.6 μm (Optical)</span>
             <span>1.5 μm (NIR)</span>
             <span>3.0 μm</span>
@@ -293,10 +293,10 @@ export default function InteractiveSpectralViewer() {
         {/* Detected Absorption Peaks Table */}
         <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
           {selectedCompound.primaryLines.map((line, idx) => (
-            <div key={idx} className="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/80">
-              <div className="text-[10px] text-slate-400 font-mono">{line.label}</div>
-              <div className="text-sm font-bold text-rose-200 font-mono">{line.wavelength} nm</div>
-              <div className="text-[11px] text-emerald-400">Dip: -{line.depth}%</div>
+            <div key={idx} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="text-[10px] text-slate-500 font-mono">{line.label}</div>
+              <div className="text-sm font-bold text-[#A51C30] font-mono">{line.wavelength} nm</div>
+              <div className="text-[11px] text-emerald-700 font-medium">Dip: -{line.depth}%</div>
             </div>
           ))}
         </div>

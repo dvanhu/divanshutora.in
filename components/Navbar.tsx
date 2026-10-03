@@ -24,7 +24,8 @@ import {
   Flame,
   Radio,
   Clock,
-  FileCode
+  FileCode,
+  Globe2
 } from "lucide-react";
 import SearchModal from "./SearchModal";
 import LiveTelemetryHeader from "./LiveTelemetryHeader";
@@ -39,8 +40,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 transition-all shadow-2xs">
-        {/* Real-time Astronomical Telemetry Bar */}
+      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all shadow-2xs">
+        {/* Real-time Astronomical Telemetry Bar in Clean Light Mode */}
         <LiveTelemetryHeader />
 
         {/* Main Navbar */}
@@ -215,6 +216,26 @@ export default function Navbar() {
                       <div className="text-[11px] text-slate-500">Interactive star chart &amp; Sgr A*, M87* targets</div>
                     </div>
                   </Link>
+                  <Link href="/interactive/exoplanet-3d" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                    <Globe2 className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
+                    <div>
+                      <div className="text-xs font-semibold text-slate-900 flex items-center gap-1">
+                        <span>3D Exoplanet Atmosphere</span>
+                        <span className="text-[10px] bg-rose-100 text-rose-800 px-1.5 rounded-full font-bold">New</span>
+                      </div>
+                      <div className="text-[11px] text-slate-500">Procedural 3D planetary spheres &amp; shaders</div>
+                    </div>
+                  </Link>
+                  <Link href="/interactive/quiz" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
+                    <Sparkles className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
+                    <div>
+                      <div className="text-xs font-semibold text-slate-900 flex items-center gap-1">
+                        <span>Fellowship Challenge &amp; Certificate</span>
+                        <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 rounded-full font-bold">Quiz</span>
+                      </div>
+                      <div className="text-[11px] text-slate-500">Test knowledge &amp; earn verifiable certificate</div>
+                    </div>
+                  </Link>
                   <Link href="/interactive/calculators" className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-rose-50 transition">
                     <Calculator className="w-4 h-4 text-[#A51C30] mt-1 shrink-0" />
                     <div>
@@ -346,17 +367,33 @@ export default function Navbar() {
               <Link 
                 href="/interactive/celestial-map" 
                 onClick={() => setIsMobileMenuOpen(false)} 
-                className="flex items-center gap-3 p-3 rounded-xl bg-slate-900 text-white font-semibold text-sm"
+                className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm"
               >
-                <Compass className="w-4 h-4 text-rose-400" />
+                <Compass className="w-4 h-4 text-[#A51C30]" />
                 <span>Celestial Sky Map (RA/Dec Target Finder)</span>
+              </Link>
+              <Link 
+                href="/interactive/exoplanet-3d" 
+                onClick={() => setIsMobileMenuOpen(false)} 
+                className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm"
+              >
+                <Globe2 className="w-4 h-4 text-[#A51C30]" />
+                <span>3D Exoplanet Atmosphere Visualizer</span>
+              </Link>
+              <Link 
+                href="/interactive/quiz" 
+                onClick={() => setIsMobileMenuOpen(false)} 
+                className="flex items-center gap-3 p-3 rounded-xl bg-rose-50/60 border border-rose-100 text-[#A51C30] font-semibold text-sm"
+              >
+                <Sparkles className="w-4 h-4 text-[#A51C30]" />
+                <span>Fellowship Challenge &amp; Certificate</span>
               </Link>
               <Link 
                 href="/interactive/calculators" 
                 onClick={() => setIsMobileMenuOpen(false)} 
-                className="flex items-center gap-3 p-3 rounded-xl bg-rose-50/60 border border-rose-100 text-[#A51C30] font-semibold text-sm"
+                className="flex items-center gap-3 p-3 rounded-xl text-slate-800 hover:bg-slate-50 font-medium text-sm"
               >
-                <Calculator className="w-4 h-4" />
+                <Calculator className="w-4 h-4 text-[#A51C30]" />
                 <span>Astrophysics Calculators &amp; Space Weather</span>
               </Link>
               <Link 
@@ -366,14 +403,6 @@ export default function Navbar() {
               >
                 <Clock className="w-4 h-4 text-[#A51C30]" />
                 <span>Mission Countdowns &amp; Windows</span>
-              </Link>
-              <Link 
-                href="/interactive/fits-inspector" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className="flex items-center gap-3 p-3 rounded-xl text-slate-800 hover:bg-slate-50 font-medium text-sm"
-              >
-                <FileCode className="w-4 h-4 text-[#A51C30]" />
-                <span>FITS Header &amp; Light-Curve Fitter</span>
               </Link>
               <Link 
                 href="/missions" 
@@ -399,14 +428,6 @@ export default function Navbar() {
                 <Database className="w-4 h-4 text-[#A51C30]" />
                 <span>Open Space Datasets (MAST, PDS, Gaia)</span>
               </Link>
-              <Link 
-                href="/observatories" 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className="flex items-center gap-3 p-3 rounded-xl text-slate-800 hover:bg-slate-50 font-medium text-sm"
-              >
-                <Telescope className="w-4 h-4 text-[#A51C30]" />
-                <span>Global Observatories (ALMA, Keck, VLT, Rubin)</span>
-              </Link>
             </div>
 
             <div className="pt-3 border-t border-slate-100 flex gap-2">
@@ -422,25 +443,25 @@ export default function Navbar() {
         )}
       </header>
 
-      {/* Mobile Floating Bottom Bar for Thumbs Reach */}
-      <div className="lg:hidden fixed bottom-3 left-4 right-4 z-40 bg-slate-950/90 backdrop-blur-md text-white rounded-2xl border border-slate-800 shadow-2xl px-4 py-2.5 flex items-center justify-between text-[11px] font-medium">
-        <Link href="/" className={`flex flex-col items-center gap-1 ${pathname === "/" ? "text-rose-400" : "text-slate-400 hover:text-white"}`}>
+      {/* Mobile Floating Bottom Bar in Clean White Light Mode */}
+      <div className="lg:hidden fixed bottom-3 left-4 right-4 z-40 bg-white/95 backdrop-blur-md text-slate-700 rounded-2xl border border-slate-200 shadow-xl px-4 py-2.5 flex items-center justify-between text-[11px] font-medium">
+        <Link href="/" className={`flex flex-col items-center gap-1 ${pathname === "/" ? "text-[#A51C30] font-bold" : "text-slate-500 hover:text-slate-900"}`}>
           <Home className="w-4 h-4" />
           <span>Home</span>
         </Link>
-        <Link href="/interactive/celestial-map" className={`flex flex-col items-center gap-1 ${pathname === "/interactive/celestial-map" ? "text-rose-400" : "text-slate-400 hover:text-white"}`}>
+        <Link href="/interactive/celestial-map" className={`flex flex-col items-center gap-1 ${pathname === "/interactive/celestial-map" ? "text-[#A51C30] font-bold" : "text-slate-500 hover:text-slate-900"}`}>
           <Compass className="w-4 h-4" />
           <span>Sky Map</span>
         </Link>
-        <Link href="/interactive/calculators" className={`flex flex-col items-center gap-1 ${pathname === "/interactive/calculators" ? "text-rose-400" : "text-slate-400 hover:text-white"}`}>
+        <Link href="/interactive/calculators" className={`flex flex-col items-center gap-1 ${pathname === "/interactive/calculators" ? "text-[#A51C30] font-bold" : "text-slate-500 hover:text-slate-900"}`}>
           <Calculator className="w-4 h-4" />
           <span>Calculators</span>
         </Link>
-        <Link href="/papers" className={`flex flex-col items-center gap-1 ${isActive("/papers") ? "text-rose-400" : "text-slate-400 hover:text-white"}`}>
+        <Link href="/papers" className={`flex flex-col items-center gap-1 ${isActive("/papers") ? "text-[#A51C30] font-bold" : "text-slate-500 hover:text-slate-900"}`}>
           <BookOpen className="w-4 h-4" />
           <span>Papers</span>
         </Link>
-        <button onClick={() => setIsSearchOpen(true)} className="flex flex-col items-center gap-1 text-slate-400 hover:text-white">
+        <button onClick={() => setIsSearchOpen(true)} className="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-900">
           <Search className="w-4 h-4" />
           <span>Search</span>
         </button>

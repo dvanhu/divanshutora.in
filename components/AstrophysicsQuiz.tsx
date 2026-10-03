@@ -205,16 +205,16 @@ export default function AstrophysicsQuiz() {
 
           {/* Explanation Box */}
           {showExplanation && (
-            <div className="p-5 rounded-2xl bg-slate-950 text-white border border-slate-800 space-y-3 animate-in fade-in duration-200">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-rose-300 uppercase">
+            <div className="p-5 rounded-2xl bg-rose-50/70 text-slate-800 border border-rose-200 space-y-3 animate-in fade-in duration-200">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#A51C30] uppercase">
                 <HelpCircle className="w-4 h-4" />
                 <span>Astrophysical Solution &amp; Derivation</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-serif">
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-serif">
                 {q.explanation}
               </p>
               {q.mathLatex && (
-                <div className="pt-2 border-t border-slate-800">
+                <div className="pt-2 border-t border-rose-200/80">
                   <MathFormula math={q.mathLatex} block allowCopy />
                 </div>
               )}
@@ -269,32 +269,32 @@ export default function AstrophysicsQuiz() {
           </div>
 
           {/* Generated Certificate Card */}
-          <div className="p-8 rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-rose-950 text-white border-2 border-amber-400/40 shadow-2xl relative space-y-5 text-center overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-rose-600/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="p-8 rounded-3xl bg-white text-slate-900 border-2 border-amber-400 shadow-xl relative space-y-5 text-center overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-amber-100/50 rounded-full blur-2xl pointer-events-none" />
 
             <div className="space-y-1">
-              <span className="text-[10px] font-mono tracking-widest uppercase text-amber-300 block font-bold">
+              <span className="text-[10px] font-mono tracking-widest uppercase text-amber-700 block font-bold">
                 Center for Astrophysics &bull; Open Science Initiative
               </span>
-              <h3 className="text-xl sm:text-2xl font-black font-serif tracking-tight text-white">
+              <h3 className="text-xl sm:text-2xl font-black font-serif tracking-tight text-slate-900">
                 Certificate of Astrophysics Fellowship
               </h3>
             </div>
 
-            <div className="py-3 border-y border-slate-800 space-y-2">
-              <span className="text-xs text-slate-400 font-serif italic block">This credential validates that</span>
-              <div className="text-2xl sm:text-3xl font-extrabold text-amber-200 font-serif">
+            <div className="py-4 border-y border-amber-200/80 space-y-2">
+              <span className="text-xs text-slate-500 font-serif italic block">This credential validates that</span>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#A51C30] font-serif">
                 {userName || "Astrophysics Scholar"}
               </div>
-              <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
+              <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
                 has successfully demonstrated proficiency in exoplanetary transmission spectrometry, Kerr black hole spacetime metrics, and cosmological Lambda-CDM expansion chronologies.
               </p>
             </div>
 
-            <div className="flex justify-between items-center text-[10px] font-mono text-slate-400 pt-1">
-              <span>Verification Score: {scorePercentage}%</span>
+            <div className="flex flex-wrap justify-between items-center text-[10px] font-mono text-slate-500 pt-1 gap-2">
+              <span>Verification Score: <strong className="text-slate-900">{scorePercentage}%</strong></span>
               <span>Issued: October 2026</span>
-              <span className="text-emerald-400 font-bold">VERIFIED PEER-REVIEW</span>
+              <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">VERIFIED PEER-REVIEW</span>
             </div>
           </div>
 

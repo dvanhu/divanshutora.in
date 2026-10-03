@@ -93,7 +93,7 @@ export default function FitsHeaderInspector() {
     const width = canvas.width;
     const height = canvas.height;
 
-    ctx.fillStyle = "#090d16";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, width, height);
 
     // Padding
@@ -105,7 +105,7 @@ export default function FitsHeaderInspector() {
     const plotH = height - pTop - pBottom;
 
     // Grid lines
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.strokeStyle = "rgba(226, 232, 240, 0.9)";
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       const y = pTop + (plotH / 4) * i;
@@ -133,7 +133,7 @@ export default function FitsHeaderInspector() {
     const numPoints = 80;
 
     // 1. Draw Synthetic Photometric Data Points with Noise
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = "#0284c7";
     for (let i = 0; i < numPoints; i++) {
       const t = -2.0 + (4.0 / numPoints) * i;
       const model = computeModelFlux(t);
@@ -154,7 +154,7 @@ export default function FitsHeaderInspector() {
     }
 
     // 2. Draw Smooth Model Fit Line
-    ctx.strokeStyle = "#e11d48";
+    ctx.strokeStyle = "#A51C30";
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let i = 0; i <= 200; i++) {
@@ -171,7 +171,7 @@ export default function FitsHeaderInspector() {
     ctx.stroke();
 
     // Axis Labels
-    ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+    ctx.fillStyle = "#64748b";
     ctx.font = "10px monospace";
     ctx.fillText("-2.0 h", pLeft, height - 15);
     ctx.fillText("0.0 (Mid-Transit)", pLeft + plotW / 2 - 40, height - 15);
@@ -231,11 +231,11 @@ export default function FitsHeaderInspector() {
             </button>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 text-emerald-400 font-mono text-xs overflow-x-auto max-h-[380px] border border-slate-800 space-y-1">
+          <div className="p-4 rounded-2xl bg-slate-50 text-slate-800 font-mono text-xs overflow-x-auto max-h-[380px] border border-slate-200 space-y-1">
             {selectedFits.headerCards.map((c, idx) => (
               <div key={idx} className="flex gap-2">
-                <span className="text-rose-300 font-bold w-20 shrink-0">{c.key}</span>
-                <span className="text-white w-28 shrink-0">{c.value}</span>
+                <span className="text-[#A51C30] font-bold w-20 shrink-0">{c.key}</span>
+                <span className="text-slate-900 font-semibold w-28 shrink-0">{c.value}</span>
                 <span className="text-slate-500 italic truncate">/ {c.comment}</span>
               </div>
             ))}
@@ -258,7 +258,7 @@ export default function FitsHeaderInspector() {
             </span>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white">
             <canvas
               ref={canvasRef}
               width={540}

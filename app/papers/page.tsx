@@ -63,15 +63,15 @@ export default function PapersPage() {
               className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 group"
             >
               {/* Paper Thumbnail / Figure Stamp Col */}
-              <div className="lg:col-span-4 relative min-h-[260px] lg:min-h-full bg-slate-950 overflow-hidden">
+              <div className="lg:col-span-4 relative min-h-[260px] lg:min-h-full bg-slate-100 overflow-hidden">
                 <Image
                   src={paper.heroImage}
                   alt={paper.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 1024px) 100vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-950/85 via-slate-950/30 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-950/80 via-slate-950/20 to-transparent"></div>
 
                 <div className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/95 text-slate-900 shadow-sm">
                   {paper.category}

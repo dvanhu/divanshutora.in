@@ -33,32 +33,35 @@ export default function JamesWebbMissionPage() {
         <Breadcrumbs items={[{ label: "Missions", href: "/missions" }, { label: mission.title }]} />
 
         {/* Hero Banner */}
-        <div className="relative rounded-3xl overflow-hidden bg-slate-950 text-white shadow-2xl mb-12 border border-slate-800">
-          <div className="relative h-80 sm:h-96 w-full">
-            <Image
-              src={mission.heroImage}
-              alt={mission.title}
-              fill
-              priority
-              className="object-cover opacity-80"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
-            <div className="absolute top-6 left-6 flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-emerald-500/90 text-white backdrop-blur-xs">
-                {mission.status}
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/20 text-white backdrop-blur-xs">
-                {mission.agency}
-              </span>
+        <div className="relative rounded-3xl overflow-hidden bg-white border border-slate-200/80 shadow-xs mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    {mission.status}
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-rose-50 text-[#A51C30] border border-rose-200">
+                    {mission.agency}
+                  </span>
+                </div>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                  {mission.title}
+                </h1>
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                  {mission.tagline}
+                </p>
+              </div>
             </div>
-
-            <div className="absolute bottom-8 left-8 right-8 space-y-2">
-              <h1 className="text-3xl sm:text-5xl font-black tracking-tight">{mission.title}</h1>
-              <p className="text-sm sm:text-lg text-sky-200 max-w-3xl leading-relaxed">
-                {mission.tagline}
-              </p>
+            <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full bg-slate-100 overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-200">
+              <Image
+                src={mission.heroImage}
+                alt={mission.title}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
             </div>
           </div>
         </div>

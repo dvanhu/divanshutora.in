@@ -9,7 +9,7 @@ interface Milestone {
   id: string;
   name: string;
   agency: string;
-  targetDate: string; // ISO format for countdown
+  targetDate: string;
   displayDate: string;
   phase: string;
   description: string;
@@ -142,82 +142,82 @@ export default function MissionCountdownHub() {
         </div>
       </div>
 
-      {/* Main Countdown Display Card */}
-      <div className="rounded-3xl overflow-hidden bg-slate-950 text-white border border-slate-800 shadow-xl grid grid-cols-1 lg:grid-cols-12">
+      {/* Main Countdown Display Card in Clean Light Theme */}
+      <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-rose-50/40 via-white to-slate-50 text-slate-900 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12">
         {/* Left Col: Image Banner */}
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <Image
             src={selectedMilestone.heroImage}
             alt={selectedMilestone.name}
             fill
-            className="object-cover opacity-85"
+            className="object-cover opacity-90"
             sizes="(max-width: 1024px) 100vw, 40vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-900/60 via-transparent to-transparent" />
           <div className="absolute top-4 left-4">
-            <span className="px-3 py-1 rounded-full bg-[#A51C30] text-white text-xs font-mono font-bold">
+            <span className="px-3 py-1 rounded-full bg-[#A51C30] text-white text-xs font-mono font-bold shadow-sm">
               {selectedMilestone.agency}
             </span>
           </div>
-          <div className="absolute bottom-4 left-4 right-4 text-xs font-mono text-rose-300">
-            Target Destination: {selectedMilestone.destination}
+          <div className="absolute bottom-4 left-4 right-4 text-xs font-mono text-white font-medium">
+            Destination: {selectedMilestone.destination}
           </div>
         </div>
 
         {/* Right Col: Live Countdown Digits & Details */}
         <div className="lg:col-span-7 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
           <div className="space-y-2">
-            <div className="text-xs font-mono text-rose-400 font-bold uppercase tracking-wider">
+            <div className="text-xs font-mono text-[#A51C30] font-bold uppercase tracking-wider">
               {selectedMilestone.phase} &bull; {selectedMilestone.displayDate}
             </div>
-            <h3 className="text-xl sm:text-2xl font-black">{selectedMilestone.name}</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-serif">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900">{selectedMilestone.name}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-serif">
               {selectedMilestone.description}
             </p>
           </div>
 
           {/* Ticking Numbers Grid */}
           <div className="grid grid-cols-4 gap-2 sm:gap-4 text-center">
-            <div className="p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-              <span className="text-2xl sm:text-4xl font-black font-mono text-rose-400 block">
+            <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <span className="text-2xl sm:text-4xl font-black font-mono text-[#A51C30] block">
                 {String(timeLeft.days).padStart(2, "0")}
               </span>
-              <span className="text-[10px] sm:text-xs font-mono text-slate-400 uppercase mt-1 block">
+              <span className="text-[10px] sm:text-xs font-mono text-slate-500 uppercase mt-1 block font-semibold">
                 Days
               </span>
             </div>
-            <div className="p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-              <span className="text-2xl sm:text-4xl font-black font-mono text-white block">
+            <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <span className="text-2xl sm:text-4xl font-black font-mono text-slate-900 block">
                 {String(timeLeft.hours).padStart(2, "0")}
               </span>
-              <span className="text-[10px] sm:text-xs font-mono text-slate-400 uppercase mt-1 block">
+              <span className="text-[10px] sm:text-xs font-mono text-slate-500 uppercase mt-1 block font-semibold">
                 Hours
               </span>
             </div>
-            <div className="p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-              <span className="text-2xl sm:text-4xl font-black font-mono text-white block">
+            <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <span className="text-2xl sm:text-4xl font-black font-mono text-slate-900 block">
                 {String(timeLeft.minutes).padStart(2, "0")}
               </span>
-              <span className="text-[10px] sm:text-xs font-mono text-slate-400 uppercase mt-1 block">
+              <span className="text-[10px] sm:text-xs font-mono text-slate-500 uppercase mt-1 block font-semibold">
                 Mins
               </span>
             </div>
-            <div className="p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-              <span className="text-2xl sm:text-4xl font-black font-mono text-cyan-400 block animate-pulse">
+            <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <span className="text-2xl sm:text-4xl font-black font-mono text-sky-700 block animate-pulse">
                 {String(timeLeft.seconds).padStart(2, "0")}
               </span>
-              <span className="text-[10px] sm:text-xs font-mono text-slate-400 uppercase mt-1 block">
+              <span className="text-[10px] sm:text-xs font-mono text-slate-500 uppercase mt-1 block font-semibold">
                 Secs
               </span>
             </div>
           </div>
 
           {/* Technical Specs Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-800 text-left">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200 text-left">
             {selectedMilestone.metrics.map((m, idx) => (
-              <div key={idx} className="p-2 rounded-xl bg-slate-900 border border-slate-800/80">
+              <div key={idx} className="p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
                 <span className="text-[9px] uppercase font-mono text-slate-400 block">{m.label}</span>
-                <span className="text-xs font-bold text-slate-200 font-mono block truncate">{m.value}</span>
+                <span className="text-xs font-bold text-slate-800 font-mono block truncate">{m.value}</span>
               </div>
             ))}
           </div>
@@ -225,7 +225,7 @@ export default function MissionCountdownHub() {
           <div className="pt-2">
             <Link
               href={selectedMilestone.link}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs transition shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#A51C30] hover:bg-[#821424] text-white font-semibold text-xs transition shadow-md shadow-rose-950/20"
             >
               <span>Read Comprehensive Mission Dossier</span>
               <ChevronRight className="w-4 h-4" />

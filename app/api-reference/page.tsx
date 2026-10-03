@@ -95,11 +95,11 @@ export default function ApiReferencePage() {
             </div>
 
             {/* Response Code Block */}
-            <div className="bg-slate-950 rounded-2xl p-4 border border-slate-800 text-xs font-mono text-slate-300">
-              <div className="text-[10px] text-slate-500 border-b border-slate-800 pb-2 mb-2">
+            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs font-mono text-slate-800">
+              <div className="text-[10px] text-slate-500 border-b border-slate-200 pb-2 mb-2 font-bold">
                 Sample JSON Response (200 OK)
               </div>
-              <pre className="text-rose-200 overflow-x-auto">
+              <pre className="text-slate-800 overflow-x-auto">
 {`{
   "status": "success",
   "count": 1,
@@ -125,22 +125,22 @@ export default function ApiReferencePage() {
           <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-mono font-bold text-xs">
+                <span className="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono font-bold text-xs">
                   GET
                 </span>
                 <span className="font-mono text-sm sm:text-base font-bold text-slate-900">
                   /api/v2/telemetry/active-fleet
                 </span>
               </div>
-              <span className="text-xs font-mono text-slate-400">Real-time DSN Streams</span>
+              <span className="text-xs font-mono text-slate-500 font-medium">Real-time DSN Streams</span>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-600">
               Returns instantaneous heliocentric positions, signal latency, and downlink data rates for NASA and ESA active probes (Voyager 1/2, JWST, Perseverance, Europa Clipper).
             </p>
 
-            <div className="bg-slate-950 rounded-2xl p-4 border border-slate-800 text-xs font-mono text-slate-300">
-              <pre className="text-emerald-400 overflow-x-auto">
+            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs font-mono text-slate-800">
+              <pre className="text-slate-800 overflow-x-auto">
 {`curl -X GET "https://divanshutora.in/api/v2/telemetry/active-fleet" \\
   -H "Accept: application/json"`}
               </pre>

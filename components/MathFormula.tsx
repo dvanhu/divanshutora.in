@@ -42,7 +42,7 @@ export default function MathFormula({
     return (
       <div className={`relative group my-4 ${className}`}>
         <div
-          className="p-4 bg-slate-900/5 dark:bg-slate-950/40 border border-slate-200/80 rounded-xl overflow-x-auto text-center text-slate-900 shadow-2xs"
+          className="p-4 bg-slate-50 border border-slate-200/80 rounded-xl overflow-x-auto text-center text-slate-900 shadow-2xs"
           dangerouslySetInnerHTML={{ __html: html }}
         />
         {allowCopy && (

@@ -17,13 +17,9 @@ export default function LiveTelemetryHeader() {
   useEffect(() => {
     const updateTimes = () => {
       const now = new Date();
-      const utcStr = now.toUTCString().replace("GMT", "UTC");
-
-      // Approximate Julian Date calculation
       const timeMs = now.getTime();
       const jd = (timeMs / 86400000.0) + 2440587.5;
 
-      // Approximate Greenwich Mean Sidereal Time (GMST)
       const d = jd - 2451545.0;
       let gmstHours = (18.697374558 + 24.06570982441908 * d) % 24;
       if (gmstHours < 0) gmstHours += 24;
@@ -38,7 +34,6 @@ export default function LiveTelemetryHeader() {
         siderealTime: gmstStr,
       });
 
-      // Increment Voyager distance by ~15.2 km/s
       setVoyagerKm((prev) => prev + 15.2);
       setVoyagerAu((prev) => prev + (15.2 / 149597870.7));
     };
@@ -49,51 +44,51 @@ export default function LiveTelemetryHeader() {
   }, []);
 
   return (
-    <div className="bg-slate-950 text-slate-300 text-xs border-b border-slate-800 select-none">
+    <div className="bg-slate-100/90 text-slate-700 text-xs border-b border-slate-200 select-none">
       {/* Upper ticker for Mobile / Desktop */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-col sm:flex-row justify-between items-center gap-2">
         {/* Live Network & Clock */}
         <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
           <div className="flex items-center gap-2 shrink-0">
             <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
             </span>
-            <span className="font-mono text-[11px] font-semibold text-emerald-400 tracking-wider uppercase">
+            <span className="font-mono text-[11px] font-bold text-slate-900 tracking-wider uppercase">
               DEEP SPACE NETWORK
             </span>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-[11px] text-slate-300 bg-slate-900/90 px-2.5 py-0.5 rounded-full border border-slate-800">
-            <Clock className="w-3 h-3 text-rose-400 shrink-0" />
-            <span>{timeState.utc || "00:00:00 UTC"}</span>
-            <span className="hidden md:inline text-slate-600">|</span>
-            <span className="hidden md:inline text-slate-400">{timeState.julianDate}</span>
-            <span className="hidden lg:inline text-slate-600">|</span>
-            <span className="hidden lg:inline text-rose-300">{timeState.siderealTime}</span>
+          <div className="flex items-center gap-2 font-mono text-[11px] text-slate-700 bg-white px-2.5 py-0.5 rounded-full border border-slate-200 shadow-2xs">
+            <Clock className="w-3 h-3 text-[#A51C30] shrink-0" />
+            <span className="font-semibold text-slate-900">{timeState.utc || "00:00:00 UTC"}</span>
+            <span className="hidden md:inline text-slate-300">|</span>
+            <span className="hidden md:inline text-slate-600">{timeState.julianDate}</span>
+            <span className="hidden lg:inline text-slate-300">|</span>
+            <span className="hidden lg:inline text-[#A51C30] font-medium">{timeState.siderealTime}</span>
           </div>
         </div>
 
         {/* Spacecraft Telemetry Feed */}
         <div className="flex items-center gap-4 text-[11px] font-mono w-full sm:w-auto justify-between sm:justify-end overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-1.5 text-slate-300 shrink-0">
-            <Radio className="w-3 h-3 text-cyan-400 animate-pulse" />
-            <span>VOYAGER 1:</span>
-            <span className="text-cyan-300 font-bold">{voyagerAu.toFixed(5)} AU</span>
+          <div className="flex items-center gap-1.5 text-slate-700 shrink-0">
+            <Radio className="w-3 h-3 text-cyan-600 animate-pulse" />
+            <span className="font-medium text-slate-600">VOYAGER 1:</span>
+            <span className="text-slate-900 font-bold">{voyagerAu.toFixed(5)} AU</span>
             <span className="text-[10px] text-slate-500 hidden xl:inline">
               ({(voyagerKm / 1e9).toFixed(3)}B km)
             </span>
           </div>
 
-          <div className="hidden md:flex items-center gap-1.5 text-slate-300 shrink-0">
-            <Zap className="w-3 h-3 text-amber-400" />
-            <span>JWST:</span>
-            <span className="text-amber-300">L2 HALO ORBIT</span>
+          <div className="hidden md:flex items-center gap-1.5 text-slate-700 shrink-0">
+            <Zap className="w-3 h-3 text-amber-600" />
+            <span className="font-medium text-slate-600">JWST:</span>
+            <span className="text-slate-900 font-semibold">L2 HALO ORBIT</span>
           </div>
 
           <Link
             href="/interactive/calculators"
-            className="inline-flex items-center gap-1 text-rose-400 hover:text-rose-300 transition text-[11px] shrink-0 font-sans font-medium"
+            className="inline-flex items-center gap-1 text-[#A51C30] hover:text-[#821424] transition text-[11px] shrink-0 font-sans font-bold"
           >
             <span>Calculators</span>
             <ChevronRight className="w-3 h-3" />
