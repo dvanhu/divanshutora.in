@@ -52,7 +52,7 @@ export default function ObservatoriesPage() {
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
               Observatory Specifications &amp; Instrument Suites
             </h2>
-            <span className="text-xs font-mono text-slate-500">6 Global Facilities</span>
+            <span className="text-xs font-mono text-slate-500">{observatoriesData.length} Premier Facilities</span>
           </div>
 
           <div className="space-y-8">
