@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -46,8 +47,8 @@ export const metadata: Metadata = {
     canonical: "https://divanshutora.in/",
     languages: {
       "x-default": "https://divanshutora.in/",
-      "fr": "https://fr.divanshutora.in/",
       "de": "https://de.divanshutora.in/",
+      "fr": "https://fr.divanshutora.in/",
       "es": "https://es.divanshutora.in/",
     },
   },
@@ -105,8 +106,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <link href="https://divanshutora.in/" hrefLang="x-default" rel="alternate" />
-        <link href="https://fr.divanshutora.in/" hrefLang="fr" rel="alternate" />
         <link href="https://de.divanshutora.in/" hrefLang="de" rel="alternate" />
+        <link href="https://fr.divanshutora.in/" hrefLang="fr" rel="alternate" />
         <link href="https://es.divanshutora.in/" hrefLang="es" rel="alternate" />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#A51C30] selection:text-white">
@@ -116,6 +117,19 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        
+        {/* Multilipi Translation Script */}
+        <Script
+          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
+          strategy="afterInteractive"
+          {...{
+            "multilipi-key": "7e2a6a60-c639-495c-b1eb-787764dd7c3c",
+            "mode": "auto",
+            "data-pos-x": "50",
+            "data-pos-y": "50",
+            "crossOrigin": "anonymous"
+          }}
+        />
       </body>
     </html>
   );
