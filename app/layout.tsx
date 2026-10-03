@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -117,19 +116,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        
-        {/* Multilipi Translation Script */}
-        <Script
-          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
-          strategy="afterInteractive"
-          {...{
-            "multilipi-key": "63c942a8-8000-4a86-bcef-62867893fec4",
-            "mode": "auto",
-            "data-pos-x": "50",
-            "data-pos-y": "50",
-            "crossOrigin": "anonymous"
-          }}
-        />
       </body>
     </html>
   );
