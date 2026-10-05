@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     canonical: "https://divanshutora.in/",
     languages: {
       "x-default": "https://divanshutora.in/",
+      "en-gb": "https://divanshutora.in/en-gb/",
       "fr": "https://divanshutora.in/fr/",
       "de": "https://divanshutora.in/de/",
       "nl": "https://divanshutora.in/nl/",
@@ -107,6 +108,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <link href="https://divanshutora.in/" hrefLang="x-default" rel="alternate" />
+        <link href="https://divanshutora.in/en-gb/" hrefLang="en-gb" rel="alternate" />
         <link href="https://divanshutora.in/fr/" hrefLang="fr" rel="alternate" />
         <link href="https://divanshutora.in/de/" hrefLang="de" rel="alternate" />
         <link href="https://divanshutora.in/nl/" hrefLang="nl" rel="alternate" />
@@ -125,7 +127,7 @@ export default function RootLayout({
           src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           strategy="afterInteractive"
           {...{
-            "multilipi-key": "27695817-c4ae-4ad6-af92-e93a07ff6a72",
+            "multilipi-key": "6cfc2a59-50f0-4b66-9c38-b95bccba8418",
             "mode": "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
