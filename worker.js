@@ -1,0 +1,14 @@
+const LANGUAGE_PATH = new RegExp('^/(?:mn-mong|sr-cyrl|sr-latn|zh-hans|zh-hant|es-419|en-us|en-gb|en-ca|en-au|fr-fr|fr-ca|fr-be|fr-ch|de-de|de-at|de-ch|pt-pt|pt-br|es-es|mww|af|sq|am|ar|hy|as|az|ba|eu|bn|bs|pt|bg|ca|hr|cs|da|dv|nl|en|et|fo|fj|fl|fi|fr|gl|ka|de|el|gu|ht|ha|he|hi|hu|is|ig|id|iu|ga|it|ja|kn|kk|rw|ko|ku|ky|lo|lv|ln|lt|lg|mk|mg|ms|ml|mt|mr|ne|no|or|ps|fa|pl|pa|ro|ru|sm|sd|si|sk|sl|so|es|sw|sv|ty|ta|tt|te|th|bo|ti|to|tr|tk|uk|ur|ug|uz|vi|cy|xh|yo|zu)(?:/|$)', 'i')
+
+export default {
+  async fetch(request) {
+    const requestUrl = new URL(request.url)
+    if (!LANGUAGE_PATH.test(requestUrl.pathname)) return fetch(request)
+
+    const destination = new URL(requestUrl.pathname + requestUrl.search, 'https://sub-proxy.multilipi.com')
+    const proxyRequest = new Request(destination, request)
+    proxyRequest.headers.set('X-Translation-Mode', 'sub-directory')
+    proxyRequest.headers.set('X-Original-Host', 'divanshutora.in')
+    return fetch(proxyRequest)
+  },
+}
