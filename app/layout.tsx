@@ -47,10 +47,9 @@ export const metadata: Metadata = {
     canonical: "https://divanshutora.in/",
     languages: {
       "x-default": "https://divanshutora.in/",
-      "de": "https://de.divanshutora.in/",
-      "es": "https://es.divanshutora.in/",
-      "fr-fr": "https://fr-fr.divanshutora.in/",
-      "ja": "https://ja.divanshutora.in/",
+      "hi": "https://divanshutora.in/hi/",
+      "fr": "https://divanshutora.in/fr/",
+      "de": "https://divanshutora.in/de/",
     },
   },
   openGraph: {
@@ -107,10 +106,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <link href="https://divanshutora.in/" hrefLang="x-default" rel="alternate" />
-        <link href="https://de.divanshutora.in/" hrefLang="de" rel="alternate" />
-        <link href="https://es.divanshutora.in/" hrefLang="es" rel="alternate" />
-        <link href="https://fr-fr.divanshutora.in/" hrefLang="fr-fr" rel="alternate" />
-        <link href="https://ja.divanshutora.in/" hrefLang="ja" rel="alternate" />
+        <link href="https://divanshutora.in/hi/" hrefLang="hi" rel="alternate" />
+        <link href="https://divanshutora.in/fr/" hrefLang="fr" rel="alternate" />
+        <link href="https://divanshutora.in/de/" hrefLang="de" rel="alternate" />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#A51C30] selection:text-white">
         <RouteScrollReset />
@@ -125,7 +123,7 @@ export default function RootLayout({
           src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           strategy="afterInteractive"
           {...{
-            "multilipi-key": "ebda1024-d173-4614-be90-ddd3da979270",
+            "multilipi-key": "e42e6838-3f6f-4ae0-8348-b79b091d2f27",
             "mode": "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
