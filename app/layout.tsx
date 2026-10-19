@@ -46,10 +46,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://divanshutora.in/",
     languages: {
-      "x-default": "https://divanshutora.in/",
-      "hi": "https://divanshutora.in/hi/",
-      "fr": "https://divanshutora.in/fr/",
-      "de": "https://divanshutora.in/de/",
+      "x-default": "https://translation.divanshutora.in/",
+      "hi": "https://hindi.divanshutora.in/",
     },
   },
   openGraph: {
@@ -105,10 +103,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <link href="https://divanshutora.in/" hrefLang="x-default" rel="alternate" />
-        <link href="https://divanshutora.in/hi/" hrefLang="hi" rel="alternate" />
-        <link href="https://divanshutora.in/fr/" hrefLang="fr" rel="alternate" />
-        <link href="https://divanshutora.in/de/" hrefLang="de" rel="alternate" />
+        <link href="https://translation.divanshutora.in/" hrefLang="x-default" rel="alternate" />
+        <link href="https://hindi.divanshutora.in/" hrefLang="hi" rel="alternate" />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#A51C30] selection:text-white">
         <RouteScrollReset />
@@ -123,7 +119,7 @@ export default function RootLayout({
           src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           strategy="afterInteractive"
           {...{
-            "multilipi-key": "e42e6838-3f6f-4ae0-8348-b79b091d2f27",
+            "multilipi-key": "9fd57d2b-906c-42fa-a199-14fd6bb0520f",
             "mode": "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
