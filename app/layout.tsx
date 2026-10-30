@@ -46,8 +46,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://divanshutora.in/",
     languages: {
-      "x-default": "https://hi.divanshutora.in/",
-      "hi": "https://hindi.divanshutora.in/",
+      "x-default": "https://divanshutora.in/",
+      "es": "https://divanshutora.in/es/",
+      "fr-fr": "https://divanshutora.in/fr-fr/",
+      "hi": "https://divanshutora.in/hi/",
+      "ja": "https://divanshutora.in/ja/",
     },
   },
   openGraph: {
@@ -103,8 +106,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <link href="https://hi.divanshutora.in/" hrefLang="x-default" rel="alternate" />
-        <link href="https://hindi.divanshutora.in/" hrefLang="hi" rel="alternate" />
+        <link href="https://divanshutora.in/" hrefLang="x-default" rel="alternate" />
+        <link href="https://divanshutora.in/es/" hrefLang="es" rel="alternate" />
+        <link href="https://divanshutora.in/fr-fr/" hrefLang="fr-fr" rel="alternate" />
+        <link href="https://divanshutora.in/hi/" hrefLang="hi" rel="alternate" />
+        <link href="https://divanshutora.in/ja/" hrefLang="ja" rel="alternate" />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#A51C30] selection:text-white">
         <RouteScrollReset />
@@ -114,12 +120,13 @@ export default function RootLayout({
         </main>
         <Footer />
         
-        {/* Multilipi Translation Script */}
+        {/* Multilingual Translation Script */}
         <Script
-          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
+          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
           strategy="afterInteractive"
+          defer
           {...{
-            "multilipi-key": "97d66b5c-1beb-466c-b1a5-c305e96a48d3",
+            "translation-live-api-key": "6ce3fc90-3184-45be-aaeb-1725dde4e695",
             "mode": "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
