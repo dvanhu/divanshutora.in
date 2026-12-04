@@ -47,10 +47,10 @@ export const metadata: Metadata = {
     canonical: "https://divanshutora.in/",
     languages: {
       "x-default": "https://divanshutora.in/",
-      "es": "https://divanshutora.in/es/",
-      "fr-fr": "https://divanshutora.in/fr-fr/",
-      "hi": "https://divanshutora.in/hi/",
-      "ja": "https://divanshutora.in/ja/",
+      "ru": "https://ru.divanshutora.in/",
+      "ja": "https://ja.divanshutora.in/",
+      "ku": "https://ku.divanshutora.in/",
+      "hi": "https://hi.divanshutora.in/",
     },
   },
   openGraph: {
@@ -107,10 +107,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <link href="https://divanshutora.in/" hrefLang="x-default" rel="alternate" />
-        <link href="https://divanshutora.in/es/" hrefLang="es" rel="alternate" />
-        <link href="https://divanshutora.in/fr-fr/" hrefLang="fr-fr" rel="alternate" />
-        <link href="https://divanshutora.in/hi/" hrefLang="hi" rel="alternate" />
-        <link href="https://divanshutora.in/ja/" hrefLang="ja" rel="alternate" />
+        <link href="https://ru.divanshutora.in/" hrefLang="ru" rel="alternate" />
+        <link href="https://ja.divanshutora.in/" hrefLang="ja" rel="alternate" />
+        <link href="https://ku.divanshutora.in/" hrefLang="ku" rel="alternate" />
+        <link href="https://hi.divanshutora.in/" hrefLang="hi" rel="alternate" />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#A51C30] selection:text-white">
         <RouteScrollReset />
@@ -126,7 +126,7 @@ export default function RootLayout({
           strategy="afterInteractive"
           defer
           {...{
-            "translation-live-api-key": "6ce3fc90-3184-45be-aaeb-1725dde4e695",
+            "translation-live-api-key": "5331c1a7-ee86-4260-84a4-af082fe37b41",
             "mode": "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
