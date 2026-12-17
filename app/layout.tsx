@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://divanshutora.in/",
     languages: {
-      "x-default": "https://divanshutora.in/",
+      "x-default": "https://divanshutora-in.vercel.app/",
     },
   },
   openGraph: {
@@ -102,7 +102,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <link href="https://divanshutora.in/" hrefLang="x-default" rel="alternate" />
+        <link href="https://divanshutora-in.vercel.app/" hrefLang="x-default" rel="alternate" />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#A51C30] selection:text-white">
         <RouteScrollReset />
@@ -118,7 +118,7 @@ export default function RootLayout({
           strategy="afterInteractive"
           defer
           {...{
-            "multilipi-key": "fa06f56b-1579-425f-b8f0-dfd6b85f1104",
+            "multilipi-key": "f6450195-1eef-4132-b57a-6e2c028644b9",
             "mode": "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
