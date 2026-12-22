@@ -106,6 +106,17 @@ export default function RootLayout({
         <link href="https://fr.divanshutora.in/" hrefLang="fr" rel="alternate" />
         <link href="https://ja.divanshutora.in/" hrefLang="ja" rel="alternate" />
         <link href="https://ru.divanshutora.in/" hrefLang="ru" rel="alternate" />
+        <script
+          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          {...({
+            "translation-live-api-key": "831b3506-a87f-4e46-bc00-720e229411dc",
+            mode: "auto",
+            "data-pos-x": "50",
+            "data-pos-y": "50",
+          } as React.HTMLAttributes<HTMLScriptElement>)}
+          crossOrigin="anonymous"
+          defer
+        />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#A51C30] selection:text-white">
         <RouteScrollReset />
@@ -114,20 +125,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        
-        {/* WebTranslate Translation Script */}
-        <Script
-          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
-          strategy="afterInteractive"
-          defer
-          {...{
-            "translation-live-api-key": "831b3506-a87f-4e46-bc00-720e229411dc",
-            "mode": "auto",
-            "data-pos-x": "50",
-            "data-pos-y": "50",
-            "crossOrigin": "anonymous"
-          }}
-        />
       </body>
     </html>
   );
